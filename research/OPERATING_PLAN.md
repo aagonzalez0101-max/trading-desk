@@ -53,6 +53,9 @@ $10k account via IVV/SPTL, $2,000/leg, market-on-close at 15:40 ET (kicker -> ph
 **12/2 PASS -> PAPER: F-8c EEM-vs-TLT daily rebalance fade** (`run_f8c.py`, `strategies/close_fade.py`): 2016-26 n=379 +0.41%/trade t 2.93 with a 15:45
 signal; ~38 trades/yr; IEMG/SCHQ $1,000/leg MOC, exit 2 days later; same 15:40 ET kicker job as F-5. Rests on realistic costs (0.03%/side).
 
+**12/2 COLLECTING: K-NC1 in-game near-certain** (`collect_ingame.py`, `.github/workflows/ingame.yml`): Kalshi game-winner prices + ESPN live
+score/clock every ~30 s; rule pre-declared in sweep_log; test at >= 2 weeks (~12/16+).
+
 **STANDING RULE (user 12/1): the research loop runs NONSTOP until a strategy passes** -- every session and every cloud run takes the
 next idea the moment a verdict lands. The bar itself never moves; a near-miss gets an out-of-sample retest, never a pass.
 

@@ -1,0 +1,54 @@
+# K-NC1 IN-GAME COLLECTOR -- Kalshi game-winner prices + ESPN live score/clock every ~30 s while games are live (free, no keys).
+# Each run loops ~5.6 h, commits collected/ingame/ once, then starts its own next run. Test at >= 2 weeks of data (see sweep_log K-NC1).
+name: ingame-collector
+run-name: ingame-collector
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [".github/workflows/ingame.yml", "collect_ingame.py"]
+
+concurrency:
+  group: ingame-collector
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  actions: write
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Sync to the latest main (a queued run's checkout can be stale)
+        run: git fetch origin main && git reset --hard origin/main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests
+      - name: Collect every ~30 s for ~5.6 hours
+        run: python collect_ingame.py run 330
+      - name: Commit the data
+        if: always()
+        run: |
+          git config user.name "trading-desk-bot"
+          git config user.email "trading-desk-bot@users.noreply.github.com"
+          git add collected/ingame 2>/dev/null || true
+          if git diff --cached --quiet; then echo "nothing to commit"; exit 0; fi
+          git commit -m "ingame data: $(date -u +'%Y-%m-%d %H:%M') UTC"
+          for i in 1 2 3 4 5 6 7 8; do git pull --rebase && git push && exit 0; git rebase --abort 2>/dev/null; sleep $((i * 10)); done; echo "PUSH FAILED after 8 tries"; exit 1
+      - name: If the push failed, keep the data as a downloadable artifact (90 days)
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: unpushed-ingame-${{ github.run_id }}
+          path: collected/ingame
+          retention-days: 90
+      - name: Start the next collector run
+        if: always()
+        run: gh workflow run ingame.yml --ref main
