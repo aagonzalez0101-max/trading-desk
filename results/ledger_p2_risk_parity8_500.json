@@ -3,7 +3,7 @@
  "start": 450.0,
  "cycle": 1,
  "cycle_started": "2026-11-24",
- "cash": 0.11000084608005523,
+ "cash": -2.9599991341099448,
  "positions": {
   "VNQ": {
    "qty": 0.560206052,
@@ -26,12 +26,12 @@
    "avg": 640.61
   },
   "IEF": {
-   "qty": 1.417874659,
-   "avg": 91.75
+   "qty": 1.4374415489999999,
+   "avg": 91.73938240361105
   },
   "DBC": {
-   "qty": 1.491595197,
-   "avg": 29.15
+   "qty": 1.534869266,
+   "avg": 29.16860802491305
   },
   "SPY": {
    "qty": 0.058152379,
@@ -118,6 +118,26 @@
    "price": 715.19,
    "realized": 0.0,
    "why": "monthly rebalance 2026-10 (order filled)"
+  },
+  {
+   "time": "2026-12-01T14:30:00.112775Z",
+   "cycle": 1,
+   "tag": "STRATEGY",
+   "symbol": "DBC",
+   "qty": 0.043274069,
+   "price": 29.81,
+   "realized": 0.0,
+   "why": "monthly rebalance 2026-11 (order filled)"
+  },
+  {
+   "time": "2026-12-01T14:30:01.82974Z",
+   "cycle": 1,
+   "tag": "STRATEGY",
+   "symbol": "IEF",
+   "qty": 0.01956689,
+   "price": 90.97,
+   "realized": 0.0,
+   "why": "monthly rebalance 2026-11 (order filled)"
   }
  ],
  "cycles": []
