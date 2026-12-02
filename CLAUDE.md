@@ -89,15 +89,19 @@ SURPLUS (the betting desk's plan says above ~$5k), never the roll the model plan
 Tally: **104+ ideas tested, 5 passed (FOMC drift; Phase 2 risk parity -- a slow allocation; F-5 pension month-end rebalancing -- a forced flow, ~8-9 trades/yr, confirmed on EFA/EEM; F-8c EEM-TLT daily rebalance fade, ~38 trades/yr; F-16 LQD month-end, 12/yr).** That is the honest base rate for retail trading edges -- the next strategy
 needs a reason it should work (a structural edge: fees/rebates, slow-updating prices, a forced flow), not a chart pattern.
 
-# Where to look next (priority order)
+# Where to look next (priority order, rewritten 12/2 from 106+ tests)
 
-1. **Prediction markets, maker side** -- Polymarket/Kalshi post limit orders, no fee (+ rebates). Test the up/down reversal as a
-   maker with REAL fill modeling (a limit at the open fills only if price trades through it). This is the betting desk's home turf:
-   prices that lag the real-world odds.
-2. **Price-lag edges like the betting desk's** -- Kalshi/Polymarket event markets vs a sharp reference (the betting desk already
-   pulls Pinnacle/Kalshi for free: `../sports betting/betting/freeodds.py`).
-3. **FOMC drift** keeps running on paper (Alpaca) each meeting.
-4. Anything else: write the rule down first, backtest walk-forward, add it to `results/sweep_log.csv` either way.
+1. **Forced flows at known times** -- the only family that has produced passes: index funds extending bond duration at month-end
+   (F-16/F-21/F-23, 7 US bond ETFs + 1986-2026 yields), pension stock/bond rebalancing at month-end (F-5, 3 stock markets). New ideas
+   should name WHO is forced to trade, WHEN, and WHY they can't avoid it; then predict where the effect should NOT appear (the F-21
+   pre-indexing test) -- that check is what separates a mechanism from a lucky pattern.
+2. **Forward data already collecting** (tests on the calendar): PM-7 news-speed lag (~12/13-15), K-NC1 in-game near-certain (~12/16+),
+   PM-12b Kalshi S&P 15-min vs futures out-of-sample (~early Jan; low prior after PM-13).
+3. **Paper verdicts** for the five passes (`results/PAPER_BOOK.md`) -- costs on the paper fills are the first thing to check (#4/#5 only
+   pass at realistic 0.03-0.05%/side).
+4. What has NOT worked (don't redo without new evidence): prediction-market prices vs any sharp reference or model (sports, props,
+   crypto, weather, longshots, near-certain), resting/maker orders (adverse selection), intraday/chart patterns, calendar effects without
+   a forced trader (turn-of-month, opex, mid-month), crypto leverage.
 
 # Where everything lives
 
