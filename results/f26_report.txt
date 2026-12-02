@@ -1,0 +1,9 @@
+F-26 AGG first 3 days of the month (% per trade)
+  first half : n=138 net %-13.11 avg -0.0950 win 41% t -2.59
+  second half: n=139 net %-3.16 avg -0.0228 win 46% t -0.46
+  all        : n=277 net %-16.27 avg -0.0587 win 44% t -1.90  perm p=0.969  -> FAIL
+  AGG placebo mid-month avg -0.050%; real -0.059% beats 39%
+  LQD: n=277 avg -0.059% t -1.21
+  LQD placebo mid-month avg -0.055%; real -0.059% beats 49%
+  TIP: n=275 avg -0.070% t -1.61
+  TIP placebo mid-month avg -0.055%; real -0.070% beats 33%
