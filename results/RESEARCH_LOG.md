@@ -49,3 +49,21 @@ environment's network settings (claude.ai/code -> environment -> network access)
 **Still needed to get research moving:** allow the data hosts (gamma-api.polymarket.com, clob.polymarket.com, data-api.polymarket.com,
 api.elections.kalshi.com, guest.api.arcadia.pinnacle.com, query1.finance.yahoo.com, api.coinbase.com, open-meteo.com) in the
 environment's network settings. Until then this routine only does health checks.
+
+## 2026-12-01 night -> 12-02 (Wed) -- local session (cloud routine still off: its network can't reach data hosts)
+
+| Test | Result |
+|---|---|
+| F-5 pension month-end rebalancing (SPY vs TLT) | **PASS** 2002-26 n=207 +0.51%/trade t 2.26; confirmed on EFA (t 2.89) and EEM (t 2.94) -> 3 paper sleeves |
+| F-8c EEM-vs-TLT daily fade, 15:45 signal | **PASS** 2016-26 n=379 +0.41% t 2.93 -> paper; **UNCONFIRMED**: the same fade fails on 8 other markets (F-17/F-18) |
+| F-16 bond month-end (last 3 days) | **PASS** LQD t 3.53, AGG t 4.49, TIP t 4.09, MBB t 3.53 -> LQD/AGG/TIP paper; HYG/MUB/EMB/BNDX/BWX fail (outside the big US indexes) |
+| F-21 month-end bonds on 1962-2026 yields | **mechanism confirmed**: no effect before bond indexing (1962-85 t -1.18), strong after (1986-2002 t 3.65, out-of-sample) |
+| PM-13 Kalshi BTC 15-min vs Coinbase path | FAIL (4,901 trades, t -4.02) -> PM-12 S&P lead is probably noise |
+| PM-14 Kalshi/Polymarket arb | FAIL (owning both sides costs $1.025) |
+| PM-16 Kalshi temps at 4pm | FAIL (market already prices the observed high) |
+| F-4, F-6, F-7, F-11, F-12, F-15, F-19, F-20 (Treasury month-end at 0.10% cost, FX hedge flow, opex week, auction effects, leveraged-ETF close, mid-month coupons, post-rebalance reversal) | all FAIL |
+
+**Paper status:** all strategies run on GitHub (see `results/PAPER_BOOK.md`); first 15:40 ET job on 12/2 ran cleanly (no trigger). Next trades:
+FOMC 12/8-12/9, pension 12/23, bond month-end 12/28, EEM-TLT fade whenever it triggers. Collectors: news-speed (test ~12/13-15), in-game K-NC1 (~12/16+).
+**Lesson of the day:** the edges that survive are FORCED FLOWS at known times (index funds at month-end, pension rebalancing); prediction-market
+prices and intraday patterns have been efficient every time. Next ideas should keep to forced flows.
