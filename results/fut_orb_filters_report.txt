@@ -1,0 +1,24 @@
+F-2 MES=F ORB 2R only on NARROW days ($ per micro contract)
+  first half : n=106 net $-944.00 avg -8.9057 win 49% t -0.95
+  second half: n=107 net $-886.75 avg -8.2874 win 41% t -0.80
+  all        : n=213 net $-1830.75 avg -8.5951 win 45% t -1.23  perm p=0.888  -> FAIL
+  placebo (flipped direction): n=213 $+0.58/trade t +0.08
+
+F-2 MES=F ORB 2R only on GAP days ($ per micro contract)
+  first half : n=98 net $-145.75 avg -1.4872 win 46% t -0.10
+  second half: n=99 net $+1455.25 avg +14.6995 win 52% t +0.88
+  all        : n=197 net $+1309.50 avg +6.6472 win 49% t +0.61  perm p=0.283  -> FAIL
+  placebo (flipped direction): n=197 $-12.86/trade t -1.23
+
+F-2 MNQ=F ORB 2R only on NARROW days ($ per micro contract)
+  first half : n=100 net $-2449.00 avg -24.4900 win 46% t -1.27
+  second half: n=101 net $-162.50 avg -1.6089 win 44% t -0.08
+  all        : n=201 net $-2611.50 avg -12.9925 win 45% t -0.91  perm p=0.807  -> FAIL
+  placebo (flipped direction): n=201 $+3.10/trade t +0.22
+
+F-2 MNQ=F ORB 2R only on GAP days ($ per micro contract)
+  first half : n=93 net $+1349.50 avg +14.5108 win 46% t +0.60
+  second half: n=93 net $+3609.00 avg +38.8065 win 52% t +0.99
+  all        : n=186 net $+4958.50 avg +26.6586 win 49% t +1.16  perm p=0.118  -> FAIL
+  placebo (flipped direction): n=186 $-42.08/trade t -1.92
+

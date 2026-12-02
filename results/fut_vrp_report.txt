@@ -1,0 +1,15 @@
+data 2011-10-04 -> 2026-12-01 3812 days
+F-3 SVXY if VIX<VIX3M        CAGR  +16.8%  Sharpe 0.54  worst DD  -66.7%
+SVXY buy-and-hold            CAGR  +11.6%  Sharpe 0.53  worst DD  -95.2%
+SPY buy-and-hold             CAGR  +15.2%  Sharpe 0.84  worst DD  -33.7%
+time in market 93%
+F-3 monthly net % (2011-2026)
+  first half : n=91 net %+285.69 avg +3.1395 win 59% t +1.94
+  second half: n=91 net %+90.24 avg +0.9917 win 63% t +1.12
+  all        : n=182 net %+375.93 avg +2.0656 win 61% t +2.23  perm p=0.011  -> PASS
+  vs SPY: Sharpe 0.54 vs 0.84, worst DD -66.7% vs -33.7% -> does NOT beat
+threshold 0.95               CAGR  +15.9%  Sharpe 0.54  worst DD  -68.5%
+threshold 1.05               CAGR  +10.0%  Sharpe 0.50  worst DD  -93.1%
+placebo random in/out (same time in market) x200: Sharpe median 0.44, 95th 0.57; real 0.54 beats 93%
+  2011-2018: CAGR +25.9% Sharpe 0.70 DD -66.7%
+  2019-2026: CAGR +9.0% Sharpe 0.35 DD -58.2%

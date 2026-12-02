@@ -55,10 +55,15 @@
 - `run_kalshi_btc_paper.py`: Kalshi BTC hourly/15-min paper. 12-29, +$0.72 on $11.27 (+6.4%), n=41. That's noise, and wins came in under fair (12 vs 15.2 expected).
 
 ## Next research items for futures (queue)
-1. In ~3 weeks of the 1-min archive: re-test the 9:30-candle retest and ORB15 on 1-min bars.
-2. ORB with filters that are known at entry: overnight gap size, first-range width vs the 20-day average, day of week, CPI/FOMC days.
-3. Session drift checks (the overnight vs regular-hours split on MES), 2-year hourly.
-4. Kalshi S&P / Nasdaq range markets vs a futures-implied fair (the prediction-market + futures crossover).
+1. WAITING FOR DATA: the 1-min archive starts 11/2 = ~21 trading days = ~21 trades per rule; needs ~5 months for n>=100 one-a-day trades (or test across MES+MNQ+more symbols). Was: In ~3 weeks of the 1-min archive: re-test the 9:30-candle retest and ORB15 on 1-min bars.
+2. ~~ORB with entry-known filters~~ **F-2 FAIL 12/1** (`run_fut_orb_filters.py`): narrow-range days LOSE (t -1.2/-0.9); gap days lean + (MNQ +$26.66/trade t 1.16) but far from t 2.5. Was: ORB with filters that are known at entry: overnight gap size, first-range width vs the 20-day average, day of week, CPI/FOMC days.
+3. SKIPPED (already known: SPY overnight vs day drift FAILED in round6 -- same economics on ES). Was: Session drift checks (the overnight vs regular-hours split on MES), 2-year hourly.
+4. ~~Kalshi S&P vs futures~~ **PM-12 DONE 12/1** (`run_fut_kalshi15.py`): KXINX15M vs live MES path, 307 trades +3.5c, t 1.33 (FAIL, n of days small) but every threshold positive and the stale-futures placebo loses (t -2.33). **PM-12b out-of-sample retest pre-declared for ~early Jan (>=300 new windows from 12/2).** Daily KXINX/KXNASDAQ100 ladders: only 21 events/month -- too few.
+
+5. ~~New idea F-3 VIX-contango SVXY (volatility risk premium)~~ **FAIL 12/1** (`run_fut_vrp.py`): Sharpe 0.54 vs SPY 0.84, worst drop -67% (Feb 2018).
+
+**Futures-lane scoreboard 12/1:** every intraday futures rule tested on free data is break-even or worse after costs; the one live lead is the
+CROSSOVER -- Kalshi's S&P 15-min market vs the live futures path (PM-12, retest ~early Jan). Paper ETH short + 1-min archive keep running on GitHub.
 
 ## User context
 - PrizePicks roll is $92.25 (reconciled 12/1: $77.25 cash + $15 riding).
