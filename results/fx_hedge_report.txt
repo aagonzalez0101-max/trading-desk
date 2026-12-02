@@ -1,0 +1,10 @@
+F-6 FX hedge rebalance (% per trade)
+  first half : n=45 net %-36.42 avg -0.8094 win 33% t -2.26
+  second half: n=46 net %-6.52 avg -0.1418 win 41% t -0.73
+  all        : n=91 net %-42.94 avg -0.4719 win 37% t -2.31  perm p=0.985  -> FAIL
+  threshold 1%: n=151 avg -0.398% t -2.33
+  threshold 3%: n=52 avg -0.388% t -1.68
+  window 4: n=92 avg -0.447% t -2.39
+  window 6: n=80 avg -0.436% t -1.80
+  placebo mid-month x100: t median -2.13, 95th -0.55
+  drop best 2: -42.94% -> -52.31%

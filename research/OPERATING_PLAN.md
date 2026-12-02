@@ -48,6 +48,7 @@ logged, graded, reported. Real money is NOT part of this plan; the user decides 
 **12/1 PASS -> PAPER: F-5 pension month-end rebalancing** (`run_fut_monthend.py`, `strategies/pension_rebal.py`): fade a >2% SPY-vs-TLT month-to-date
 gap 5 trading days before month-end, dollar-neutral, to the last close. 2002-26 n=207 +0.51%/trade t 2.26 (borderline; ~8-9 trades/yr). Paper in the
 $10k account via IVV/SPTL, $2,000/leg, market-on-close at 15:40 ET (kicker -> phase2.yml job 'pension'). First possible entry Wed 12/23, exit 12/31.
+**12/2: CONFIRMED on EFA (t 2.89) and EEM (t 2.90) -- each passes the full bar -> 2 more paper sleeves (VEA/VGLT and EEM/TLH, $1,000/leg).**
 
 **STANDING RULE (user 12/1): the research loop runs NONSTOP until a strategy passes** -- every session and every cloud run takes the
 next idea the moment a verdict lands. The bar itself never moves; a near-miss gets an out-of-sample retest, never a pass.

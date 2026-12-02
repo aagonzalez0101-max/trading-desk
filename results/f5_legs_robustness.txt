@@ -1,0 +1,20 @@
+== EFA leg: n=212 avg +0.605% t +2.89
+  threshold 1%: n=247 avg +0.535% t +2.89
+  threshold 3%: n=176 avg +0.664% t +2.77
+  window 4: n=198 avg +0.363% t +1.67
+  window 6: n=208 avg +0.532% t +2.33
+  enter 1 day later: n=212 avg +0.307% t +1.47
+  placebo mid-month x100: t median -1.46, 95th +0.02
+  drop best 2: avg +0.461% t +2.49
+  2002-2013: n=102 avg +0.741% t +2.03
+  2014-2026: n=110 avg +0.478% t +2.16
+== EEM leg: n=227 avg +0.803% t +2.94
+  threshold 1%: n=260 avg +0.787% t +3.15
+  threshold 3%: n=189 avg +0.827% t +2.61
+  window 4: n=216 avg +0.583% t +2.15
+  window 6: n=220 avg +0.865% t +3.19
+  enter 1 day later: n=227 avg +0.477% t +1.82
+  placebo mid-month x100: t median -0.99, 95th +1.13
+  drop best 2: avg +0.561% t +2.63
+  2002-2013: n=109 avg +1.044% t +2.13
+  2014-2026: n=118 avg +0.579% t +2.18

@@ -1,0 +1,9 @@
+F-7 SPY long only in opex weeks (% per week)
+  first half : n=203 net %+24.38 avg +0.1201 win 56% t +0.67
+  second half: n=204 net %-27.03 avg -0.1325 win 50% t -0.82
+  all        : n=407 net %-2.65 avg -0.0065 win 53% t -0.05  perm p=0.526  -> FAIL
+  non-opex weeks: placebo x200 avg +0.018% (95th +0.195%) vs opex -0.007%; opex beats 40%
+  1993-2009: n=203 avg +0.120% t +0.67
+  2010-2026: n=204 avg -0.133% t -0.82
+  QQQ: n=334 avg -0.075% t -0.40
+  week AFTER opex (descriptive): avg +0.180% t +1.68
