@@ -1,0 +1,24 @@
+F-18 EWJ-TLT fade, 15:45 signal (% per trade) -- needs t >= 2.5
+  first half : n=149 net %-1.65 avg -0.0111 win 49% t -0.04
+  second half: n=149 net %+30.57 avg +0.2052 win 52% t +1.05
+  all        : n=298 net %+28.92 avg +0.0971 win 51% t +0.60  perm p=0.280  -> FAIL
+  placebo random days x100: t median -0.90, 95th +0.52
+
+F-18 FXI-TLT fade, 15:45 signal (% per trade) -- needs t >= 2.5
+  first half : n=254 net %+14.43 avg +0.0568 win 49% t +0.30
+  second half: n=254 net %+64.58 avg +0.2543 win 53% t +1.33
+  all        : n=508 net %+79.01 avg +0.1555 win 51% t +1.16  perm p=0.130  -> FAIL
+  placebo random days x100: t median -0.83, 95th +1.03
+
+F-18 VGK-TLT fade, 15:45 signal (% per trade) -- needs t >= 2.5
+  first half : n=140 net %-9.40 avg -0.0671 win 46% t -0.21
+  second half: n=140 net %+23.76 avg +0.1697 win 50% t +0.79
+  all        : n=280 net %+14.36 avg +0.0513 win 48% t +0.27  perm p=0.403  -> FAIL
+  placebo random days x100: t median -0.95, 95th +0.80
+
+F-18 EWZ-TLT fade, 15:45 signal (% per trade) -- CONTROL (market open in US hours)
+  first half : n=307 net %+67.63 avg +0.2203 win 51% t +0.90
+  second half: n=308 net %-97.45 avg -0.3164 win 47% t -1.73
+  all        : n=615 net %-29.82 avg -0.0485 win 49% t -0.32  perm p=0.613  -> FAIL
+  placebo random days x100: t median -0.70, 95th +0.86
+

@@ -1,0 +1,16 @@
+F-17 QQQ-TLT fade, 15:45 signal (% per trade) -- needs t >= 2.5
+  first half : n=191 net %+36.43 avg +0.1907 win 51% t +0.80
+  second half: n=192 net %+51.12 avg +0.2662 win 55% t +1.32
+  all        : n=383 net %+87.55 avg +0.2286 win 53% t +1.46  perm p=0.069  -> FAIL
+  threshold 2.4%: n=283 avg +0.107% t +0.56
+  placebo random days x100: t median -0.98, 95th +0.34
+  drop best 2: avg +0.155% t +1.05
+
+F-17 IWM-TLT fade, 15:45 signal (% per trade) -- needs t >= 2.5
+  first half : n=200 net %-65.82 avg -0.3291 win 42% t -1.20
+  second half: n=201 net %+38.32 avg +0.1907 win 55% t +1.08
+  all        : n=401 net %-27.50 avg -0.0686 win 48% t -0.42  perm p=0.663  -> FAIL
+  threshold 2.4%: n=282 avg +0.030% t +0.14
+  placebo random days x100: t median -0.85, 95th +0.61
+  drop best 2: avg -0.140% t -0.90
+
