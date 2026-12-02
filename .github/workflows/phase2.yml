@@ -15,7 +15,7 @@ on:
   workflow_dispatch:
     inputs:
       job:
-        description: "daily | fomc | status | review | quarterly"
+        description: "daily | fomc | status | pension | review | quarterly"
         default: daily
 
 concurrency:
@@ -63,6 +63,10 @@ jobs:
       - name: Health check (read-only, no orders) -- kicker starts it once a day
         if: inputs.job == 'status' || github.event_name == 'push'
         run: python run_phase2.py --status
+
+      - name: F-5 pension month-end rebalance (paper; acts only on entry/exit days) -- kicker starts it at 15:40 ET
+        if: inputs.job == 'pension'
+        run: python -m strategies.pension_rebal
 
       - name: Phase 2 review (manual)
         if: inputs.job == 'review' || inputs.job == 'quarterly'

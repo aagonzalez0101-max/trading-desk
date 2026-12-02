@@ -104,6 +104,16 @@ class Paper:
             if not token:
                 return out
 
+    def order_moc(self, symbol, side, qty):
+        """market-on-close: fills at the 4pm closing auction (submit before ~15:50 ET). Whole shares (needed for shorts)."""
+        return self._req("POST", "/v2/orders", json={"symbol": symbol, "side": side, "type": "market", "time_in_force": "cls", "qty": str(int(qty))})
+
+    def last_price(self, symbol):
+        """latest trade (free real-time IEX feed)."""
+        r = self.s.get(f"https://data.alpaca.markets/v2/stocks/{symbol}/trades/latest", params={"feed": "iex"}, timeout=30)
+        r.raise_for_status()
+        return float(r.json()["trade"]["p"])
+
     def sell(self, symbol, qty):
         order = {"symbol": symbol, "side": "sell", "type": "market", "time_in_force": "day", "qty": str(qty)}
         return self._req("POST", "/v2/orders", json=order)

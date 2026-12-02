@@ -9,8 +9,10 @@ run_phase2.py does nothing the second time once the month's decision is made, an
 import datetime, json, subprocess, sys, time
 
 TARGETS = [("phase2.yml", "fomc", 17, 15), ("phase2.yml", "daily", 21, 30),
-           ("futures.yml", "nightly", 23, 15)]          # 12/1: futures archive + ETH paper moved off the PC
+           ("futures.yml", "nightly", 23, 15),          # 12/1: futures archive + ETH paper moved off the PC
+           ("phase2.yml", "pension", 15, 40, "America/New_York")]   # 12/1: F-5 pension rebalance, 15:40 ET (market-on-close cutoff ~15:50)
 WINDOW = 45
+WINDOWS = {"pension": 8}                            # must land before the ~15:50 ET market-on-close cutoff
 
 
 def gh(*args):
@@ -23,7 +25,7 @@ def ran_today(job, now, since=None, wf="phase2.yml"):
     if code:
         return True                                   # can't tell -> don't risk a storm of dispatches
     day = now.date().isoformat()
-    sched = {"fomc": "15 17,18", "daily": "30 21", "status": "status", "nightly": "nightly"}[job]
+    sched = {"fomc": "15 17,18", "daily": "30 21", "status": "status", "nightly": "nightly", "pension": "pension"}[job]
     for r in json.loads(out or "[]"):
         created = datetime.datetime.fromisoformat(r["createdAt"].replace("Z", "+00:00"))
         # 12/1 fix: GitHub's cron for YESTERDAY fires hours late (seen 03:00-10:00 UTC) and used to count as today's run -> the real one
@@ -41,9 +43,15 @@ def tick():
         print(now.isoformat(timespec="seconds"), "kicked phase2 status ->", code, out or err, flush=True)
     if now.weekday() >= 5:
         return
-    for wf, job, h, m in TARGETS:
-        t0 = now.replace(hour=h, minute=m, second=0, microsecond=0)
-        if t0 <= now <= t0 + datetime.timedelta(minutes=WINDOW) and not ran_today(job, now, since=t0 - datetime.timedelta(minutes=10), wf=wf):
+    for tgt in TARGETS:
+        wf, job, h, m = tgt[:4]
+        if len(tgt) > 4:                                  # a local-time target (follows daylight saving), e.g. 15:40 New York
+            from zoneinfo import ZoneInfo
+            loc = now.astimezone(ZoneInfo(tgt[4]))
+            t0 = loc.replace(hour=h, minute=m, second=0, microsecond=0).astimezone(datetime.timezone.utc)
+        else:
+            t0 = now.replace(hour=h, minute=m, second=0, microsecond=0)
+        if t0 <= now <= t0 + datetime.timedelta(minutes=WINDOWS.get(job, WINDOW)) and not ran_today(job, now, since=t0 - datetime.timedelta(minutes=10), wf=wf):
             code, out, err = gh("workflow", "run", wf, "--ref", "main", "-f", f"job={job}")
             print(now.isoformat(timespec="seconds"), "kicked", wf, job, "->", code, out or err, flush=True)
 

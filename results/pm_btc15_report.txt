@@ -1,0 +1,11 @@
+PM-13: windows 5696, trades 4901 (YES 2464 / NO 2437), median entry minute 3.0
+  per contract: net $-126.13 avg -0.0257, won 40.3% vs Coinbase-path model 48.3% at avg cost 0.404
+PM-13 kalshi BTC 15-min vs Coinbase path (per window)
+  first half : n=2450 net $-67.56 avg -0.0276 win 40% t -3.04
+  second half: n=2451 net $-58.56 avg -0.0239 win 40% t -2.65
+  all        : n=4901 net $-126.13 avg -0.0257 win 40% t -4.02  perm p=1.000  -> FAIL
+  edge >= 2.4c: n=5129 net $-137.60 avg -0.0268 t -4.28
+  edge >= 3.6c: n=4672 net $-116.42 avg -0.0249 t -3.83
+  edge >= 5.0c: n=4027 net $-89.52 avg -0.0222 t -3.19
+  placebo (Coinbase 5 min stale): n=5689 net $-130.93 t -3.64
+  days 61; drop best 2 days: $-126.13 -> $-142.39
