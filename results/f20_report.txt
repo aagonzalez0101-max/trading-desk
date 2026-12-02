@@ -1,0 +1,9 @@
+F-20 SPY-TLT post-rebalance reversal, first 3 days of the new month (% per trade)
+  first half : n=100 net %+65.54 avg +0.6554 win 62% t +2.00
+  second half: n=100 net %+29.48 avg +0.2948 win 53% t +1.06
+  all        : n=200 net %+95.02 avg +0.4751 win 58% t +2.21  perm p=0.014  -> PASS
+  2 days: n=201 avg +0.519% t +3.03
+  4 days: n=200 avg +0.732% t +3.01
+  EFA leg: n=211 avg +0.664% t +2.99
+  EEM leg: n=225 avg +0.840% t +3.26
+  placebo mid-month x100: t median +0.09, 95th +1.62
