@@ -59,6 +59,10 @@ Phase 1 pays for Phase 2; Phase 2 research starts NOW (slowly, in parallel) so i
 
 ## Research queue -- Phase 1 (top = next)
 
+**12/1 USER DECISION: FUTURES is the main trading lane (+ prediction markets).** Read `research/FUTURES_HANDOFF_1201.md` first --
+what was tested (crypto leverage grid: 0/1,560 pass; 9:30 candle loses; ORB break-even), what is running (1-min MES/MNQ archive,
+ETH open-short paper), and the futures research queue.
+
 0. **TOP PRIORITY (user 11/22 night): the AGGRESSIVE prediction-market bot -- Polymarket + Kalshi, $20 each, ML + alt
    props only, fully automated, zero user input.** PrizePicks is untouched (betting desk). Build:
    a. Scanner every few minutes: Polymarket + Kalshi game ML, spreads/alt lines and player-prop markets vs Pinnacle de-vigged fair
