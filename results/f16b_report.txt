@@ -1,0 +1,30 @@
+== AGG (2003-09-29 ->)
+F-16b AGG last 3 days (% per trade)
+  first half : n=139 net %+17.39 avg +0.1251 win 65% t +3.64
+  second half: n=139 net %+13.26 avg +0.0954 win 62% t +2.71
+  all        : n=278 net %+30.65 avg +0.1103 win 64% t +4.49  perm p=0.000  -> PASS
+  placebo mid-month: avg -0.047% (95th +0.003%); real +0.110% beats 100%   | needs t >= 2.5
+== MBB (2007-03-16 ->)
+F-16b MBB last 3 days (% per trade)
+  first half : n=118 net %+9.06 avg +0.0768 win 58% t +2.55
+  second half: n=119 net %+12.18 avg +0.1024 win 57% t +2.50
+  all        : n=237 net %+21.24 avg +0.0896 win 58% t +3.53  perm p=0.000  -> PASS
+  placebo mid-month: avg -0.049% (95th -0.002%); real +0.090% beats 100%   | needs t >= 2.5
+== TIP (2003-12-05 ->)
+F-16b TIP last 3 days (% per trade)
+  first half : n=138 net %+22.79 avg +0.1652 win 61% t +2.79
+  second half: n=138 net %+19.45 avg +0.1409 win 61% t +3.06
+  all        : n=276 net %+42.24 avg +0.1530 win 61% t +4.09  perm p=0.000  -> PASS
+  placebo mid-month: avg -0.050% (95th +0.021%); real +0.153% beats 100%   | needs t >= 2.5
+== MUB (2007-09-10 ->)
+F-16b MUB last 3 days (% per trade)
+  first half : n=115 net %+2.65 avg +0.0230 win 56% t +0.46
+  second half: n=116 net %+2.18 avg +0.0188 win 51% t +0.57
+  all        : n=231 net %+4.82 avg +0.0209 win 53% t +0.70  perm p=0.243  -> FAIL
+  placebo mid-month: avg -0.061% (95th +0.001%); real +0.021% beats 98%   | needs t >= 2.5
+== EMB (2007-12-19 ->)
+F-16b EMB last 3 days (% per trade)
+  first half : n=114 net %+38.02 avg +0.3335 win 64% t +2.26
+  second half: n=114 net %+5.71 avg +0.0501 win 54% t +0.66
+  all        : n=228 net %+43.73 avg +0.1918 win 59% t +2.31  perm p=0.006  -> PASS
+  placebo mid-month: avg -0.099% (95th +0.015%); real +0.192% beats 100%   | needs t >= 2.5

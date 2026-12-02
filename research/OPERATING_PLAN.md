@@ -56,6 +56,9 @@ signal; ~38 trades/yr; IEMG/SCHQ $1,000/leg MOC, exit 2 days later; same 15:40 E
 **12/2 COLLECTING: K-NC1 in-game near-certain** (`collect_ingame.py`, `.github/workflows/ingame.yml`): Kalshi game-winner prices + ESPN live
 score/clock every ~30 s; rule pre-declared in sweep_log; test at >= 2 weeks (~12/16+).
 
+**12/2 PASS -> PAPER: F-16 bond month-end index extension** (`strategies/lqd_month_end.py`): hold LQD/AGG/TIP over the last 3 trading days of the month
+(LQD t 3.53, AGG t 4.49, TIP t 4.09, MBB t 3.53; munis/EM fail as the mechanism predicts). $1,000 each, MOC, same 15:40 ET job. First 12/28 -> 12/31.
+
 **STANDING RULE (user 12/1): the research loop runs NONSTOP until a strategy passes** -- every session and every cloud run takes the
 next idea the moment a verdict lands. The bar itself never moves; a near-miss gets an out-of-sample retest, never a pass.
 

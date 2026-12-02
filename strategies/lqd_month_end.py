@@ -12,12 +12,21 @@ from strategies.pension_rebal import ET, month_days, send, notify
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 STATE = os.path.join(ROOT, "results", "lqd_month_end_state.json")
-NAME, SYM, SIZE = "lqd_month_end@10k", "LQD", 1000.0
+# 12/2: AGG and TIP passed too (F-16b, t 4.49 / 4.09) -> one sleeve per ETF, same rule
+SLEEVES = [("lqd_month_end@10k", "LQD", 1000.0), ("agg_month_end@10k", "AGG", 1000.0), ("tip_month_end@10k", "TIP", 1000.0)]
 
 
 def run(status=False):
     api = Paper("10k"); today = datetime.datetime.now(ET).date()
-    s = json.load(open(STATE)) if os.path.exists(STATE) else {"open": None, "history": []}
+    allst = json.load(open(STATE)) if os.path.exists(STATE) else {}
+    for NAME, SYM, SIZE in SLEEVES:
+        s = allst.setdefault(NAME, {"open": None, "history": []})
+        one(api, today, s, NAME, SYM, SIZE, status)
+    if not status:
+        json.dump(allst, open(STATE, "w"), indent=1)
+
+
+def one(api, today, s, NAME, SYM, SIZE, status):
     o = s.get("open")
     if o and not status:                                 # record fills
         for k in ("entry", "exit"):
@@ -32,13 +41,13 @@ def run(status=False):
             with ledger.using(ledger.PHASE2):
                 ledger.close_trade(o["tid"], exit=o["exit_px"], net=net, note="LQD %d @ %.2f -> %.2f" % (o["qty"], o["entry_px"], o["exit_px"]))
             s["history"].append(o); s["open"] = o = None
-            notify("EXIT", "LQD month-end (paper): closed, net $%+.2f" % net)
+            notify("EXIT", "%s month-end (paper): closed, net $%+.2f" % (SYM, net))
     days, _ = month_days(api, today)
     if today not in days:
-        print("lqd month-end: not a trading day")
+        print("%s month-end: not a trading day" % SYM)
     else:
         entry_day, exit_day = days[-4], days[-1]
-        print("lqd month-end: today %s | buy %s, sell %s | open: %s" % (today, entry_day, exit_day, bool(o)))
+        print("%s month-end: today %s | buy %s, sell %s | open: %s" % (SYM, today, entry_day, exit_day, bool(o)))
         if not status:
             if today == entry_day and not o:
                 ok, why = guard.allow("PAPER", SIZE, strategy=NAME)
@@ -47,14 +56,12 @@ def run(status=False):
                     with ledger.using(ledger.PHASE2):
                         tid = ledger.open_trade("PAPER", "STRATEGY", NAME, "alpaca", SYM, "LONG", q, px, q * px, note="month-end index extension")
                     s["open"] = dict(tid=tid, qty=q, opened=today.isoformat(), exit_day=exit_day.isoformat(), entry_id=r["id"], entry_px=None)
-                    notify("FILL", "LQD month-end (paper): buy %d LQD market-on-close, sell %s" % (q, exit_day))
+                    notify("FILL", "%s month-end (paper): buy %d %s market-on-close, sell %s" % (SYM, q, SYM, exit_day))
                 else:
                     print("guard:", why)
             elif o and today.isoformat() >= o["exit_day"] and not o.get("exit_id"):
                 r = send(api, SYM, "sell", o["qty"]); o["exit_id"] = r["id"]; o["exit_px"] = None
-                print("lqd month-end: exit market-on-close sent")
-    if not status:
-        json.dump(s, open(STATE, "w"), indent=1)
+                print("%s month-end: exit market-on-close sent" % SYM)
 
 
 if __name__ == "__main__":
