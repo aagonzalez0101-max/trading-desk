@@ -72,6 +72,10 @@ jobs:
         if: always() && inputs.job == 'pension'
         run: python -m strategies.close_fade
 
+      - name: F-16 LQD month-end (paper; trades only on the 4th-to-last and last trading day) -- same 15:40 ET job
+        if: always() && inputs.job == 'pension'
+        run: python -m strategies.lqd_month_end
+
       - name: Phase 2 review (manual)
         if: inputs.job == 'review' || inputs.job == 'quarterly'
         run: python run_phase2.py --review ${{ inputs.job == 'quarterly' && 'quarterly' || '' }}

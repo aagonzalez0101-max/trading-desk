@@ -1,0 +1,20 @@
+F-16 LQD last 3 days of the month (% per trade)
+  first half : n=146 net %+21.43 avg +0.1468 win 62% t +2.54
+  second half: n=146 net %+18.75 avg +0.1285 win 58% t +2.44
+  all        : n=292 net %+40.19 avg +0.1376 win 60% t +3.53  perm p=0.001  -> PASS
+  last 2 days: n=292 avg +0.114% t +3.75
+  last 4 days: n=292 avg +0.164% t +3.56
+  placebo mid-month 3-day holds x200: avg -0.056% (95th +0.037%) vs real +0.138%; beats 100%
+  first decade: n=137 avg +0.153% t +2.50
+  second decade: n=155 avg +0.124% t +2.48
+
+F-16 HYG last 3 days of the month (% per trade)
+  first half : n=118 net %+21.87 avg +0.1854 win 61% t +1.40
+  second half: n=118 net %+8.08 avg +0.0684 win 54% t +1.18
+  all        : n=236 net %+29.95 avg +0.1269 win 58% t +1.76  perm p=0.038  -> FAIL
+  last 2 days: n=236 avg +0.048% t +0.88
+  last 4 days: n=236 avg +0.183% t +2.14
+  placebo mid-month 3-day holds x200: avg -0.064% (95th +0.058%) vs real +0.127%; beats 100%
+  first decade: n=81 avg +0.216% t +1.18
+  second decade: n=155 avg +0.081% t +1.48
+
