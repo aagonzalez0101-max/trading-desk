@@ -1,0 +1,26 @@
+SPY trading days 2707
+F-15 SPY last half hour with the day's move, |move| > 1% (% per trade, 0.02%/side)
+  first half : n=304 net %-9.21 avg -0.0303 win 43% t -0.81
+  second half: n=304 net %-10.42 avg -0.0343 win 41% t -2.00
+  all        : n=608 net %-19.63 avg -0.0323 win 42% t -1.58  perm p=0.944  -> FAIL
+  threshold 0.8%: n=822 avg -0.037% t -2.35
+  threshold 1.2%: n=469 avg -0.020% t -0.80
+  stress cost 0.05%/side: n=608 avg -0.092% t -4.50
+  placebo (quiet days, random side): n=1010 avg -0.037% t -6.13
+  drop best 2 days: total -19.63% -> -26.86%
+  2016-2020: n=249 avg -0.002% t -0.05
+  2021-2026: n=359 avg -0.053% t -3.29
+
+QQQ trading days 2705
+F-15 QQQ last half hour with the day's move, |move| > 1% (% per trade, 0.02%/side)
+  first half : n=467 net %+1.59 avg +0.0034 win 46% t +0.12
+  second half: n=468 net %-22.74 avg -0.0486 win 41% t -3.38
+  all        : n=935 net %-21.15 avg -0.0226 win 44% t -1.42  perm p=0.918  -> FAIL
+  threshold 0.8%: n=1167 avg -0.027% t -2.04
+  threshold 1.2%: n=753 avg -0.016% t -0.84
+  stress cost 0.05%/side: n=935 avg -0.083% t -5.17
+  placebo (quiet days, random side): n=759 avg -0.033% t -4.37
+  drop best 2 days: total -21.15% -> -30.42%
+  2016-2020: n=357 avg +0.015% t +0.42
+  2021-2026: n=578 avg -0.046% t -3.36
+

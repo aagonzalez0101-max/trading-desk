@@ -1,0 +1,12 @@
+long-end auctions on trading days: 688 | auction weeks: 424
+F-11 TLT auction-week recovery (% per trade, 2004-2026)
+  first half : n=212 net %+8.73 avg +0.0412 win 56% t +0.48
+  second half: n=212 net %-45.60 avg -0.2151 win 46% t -1.83
+  all        : n=424 net %-36.87 avg -0.0870 win 51% t -1.19  perm p=0.882  -> FAIL
+  exit +1 days: n=424 avg -0.129% t -2.13
+  exit +3 days: n=424 avg -0.062% t -0.75
+  IEF instead: n=424 avg -0.127% t -3.75
+  pre-auction sag (5 days before -> auction close): avg -0.230% t -2.41 (n=424)
+  placebo (random non-auction weeks, same length) x200: avg -0.152% (95th -0.030%) vs real -0.087%; real beats 82%
+  2004-2014: n=165 avg +0.133% t +1.36
+  2015-2026: n=259 avg -0.227% t -2.25

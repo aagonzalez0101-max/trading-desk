@@ -71,17 +71,18 @@ SURPLUS (the betting desk's plan says above ~$5k), never the roll the model plan
 | Polymarket NFL props vs Pinnacle/FanDuel (real trades only) | **FAILED on sample size** 11/23: only 16% of prop markets trade pregame; vs FanDuel 49 ladders +$8.91 t 2.63 (n<100). First raw-mid run was an empty-book artifact. Forward PAPER 11/24-12/1 (real books, GitHub scanner): vs FanDuel 260 bets -2.9c, won 51% vs 58% 'fair' -> FAIL; vs Pinnacle 8 bets | `run_pm_polyprops_b.py`, `strategies/pm_props_scan.py` |
 | FUTURES LANE 12/1: crypto leverage grid (1,560 combos), MES/MNQ 9:30 candle, ORB (+narrow/gap filters), VIX-contango SVXY | **ALL FAILED** (0/1,560; candle -$12.69/trade; ORB t<1.2; SVXY DD -67% vs SPY -34%) | `research/FUTURES_HANDOFF_1201.md`, `run_fut_*.py` |
 | Kalshi S&P 15-min vs live MES futures (PM-12) | **Most promising lead:** 307 trades +3.5c, t 1.33 (FAIL), all thresholds +, stale-futures placebo t -2.33. **Out-of-sample retest PM-12b ~early Jan** | `run_fut_kalshi15.py` |
+| 12/1-12/2 loop: PM-13 Kalshi BTC 15m vs Coinbase path, PM-14 Kalshi/Polymarket arb, PM-16 temps at 4pm, F-4 month-end Treasuries, F-11/F-12 Treasury auctions, F-15 leveraged-ETF close flow | **ALL FAILED** (BTC15 t -4.02; arb cost $1.025; temps already priced; F-4 t 1.99; auction concession ~0.08% < costs; LETF gross ~0) | `run_pm_btc15_path.py`, `run_fut_*.py`, `run_pm_weather_late.py` |
 | Kalshi "buy both sides at 49c" | **FAILED** (-$14 to -$28/day; lone losing leg fills 13%) | `run_kalshi_study.py` |
 | Seconds scalping QQQ (5 ideas) | **FAILED** (edge 0.03-0.15c vs ~2c spread) | `results/replay_scalp.csv` |
 | Forex: 19 variants, 9 chart-pattern families, Alex G rules | **ALL FAILED** after costs 2015-now | `results/sweep_log.csv`, `round5_patterns.csv` |
 | SPY calendar effects, overnight drift | **FAILED** (faded after publication / lost to buy-and-hold) | `round6/7` |
 | Meme-coin jump scalping (Pump.fun, DexScreener) | **FAILED** (every rule -2.5% to -15%/trade; silent coins = rugs) | betting desk 11/9 notes |
-| **Pension month-end rebalancing (F-5): 5 days before month-end, fade a >2% SPY-vs-TLT gap, dollar-neutral, to the last close** | **PASSED** 12/1: 2002-26 n=207 +0.51%/trade t 2.26, both halves/decades +, thresholds 1-3% and windows 4-6d +, placebo fails, drop-best-2 +. Borderline, ~8-9 trades/yr -> paper | `run_fut_monthend.py` |
+| **Pension month-end rebalancing (F-5): 5 days before month-end, fade a >2% SPY-vs-TLT gap, dollar-neutral, to the last close** | **PASSED** 12/1: 2002-26 n=207 +0.51%/trade t 2.26, both halves/decades +, thresholds 1-3% and windows 4-6d +, placebo fails, drop-best-2 +. CONFIRMED on other markets 12/2: EFA leg t 2.89, EEM leg t 2.90 (both halves t>=2). ~8-9 trades/yr -> paper | `run_fut_monthend.py` |
 | **Phase 2 ETF risk parity (8 ETFs, inverse-vol, monthly)** | **PASSED** 2004-26: +7.0%/yr, worst drop -21% vs SPY -55%, Sharpe 0.65 vs 0.52 (but lost to SPY on Sharpe 2015-26). Paper sleeve in $500 + $10k accounts via GitHub Action | `results/PHASE2_STATUS.md` |
 | Phase 2 ETF trend (3/6/12m, 8 and 25 ETFs), dual momentum | **FAILED** (trend-8 beat only 82% of random-signal placebos; wide-25 and dual below SPY's Sharpe) | `results/phase2_backtest_report.txt` |
 | Forex paper ARENA (6 scalpers, OANDA practice) | running since 10/9, all far short of 100 trades; rsi_m5 t -3.2 | `run_arena.py --report` |
 
-Tally: **80+ ideas tested, 3 passed (FOMC drift; Phase 2 risk parity -- a slow allocation; F-5 pension month-end rebalancing -- a forced flow, ~8-9 trades/yr).** That is the honest base rate for retail trading edges -- the next strategy
+Tally: **86+ ideas tested, 3 passed (FOMC drift; Phase 2 risk parity -- a slow allocation; F-5 pension month-end rebalancing -- a forced flow, ~8-9 trades/yr).** That is the honest base rate for retail trading edges -- the next strategy
 needs a reason it should work (a structural edge: fees/rebates, slow-updating prices, a forced flow), not a chart pattern.
 
 # Where to look next (priority order)

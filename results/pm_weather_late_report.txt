@@ -1,0 +1,14 @@
+PM-16 trades 10 (city-days, cooling by 4pm, bracket of max-so-far ask <= 90c)
+  won 60.0% at avg ask 0.396; net $+1.85 avg +0.1848
+  KXHIGHNY   n=  2 won 100% avg ask 0.47 net $+1.03
+  KXHIGHAUS  n=  2 won 100% avg ask 0.68 net $+0.60
+  KXHIGHDEN  n=  3 won 33% avg ask 0.37 net $-0.16
+  KXHIGHPHIL n=  3 won 33% avg ask 0.19 net $+0.38
+PM-16 Kalshi daily high, buy the max-so-far bracket at 4pm when cooling (per city-day)
+  first half : n=5 net $+0.64 avg +0.1277 win 60% t +1.43
+  second half: n=5 net $+1.21 avg +0.2419 win 60% t +1.11
+  all        : n=10 net $+1.85 avg +0.1848 win 60% t +1.64  perm p=0.065  -> FAIL
+  ask cap 0.85: n=9 net $+1.76 t +1.56
+  ask cap 0.95: n=17 net $+1.15 t +0.73
+  placebo (bracket above): n=32 net $-3.07 t -1.95
+  days 10; drop best 2 days: $+1.85 -> $+0.43

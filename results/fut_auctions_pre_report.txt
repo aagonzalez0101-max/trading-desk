@@ -1,0 +1,11 @@
+5Y/7Y auctions on trading days: 491 | auction weeks: 278
+F-12 short IEI 5 days into 5Y/7Y auctions (% per trade)
+  first half : n=139 net %-21.25 avg -0.1529 win 32% t -3.63
+  second half: n=139 net %-30.35 avg -0.2183 win 31% t -4.92
+  all        : n=278 net %-51.60 avg -0.1856 win 32% t -6.07  perm p=1.000  -> FAIL
+  4 days before: n=278 avg -0.204% t -7.55
+  6 days before: n=278 avg -0.177% t -4.92
+  IEF instead: n=278 avg -0.180% t -3.37
+  placebo random non-auction 5-day shorts x200: avg -0.266% (95th -0.209%) vs real -0.186%; real beats 100%
+  2007-2016: n=127 avg -0.151% t -3.31
+  2017-2026: n=151 avg -0.214% t -5.22
