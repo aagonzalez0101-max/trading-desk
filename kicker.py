@@ -8,7 +8,8 @@ run_phase2.py does nothing the second time once the month's decision is made, an
 """
 import datetime, json, subprocess, sys, time
 
-TARGETS = [("fomc", 17, 15), ("daily", 21, 30)]
+TARGETS = [("phase2.yml", "fomc", 17, 15), ("phase2.yml", "daily", 21, 30),
+           ("futures.yml", "nightly", 23, 15)]          # 12/1: futures archive + ETH paper moved off the PC
 WINDOW = 45
 
 
@@ -17,12 +18,12 @@ def gh(*args):
     return r.returncode, r.stdout.strip(), r.stderr.strip()
 
 
-def ran_today(job, now, since=None):
-    code, out, _ = gh("run", "list", "--workflow", "phase2.yml", "--limit", "40", "--json", "createdAt,displayTitle,event")
+def ran_today(job, now, since=None, wf="phase2.yml"):
+    code, out, _ = gh("run", "list", "--workflow", wf, "--limit", "40", "--json", "createdAt,displayTitle,event")
     if code:
         return True                                   # can't tell -> don't risk a storm of dispatches
     day = now.date().isoformat()
-    sched = {"fomc": "15 17,18", "daily": "30 21", "status": "status"}[job]
+    sched = {"fomc": "15 17,18", "daily": "30 21", "status": "status", "nightly": "nightly"}[job]
     for r in json.loads(out or "[]"):
         created = datetime.datetime.fromisoformat(r["createdAt"].replace("Z", "+00:00"))
         # 12/1 fix: GitHub's cron for YESTERDAY fires hours late (seen 03:00-10:00 UTC) and used to count as today's run -> the real one
@@ -40,11 +41,11 @@ def tick():
         print(now.isoformat(timespec="seconds"), "kicked phase2 status ->", code, out or err, flush=True)
     if now.weekday() >= 5:
         return
-    for job, h, m in TARGETS:
+    for wf, job, h, m in TARGETS:
         t0 = now.replace(hour=h, minute=m, second=0, microsecond=0)
-        if t0 <= now <= t0 + datetime.timedelta(minutes=WINDOW) and not ran_today(job, now, since=t0 - datetime.timedelta(minutes=10)):
-            code, out, err = gh("workflow", "run", "phase2.yml", "--ref", "main", "-f", f"job={job}")
-            print(now.isoformat(timespec="seconds"), "kicked phase2", job, "->", code, out or err, flush=True)
+        if t0 <= now <= t0 + datetime.timedelta(minutes=WINDOW) and not ran_today(job, now, since=t0 - datetime.timedelta(minutes=10), wf=wf):
+            code, out, err = gh("workflow", "run", wf, "--ref", "main", "-f", f"job={job}")
+            print(now.isoformat(timespec="seconds"), "kicked", wf, job, "->", code, out or err, flush=True)
 
 
 if __name__ == "__main__":

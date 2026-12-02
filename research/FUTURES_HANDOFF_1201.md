@@ -38,7 +38,13 @@
 - **Fabio Valentini**: ORB / IVB with order flow. Crabel's ORB is the base; it's break-even here without order flow.
 - Nearly every video sells a course, Discord, broker or prop-firm code.
 
-## Running now (both inside `../sports betting/_laptop_nightly.py`, start of each session)
+## MOVED TO GITHUB 12/1 (user: "move the futures jobs to github")
+`.github/workflows/futures.yml`, started by `kicker.py` every weekday 23:15 UTC (5:15pm CT): `futures_archive.py --store collected/futures`
+(one gzip per symbol per month, committed; seeded with the PC's 11/2-12/1 bars so there is no gap) + `paper_eth_open.py` (results/paper_eth_open.jsonl).
+**Betting-desk session: please remove the two `run([...futures_archive.py...])` / `run([...paper_eth_open.py...])` lines from `_laptop_nightly.py`**
+-- two writers on paper_eth_open.jsonl would fight. Local `data/futures_1m_*.csv` can stay as a backup copy.
+
+## (was) Running inside `../sports betting/_laptop_nightly.py`, start of each session
 - **`futures_archive.py`**:
   - What: 1-min MES/MNQ archived to `data/futures_1m_{MES,MNQ}.csv`, about 21k bars each, starting 11/2.
   - Yahoo only keeps ~30 days, so it MUST run at least every ~3 weeks.
