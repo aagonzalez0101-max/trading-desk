@@ -1,0 +1,4 @@
+SHY   n=292 net +0.015% t +1.85 | gross +0.075% vs mid-month gross +0.016% -> month-end excess +0.058%
+VGSH  n=205 net +0.010% t +1.11 | gross +0.070% vs mid-month gross +0.007% -> month-end excess +0.063%
+SCHR  n=196 net +0.111% t +3.85 | gross +0.171% vs mid-month gross -0.009% -> month-end excess +0.181%
+SPTL  n=234 net +0.282% t +3.54 | gross +0.342% vs mid-month gross -0.007% -> month-end excess +0.349%
