@@ -68,6 +68,10 @@ jobs:
         if: inputs.job == 'pension'
         run: python -m strategies.pension_rebal
 
+      - name: F-8c EEM-vs-TLT daily rebalance fade (paper; trades only on >2% days) -- same 15:40 ET job
+        if: always() && inputs.job == 'pension'
+        run: python -m strategies.close_fade
+
       - name: Phase 2 review (manual)
         if: inputs.job == 'review' || inputs.job == 'quarterly'
         run: python run_phase2.py --review ${{ inputs.job == 'quarterly' && 'quarterly' || '' }}

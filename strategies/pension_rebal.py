@@ -54,7 +54,8 @@ def month_days(api, today):
 
 
 def prev_close(api, sym, day):
-    bars = api.daily_bars([sym], day - datetime.timedelta(days=7), (day + datetime.timedelta(days=1)).isoformat())
+    # end at the END of `day` (not "day+1"): the free data plan refuses bars from the last 15 minutes, so a request reaching into today -> 403
+    bars = api.daily_bars([sym], day - datetime.timedelta(days=7), day.isoformat() + "T23:59:00Z")
     rows = [b for b in bars.get(sym, []) if b[0] <= day.isoformat()]
     return float(rows[-1][1])
 

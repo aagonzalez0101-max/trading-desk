@@ -1,0 +1,28 @@
+F-8b EFA vs TLT daily fade, 0.03%/side (% per trade)
+  first half : n=375 net %+95.01 avg +0.2534 win 49% t +1.28
+  second half: n=375 net %+54.95 avg +0.1465 win 48% t +1.02
+  all        : n=750 net %+149.96 avg +0.1999 win 48% t +1.64  perm p=0.050  -> FAIL
+  threshold 1.6%: n=1055 avg +0.162% t +1.73
+  threshold 2.4%: n=540 avg +0.350% t +2.22
+  hold 1: n=949 avg +0.224% t +2.60
+  hold 3: n=617 avg +0.257% t +1.71
+  at the old 0.10%/side: avg -0.080% t -0.66
+  placebo random days x100: t median -1.29, 95th +0.00
+  drop best 2: avg +0.158% t +1.33
+  2002-2013: n=411 avg +0.237% t +1.30
+  2014-2026: n=339 avg +0.155% t +1.00
+
+F-8b EEM vs TLT daily fade, 0.03%/side (% per trade)
+  first half : n=517 net %+221.22 avg +0.4279 win 52% t +2.20
+  second half: n=517 net %+109.10 avg +0.2110 win 52% t +1.76
+  all        : n=1034 net %+330.31 avg +0.3195 win 52% t +2.79  perm p=0.003  -> PASS
+  threshold 1.6%: n=1379 avg +0.246% t +2.66
+  threshold 2.4%: n=771 avg +0.455% t +3.03
+  hold 1: n=1345 avg +0.195% t +2.40
+  hold 3: n=849 avg +0.362% t +2.49
+  at the old 0.10%/side: avg +0.039% t +0.34
+  placebo random days x100: t median -0.99, 95th +0.66
+  drop best 2: avg +0.269% t +2.47
+  2002-2013: n=570 avg +0.361% t +2.02
+  2014-2026: n=464 avg +0.268% t +2.08
+

@@ -50,6 +50,9 @@ gap 5 trading days before month-end, dollar-neutral, to the last close. 2002-26 
 $10k account via IVV/SPTL, $2,000/leg, market-on-close at 15:40 ET (kicker -> phase2.yml job 'pension'). First possible entry Wed 12/23, exit 12/31.
 **12/2: CONFIRMED on EFA (t 2.89) and EEM (t 2.90) -- each passes the full bar -> 2 more paper sleeves (VEA/VGLT and EEM/TLH, $1,000/leg).**
 
+**12/2 PASS -> PAPER: F-8c EEM-vs-TLT daily rebalance fade** (`run_f8c.py`, `strategies/close_fade.py`): 2016-26 n=379 +0.41%/trade t 2.93 with a 15:45
+signal; ~38 trades/yr; IEMG/SCHQ $1,000/leg MOC, exit 2 days later; same 15:40 ET kicker job as F-5. Rests on realistic costs (0.03%/side).
+
 **STANDING RULE (user 12/1): the research loop runs NONSTOP until a strategy passes** -- every session and every cloud run takes the
 next idea the moment a verdict lands. The bar itself never moves; a near-miss gets an out-of-sample retest, never a pass.
 

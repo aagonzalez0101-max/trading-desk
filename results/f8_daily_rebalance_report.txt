@@ -1,0 +1,12 @@
+F-8 fade a >2% SPY-vs-TLT day for 2 days (% per trade)
+  first half : n=373 net %-86.33 avg -0.2315 win 45% t -1.31
+  second half: n=374 net %-43.64 avg -0.1167 win 45% t -0.75
+  all        : n=747 net %-129.97 avg -0.1740 win 45% t -1.48  perm p=0.929  -> FAIL
+  threshold 1.6%: n=1058 avg -0.170% t -1.89
+  threshold 2.4%: n=538 avg -0.103% t -0.67
+  hold 1: n=942 avg -0.114% t -1.41
+  hold 3: n=609 avg -0.189% t -1.35
+  placebo random days/sides x100: t median -4.46, 95th -3.25
+  drop best 2: avg -0.209% t -1.82
+  2002-2013: n=406 avg -0.240% t -1.46
+  2014-2026: n=341 avg -0.095% t -0.57
