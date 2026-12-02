@@ -17,14 +17,17 @@ def gh(*args):
     return r.returncode, r.stdout.strip(), r.stderr.strip()
 
 
-def ran_today(job, now):
+def ran_today(job, now, since=None):
     code, out, _ = gh("run", "list", "--workflow", "phase2.yml", "--limit", "40", "--json", "createdAt,displayTitle,event")
     if code:
         return True                                   # can't tell -> don't risk a storm of dispatches
     day = now.date().isoformat()
     sched = {"fomc": "15 17,18", "daily": "30 21", "status": "status"}[job]
     for r in json.loads(out or "[]"):
-        if r["createdAt"][:10] == day and (job in r["displayTitle"] or sched in r["displayTitle"]):
+        created = datetime.datetime.fromisoformat(r["createdAt"].replace("Z", "+00:00"))
+        # 12/1 fix: GitHub's cron for YESTERDAY fires hours late (seen 03:00-10:00 UTC) and used to count as today's run -> the real one
+        # was skipped (12/1 daily). Only runs started at/after today's target time (minus 10 min) count.
+        if r["createdAt"][:10] == day and (since is None or created >= since) and (job in r["displayTitle"] or sched in r["displayTitle"]):
             return True
     return False
 
@@ -39,7 +42,7 @@ def tick():
         return
     for job, h, m in TARGETS:
         t0 = now.replace(hour=h, minute=m, second=0, microsecond=0)
-        if t0 <= now <= t0 + datetime.timedelta(minutes=WINDOW) and not ran_today(job, now):
+        if t0 <= now <= t0 + datetime.timedelta(minutes=WINDOW) and not ran_today(job, now, since=t0 - datetime.timedelta(minutes=10)):
             code, out, err = gh("workflow", "run", "phase2.yml", "--ref", "main", "-f", f"job={job}")
             print(now.isoformat(timespec="seconds"), "kicked phase2", job, "->", code, out or err, flush=True)
 

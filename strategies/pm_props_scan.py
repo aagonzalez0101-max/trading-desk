@@ -168,7 +168,7 @@ def settle():
             cid = (r.get("note") or "").split("cid=")[-1].split()[0] if "cid=" in (r.get("note") or "") else None
             if not cid:
                 continue
-            ms = j(f"{G}/markets", params=dict(condition_ids=cid)) or []
+            ms = j(f"{G}/markets", params=dict(condition_ids=cid, closed="true")) or []      # gamma hides closed markets unless asked (12/1 fix)
             if not ms or not ms[0].get("closed"):
                 continue
             px = [float(x) for x in json.loads(ms[0]["outcomePrices"])]
