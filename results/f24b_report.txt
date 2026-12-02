@@ -1,0 +1,7 @@
+F-24b short the quarter's best country vs EFA, 5 days (% per trade)
+  first half : n=50 net %-33.51 avg -0.6702 win 34% t -2.16
+  second half: n=50 net %-11.69 avg -0.2338 win 44% t -0.70
+  all        : n=100 net %-45.20 avg -0.4520 win 39% t -1.98  perm p=0.976  -> FAIL
+  hold 3: n=100 avg -0.362% t -1.99
+  hold 7: n=100 avg -0.292% t -1.31
+  placebo mid-quarter x100: t median -1.28, 95th +0.24

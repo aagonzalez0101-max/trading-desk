@@ -1,0 +1,26 @@
+F-23 GOVT last 3 days (% per trade, from 2012-02-24) -- needs t >= 2.5
+  first half : n=89 net %+5.74 avg +0.0645 win 60% t +1.89
+  second half: n=89 net %+12.58 avg +0.1413 win 56% t +2.40
+  all        : n=178 net %+18.32 avg +0.1029 win 58% t +3.02  perm p=0.001  -> PASS
+  placebo mid-month avg -0.083%; real +0.103% beats 100%
+
+F-23 SCHR last 3 days (% per trade, from 2010-08-05) -- needs t >= 2.5
+  first half : n=98 net %+9.96 avg +0.1017 win 62% t +2.79
+  second half: n=98 net %+11.86 avg +0.1211 win 56% t +2.69
+  all        : n=196 net %+21.83 avg +0.1114 win 59% t +3.85  perm p=0.000  -> PASS
+  placebo mid-month avg -0.069%; real +0.111% beats 100%
+
+F-23 SPTL last 3 days (% per trade, from 2007-05-30) -- needs t >= 2.5
+  first half : n=117 net %+40.57 avg +0.3468 win 62% t +3.01
+  second half: n=117 net %+25.37 avg +0.2169 win 60% t +1.97
+  all        : n=234 net %+65.95 avg +0.2818 win 61% t +3.54  perm p=0.000  -> PASS
+  placebo mid-month avg -0.076%; real +0.282% beats 100%
+
+F-24 buy the quarter's worst sector vs SPY, 5 days into the new quarter (% per trade)
+  first half : n=55 net %-23.67 avg -0.4304 win 40% t -1.38
+  second half: n=56 net %+8.04 avg +0.1436 win 41% t +0.37
+  all        : n=111 net %-15.63 avg -0.1408 win 41% t -0.57  perm p=0.710  -> FAIL
+  hold 3: n=111 avg -0.143% t -0.69
+  hold 7: n=111 avg -0.143% t -0.47
+  short the quarter's best sector (descriptive): n=111 avg +0.602% t +2.45
+  placebo mid-quarter x100: t median -0.86, 95th +0.62

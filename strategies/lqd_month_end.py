@@ -13,7 +13,8 @@ from strategies.pension_rebal import ET, month_days, send, notify
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 STATE = os.path.join(ROOT, "results", "lqd_month_end_state.json")
 # 12/2: AGG and TIP passed too (F-16b, t 4.49 / 4.09) -> one sleeve per ETF, same rule
-SLEEVES = [("lqd_month_end@10k", "LQD", 1000.0), ("agg_month_end@10k", "AGG", 1000.0), ("tip_month_end@10k", "TIP", 1000.0)]
+SLEEVES = [("lqd_month_end@10k", "LQD", 1000.0), ("agg_month_end@10k", "AGG", 1000.0), ("tip_month_end@10k", "TIP", 1000.0),
+           ("schr_month_end@10k", "SCHR", 1000.0)]                       # 12/2 F-23: Treasuries pass too (SCHR t 3.85)
 
 
 def run(status=False):
