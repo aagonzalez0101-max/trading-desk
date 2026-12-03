@@ -87,7 +87,7 @@ SURPLUS (the betting desk's plan says above ~$5k), never the roll the model plan
 | Phase 2 ETF trend (3/6/12m, 8 and 25 ETFs), dual momentum | **FAILED** (trend-8 beat only 82% of random-signal placebos; wide-25 and dual below SPY's Sharpe) | `results/phase2_backtest_report.txt` |
 | Forex paper ARENA (6 scalpers, OANDA practice) | running since 10/9, all far short of 100 trades; rsi_m5 t -3.2 | `run_arena.py --report` |
 
-Tally: **110+ ideas tested, 5 passed (FOMC drift; Phase 2 risk parity -- a slow allocation; F-5 pension month-end rebalancing -- a forced flow, ~8-9 trades/yr, confirmed on EFA/EEM; F-8c EEM-TLT daily rebalance fade, ~38 trades/yr; F-16 LQD month-end, 12/yr).** That is the honest base rate for retail trading edges -- the next strategy
+Tally: **111+ ideas tested, 5 passed (FOMC drift; Phase 2 risk parity -- a slow allocation; F-5 pension month-end rebalancing -- a forced flow, ~8-9 trades/yr, confirmed on EFA/EEM; F-8c EEM-TLT daily rebalance fade, ~38 trades/yr; F-16 LQD month-end, 12/yr).** That is the honest base rate for retail trading edges -- the next strategy
 needs a reason it should work (a structural edge: fees/rebates, slow-updating prices, a forced flow), not a chart pattern.
 
 # Where to look next (priority order, rewritten 12/2 from 106+ tests)

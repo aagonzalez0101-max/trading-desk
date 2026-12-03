@@ -1,0 +1,7 @@
+F-30 short SPY around corporate tax dates (% per trade)
+  first half : n=84 net %-52.22 avg -0.6217 win 35% t -2.46
+  second half: n=85 net %-24.00 avg -0.2823 win 39% t -1.46
+  all        : n=169 net %-76.22 avg -0.4510 win 37% t -2.83  perm p=0.997  -> FAIL
+  placebo non-tax mid-month windows: avg -0.194% (95th +0.026%) vs real -0.451%; beats 4%
+  1993-2009: n=85 avg -0.605% t -2.41
+  2010-2026: n=84 avg -0.295% t -1.51
