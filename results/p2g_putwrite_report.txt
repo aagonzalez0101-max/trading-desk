@@ -1,0 +1,10 @@
+^PUT  CAGR +8.4% vol 15.2% Sharpe 0.52 worst DD -37.1%
+SPY   CAGR +10.1% vol 19.3% Sharpe 0.52 worst DD -55.2%
+P2-G PutWrite index monthly % (1996-2026)
+  first half : n=182 net %+135.22 avg +0.7430 win 72% t +2.89
+  second half: n=182 net %+128.42 avg +0.7056 win 76% t +3.77
+  all        : n=364 net %+263.64 avg +0.7243 win 74% t +4.56  perm p=0.000  -> PASS
+  1996-2010 ^PUT  CAGR +8.9% Sharpe 0.58 DD -37.1%
+  1996-2010 SPY   CAGR +6.3% Sharpe 0.33 DD -55.2%
+  2011-2026 ^PUT  CAGR +8.0% Sharpe 0.46 DD -30.0%
+  2011-2026 SPY   CAGR +13.7% Sharpe 0.75 DD -33.7%

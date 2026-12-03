@@ -1,0 +1,6 @@
+Claim A (2004-2026):
+2004-26    open +0.0408%/day (n=3170) vs blackout +0.0545%/day (n=2596) -> diff -0.0137%/day t -0.44 p 0.660 | per year diff ~-3.4%
+2004-14    open +0.0408%/day (n=1519) vs blackout +0.0342%/day (n=1250) -> diff +0.0066%/day t +0.14 p 0.890 | per year diff ~+1.7%
+2015-26    open +0.0407%/day (n=1651) vs blackout +0.0732%/day (n=1346) -> diff -0.0325%/day t -0.79 p 0.427 | per year diff ~-8.2%
+Claim B (should be ~0, 1993-2003):
+1993-03    open +0.0569%/day (n=1511) vs blackout +0.0356%/day (n=1241) -> diff +0.0212%/day t +0.47 p 0.635 | per year diff ~+5.4%
