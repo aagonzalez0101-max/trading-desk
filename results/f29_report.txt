@@ -1,0 +1,9 @@
+
+additions with an announcement date: 156
+F-29 buy S&P additions from announcement (+1 day) to the effective close vs SPY (% per trade)
+  first half : n=54 net %-74.91 avg -1.3872 win 43% t -3.15
+  second half: n=54 net %+45.17 avg +0.8365 win 59% t +1.54
+  all        : n=108 net %-29.74 avg -0.2754 win 51% t -0.76  perm p=0.771  -> FAIL
+  placebo (same stocks/lengths, random dates) x100: t median -0.30, 95th +1.71
+  2005-2015: n=16 avg -1.650% t -1.84
+  2016-2026: n=92 avg -0.036% t -0.09

@@ -1,0 +1,14 @@
+HTTP Error 404: {"quoteSummary":{"result":null,"error":{"code":"Not Found","description":"Quote not found for symbol: TRB"}}}
+
+changes since 2005: 396 | with an added ticker: 373 | removed: 367
+additions priced: 280 of 373
+F-28 short S&P additions vs SPY, effective close -> +5 days (% per trade)
+  first half : n=140 net %-0.09 avg -0.0007 win 47% t -0.00
+  second half: n=140 net %+78.97 avg +0.5641 win 51% t +1.11
+  all        : n=280 net %+78.88 avg +0.2817 win 49% t +0.91  perm p=0.190  -> FAIL
+  exit 3 days: n=280 avg +0.178% t +0.64
+  exit 10 days: n=280 avg +0.749% t +1.74
+  REMOVED stocks (long, should rebound): n=120 avg +0.739% t +0.81
+  placebo (same stocks, random dates) x100: t median -1.18, 95th +0.31
+  2005-2015: n=84 avg +0.272% t +0.54
+  2016-2026: n=196 avg +0.286% t +0.74
