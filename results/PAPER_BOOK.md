@@ -9,7 +9,7 @@ For the user and the betting-desk session. All paper (fake money, Alpaca paper a
 | 2 | **Pre-FOMC drift** -- buy SPY 1:50pm ET the day before the Fed, sell 1:50pm ET Fed day | $10k | $1,000 | ~8/yr | Tue 12/8 -> Wed 12/9 | 85 events +0.18%, t 2.6 |
 | 3 | **Pension month-end rebalancing** -- 5 trading days before month-end, if stocks beat long Treasuries (or vice versa) by >2% this month, bet on the gap closing, dollar-neutral, to the last close | $10k | US $2,000/side (IVV/SPTL); developed $1,000 (VEA/VGLT); emerging $1,000 (EEM/TLH) | ~8-9/yr each | Wed 12/23 (if the gap is >2% that day) -> 12/31 | SPY t 2.26, EFA t 2.89, EEM t 2.94 (2002-26) |
 | 4 | **EEM-vs-TLT daily fade** -- at 3:45pm ET, if emerging stocks and long Treasuries split by >2% today, bet on it reversing, exit 2 days later | $10k | $1,000/side (IEMG/SCHQ) | ~38/yr | any day it triggers (live since 12/2) | 2016-26 n=379 +0.41%/trade t 2.93 -- **UNCONFIRMED: the same rule fails on 8 other markets; treat as a coin that paper must prove** |
-| 5 | **Bond month-end index buying** -- hold LQD / AGG / TIP / SCHR over the last 3 trading days of each month | $10k | $1,000 each | 12/yr each | Mon 12/28 -> Thu 12/31 | LQD t 3.53, AGG t 4.49, TIP t 4.09 (2002-26); **mechanism confirmed on 1962-2026 Treasury yields: absent before bond indexing, present since 1986 (t 3.65 out-of-sample) -- the best-supported strategy here** |
+| 5 | **Bond month-end index buying** -- hold LQD / AGG / TIP / SCHR / TMF (3x long Treasuries) over the last 3 trading days of each month | $10k | $1,000 each | 12/yr each | Mon 12/28 -> Thu 12/31 | LQD t 3.53, AGG t 4.49, TIP t 4.09 (2002-26); **mechanism confirmed on 1962-2026 Treasury yields: absent before bond indexing, present since 1986 (t 3.65 out-of-sample) -- the best-supported strategy here** |
 
 Also running (data, not trading): news-speed collector (Pinnacle vs Kalshi/Polymarket, test ~12/13-15), in-game collector (Kalshi game
 prices + ESPN live score, test ~12/16+), Polymarket props scanner (forward paper; failed as a strategy, kept collecting), 1-min futures
@@ -21,7 +21,7 @@ archive + ETH US-open short paper (futures lane, nightly).
 | Risk parity | $9,450 | ~$660/yr |
 | Pension rebalancing (3 sleeves) | $2k/$1k/$1k per side | ~$205/yr |
 | EEM-TLT daily fade (unconfirmed) | $1k per side | ~$155/yr |
-| Bond month-end (4 sleeves) | $1k each | ~$60/yr |
+| Bond month-end (4 sleeves + TMF) | $1k each | ~$60/yr + ~$110/yr TMF |
 | Pre-FOMC drift | $1k | ~$15/yr |
 | **Total** | **~$20k deployed** | **~$1,100/yr (~$90/month)** |
 To reach $1,000/month at these rates the sizes would need to be ~11x (~$100k risk parity + scaled sleeves) -- the same ~$100k the

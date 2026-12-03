@@ -1,0 +1,18 @@
+F-32 EDV last 3 days (% per trade, from 2008-01-29) -- needs t >= 2.5
+  first half : n=113 net %+56.25 avg +0.4978 win 62% t +2.07
+  second half: n=113 net %+22.66 avg +0.2005 win 56% t +1.21
+  all        : n=226 net %+78.91 avg +0.3492 win 59% t +2.39  perm p=0.011  -> PASS
+  placebo mid-month avg -0.110%; real +0.349% beats 100% | worst month-end -10.76%, best 7.79%
+
+F-32 ZROZ last 3 days (% per trade, from 2009-11-04) -- needs t >= 2.5
+  first half : n=102 net %+69.55 avg +0.6819 win 61% t +3.30
+  second half: n=103 net %+19.23 avg +0.1867 win 57% t +0.96
+  all        : n=205 net %+88.78 avg +0.4331 win 59% t +3.03  perm p=0.001  -> PASS
+  placebo mid-month avg -0.186%; real +0.433% beats 100% | worst month-end -4.74%, best 6.37%
+
+F-32 TMF last 3 days (% per trade, from 2009-04-16) -- needs t >= 2.5
+  first half : n=106 net %+134.32 avg +1.2671 win 62% t +3.26
+  second half: n=106 net %+65.46 avg +0.6175 win 58% t +1.67
+  all        : n=212 net %+199.78 avg +0.9423 win 60% t +3.51  perm p=0.000  -> PASS
+  placebo mid-month avg -0.246%; real +0.942% beats 100% | worst month-end -10.58%, best 12.96%
+

@@ -14,7 +14,8 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 STATE = os.path.join(ROOT, "results", "lqd_month_end_state.json")
 # 12/2: AGG and TIP passed too (F-16b, t 4.49 / 4.09) -> one sleeve per ETF, same rule
 SLEEVES = [("lqd_month_end@10k", "LQD", 1000.0), ("agg_month_end@10k", "AGG", 1000.0), ("tip_month_end@10k", "TIP", 1000.0),
-           ("schr_month_end@10k", "SCHR", 1000.0)]                       # 12/2 F-23: Treasuries pass too (SCHR t 3.85)
+           ("schr_month_end@10k", "SCHR", 1000.0),
+           ("tmf_month_end@10k", "TMF", 1000.0)]                         # 12/3 F-32: 3x long Treasuries, +0.94%/month-end t 3.51 (volatile)                       # 12/2 F-23: Treasuries pass too (SCHR t 3.85)
 
 
 def run(status=False):
