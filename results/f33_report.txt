@@ -1,0 +1,31 @@
+sample from 2007-03-30
+F-33 EURUSD month-end hedge fade, th 2% (% per trade)
+  first half : n=48 net %-1.00 avg -0.0208 win 54% t -0.11
+  second half: n=49 net %+8.25 avg +0.1683 win 61% t +1.26
+  all        : n=97 net %+7.25 avg +0.0747 win 58% t +0.65  perm p=0.250  -> FAIL
+  th 1%: n=165 avg +0.066% t +0.77
+  th 3%: n=65 avg +0.062% t +0.45
+
+PLACEBO (mid-month window):
+EURUSD=X MID th 2%
+  first half : n=35 net %-5.57 avg -0.1591 win 54% t -0.49
+  second half: n=35 net %-12.96 avg -0.3704 win 34% t -1.67
+  all        : n=70 net %-18.53 avg -0.2647 win 44% t -1.35  perm p=0.900  -> FAIL
+
+SECONDARY (not counted): USDJPY with Nikkei
+JPY=X month-end th 2%
+  first half : n=98 net %+34.77 avg +0.3548 win 63% t +2.49
+  second half: n=98 net %+5.58 avg +0.0569 win 56% t +0.54
+  all        : n=196 net %+40.35 avg +0.2059 win 60% t +2.32  perm p=0.011  -> PASS
+  2003-2014: n=41 avg -0.159% t -0.83
+  2015-2026: n=56 avg +0.246% t +1.79
+=== F-33b ===
+  GBPUSD=X  n=105 avg +0.152% t +1.38 (from 2004-01-23)
+  AUDUSD=X  n=101 avg +0.071% t +0.41 (from 2006-09-22)
+  CAD=X     n=102 avg -0.190% t -1.65 (from 2004-07-23)
+  CHF=X     n=124 avg +0.027% t +0.25 (from 2003-10-24)
+F-33b pooled 4 pairs (% per trade)
+  first half : n=216 net %-36.39 avg -0.1685 win 47% t -1.69
+  second half: n=216 net %+43.53 avg +0.2015 win 55% t +2.55
+  all        : n=432 net %+7.14 avg +0.0165 win 51% t +0.26  perm p=0.407  -> FAIL
+  pooled t 0.26 (needs >= 2.5)
