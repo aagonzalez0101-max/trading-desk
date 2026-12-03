@@ -75,7 +75,7 @@ SURPLUS (the betting desk's plan says above ~$5k), never the roll the model plan
 | 12/2 loop: F-17/F-18 daily fade on QQQ, IWM, EWJ, FXI, VGK, EWZ; F-19 mid-month coupon; F-20 post-rebalance reversal | **ALL FAILED** (fades t <= 1.46; coupon t 0.75; F-20 = the faded turn-of-month effect, short side loses) | `run_f18.py`, `results/f19_report.txt`, `results/f20_report.txt` |
 | 12/2 PM: F-22 global bonds month-end, F-24/F-24b quarter-end window dressing (sectors, countries) | **ALL FAILED** (BNDX t 1.32; worst-sector rebound -0.14%; country-winner unwind -0.45%) | `results/f22_report.txt`, `results/f23_f24_report.txt`, `results/f24b_report.txt` |
 | 12/2-12/3: F-25 vol-target deleveraging, F-26 bond distribution reinvestment, F-28/F-29 S&P 500 inclusion (unwind, announcement run-up) | **ALL FAILED** (t -0.27; t -1.90; inclusion unwind t 0.91, run-up t -0.76 -- index effects are arbitraged) | `results/f25_report.txt`, `results/f26_report.txt`, `run_f28.py` |
-| 12/3: F-30 tax-date drain, F-31 buyback blackout, P2-G PutWrite index allocation | **ALL FAILED** (F-30 opposite sign = FOMC confound; F-31 t -0.44; PutWrite Sharpe ties SPY 0.52, loses 2011-26) | `results/f30_report.txt`, `results/f31_report.txt`, `results/p2g_putwrite_report.txt` |
+| 12/3: F-30 tax-date drain, F-31 buyback blackout, P2-G PutWrite index allocation | **ALL FAILED** (F-30 opposite sign = FOMC confound; F-31 t -0.44; PutWrite Sharpe ties SPY 0.52, loses 2011-26; P2-H short TQQQ+SQQQ decay ~cash after borrow) | `results/f30_report.txt`, `results/f31_report.txt`, `results/p2g_putwrite_report.txt` |
 | Kalshi "buy both sides at 49c" | **FAILED** (-$14 to -$28/day; lone losing leg fills 13%) | `run_kalshi_study.py` |
 | Seconds scalping QQQ (5 ideas) | **FAILED** (edge 0.03-0.15c vs ~2c spread) | `results/replay_scalp.csv` |
 | Forex: 19 variants, 9 chart-pattern families, Alex G rules | **ALL FAILED** after costs 2015-now | `results/sweep_log.csv`, `round5_patterns.csv` |
@@ -88,7 +88,7 @@ SURPLUS (the betting desk's plan says above ~$5k), never the roll the model plan
 | Phase 2 ETF trend (3/6/12m, 8 and 25 ETFs), dual momentum | **FAILED** (trend-8 beat only 82% of random-signal placebos; wide-25 and dual below SPY's Sharpe) | `results/phase2_backtest_report.txt` |
 | Forex paper ARENA (6 scalpers, OANDA practice) | running since 10/9, all far short of 100 trades; rsi_m5 t -3.2 | `run_arena.py --report` |
 
-Tally: **113+ ideas tested, 5 passed (FOMC drift; Phase 2 risk parity -- a slow allocation; F-5 pension month-end rebalancing -- a forced flow, ~8-9 trades/yr, confirmed on EFA/EEM; F-8c EEM-TLT daily rebalance fade, ~38 trades/yr; F-16 LQD month-end, 12/yr).** That is the honest base rate for retail trading edges -- the next strategy
+Tally: **114+ ideas tested, 5 passed (FOMC drift; Phase 2 risk parity -- a slow allocation; F-5 pension month-end rebalancing -- a forced flow, ~8-9 trades/yr, confirmed on EFA/EEM; F-8c EEM-TLT daily rebalance fade, ~38 trades/yr; F-16 LQD month-end, 12/yr).** That is the honest base rate for retail trading edges -- the next strategy
 needs a reason it should work (a structural edge: fees/rebates, slow-updating prices, a forced flow), not a chart pattern.
 
 # Where to look next (priority order, rewritten 12/2 from 106+ tests)
