@@ -1,0 +1,12 @@
+  oil USL-USO n=147 avg +0.179% t +1.43
+  gas UNL-UNG n=203 avg -0.184% t -0.75
+F-34 roll window days 4->9, pooled (% per trade)
+  first half : n=175 net %+5.98 avg +0.0342 win 49% t +0.26
+  second half: n=175 net %-17.05 avg -0.0974 win 51% t -0.36
+  all        : n=350 net %-11.08 avg -0.0316 win 50% t -0.21  perm p=0.588  -> FAIL
+  pooled t -0.21 (needs >= 2.5)
+PLACEBO days 14->19 pooled
+  first half : n=175 net %-11.64 avg -0.0665 win 49% t -0.39
+  second half: n=175 net %+5.02 avg +0.0287 win 51% t +0.13
+  all        : n=350 net %-6.63 avg -0.0189 win 50% t -0.14  perm p=0.556  -> FAIL
+  NOT-APPEAR oil after USO roll change (2020-05+): n=79 avg -0.274% t -1.40
