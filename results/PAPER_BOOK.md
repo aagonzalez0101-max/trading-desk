@@ -15,6 +15,18 @@ Also running (data, not trading): news-speed collector (Pinnacle vs Kalshi/Polym
 prices + ESPN live score, test ~12/16+), Polymarket props scanner (forward paper; failed as a strategy, kept collecting), 1-min futures
 archive + ETH US-open short paper (futures lane, nightly).
 
+## Money math (backtest averages x paper sizes, before any paper evidence)
+| Strategy | Paper size | Expected |
+|---|---|---|
+| Risk parity | $9,450 | ~$660/yr |
+| Pension rebalancing (3 sleeves) | $2k/$1k/$1k per side | ~$205/yr |
+| EEM-TLT daily fade (unconfirmed) | $1k per side | ~$155/yr |
+| Bond month-end (4 sleeves) | $1k each | ~$60/yr |
+| Pre-FOMC drift | $1k | ~$15/yr |
+| **Total** | **~$20k deployed** | **~$1,100/yr (~$90/month)** |
+To reach $1,000/month at these rates the sizes would need to be ~11x (~$100k risk parity + scaled sleeves) -- the same ~$100k the
+Phase 2 math showed on 11/22. These edges are steady but small; the $1k/month in the near term still has to come from the betting desk.
+
 ## What "normal" looks like
 - #1: a bad month is about -3.4%, 1 month in 3 is down; worst month in 22 years -10.6%. Details: `results/PHASE2_STATUS.md`.
 - #3/#4/#5 are small, frequent bets: most single trades are +/- a fraction of a percent; a losing streak of 3-5 trades is normal.
