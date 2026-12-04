@@ -1,0 +1,8 @@
+EEM window E-5/X+1 on VEIEX 1995-01-03..2004 (2519 bars, hold 5 days): n=119 avg +0.453% t +1.57 | any-5-day hold +0.104% -> excess +0.350% t +1.18 FAIL
+VNQ window E-7/X+2 on VGSIX 1997-01-02..2004 (2013 bars, hold 8 days): n=95 avg +1.017% t +3.90 | any-8-day hold +0.346% -> excess +0.671% t +2.51 <-- PASS
+HYG window E-5/X+3 on VWEHX 1988-01-04..2004 (4289 bars, hold 7 days): n=203 avg +0.695% t +11.66 | any-7-day hold +0.165% -> excess +0.531% t +8.67 <-- PASS
+BUG CHECK: split window returns by whether a distribution's ex-date falls inside the window
+  VGSIX: windows WITH an ex-date n=27 avg +1.083% | WITHOUT n=68 avg +0.991% t +3.07 | dividends in data: 123
+     raw vs adjusted total change 1997..2004: raw +52%, adjusted +155%
+  VWEHX: windows WITH an ex-date n=200 avg +0.703% | WITHOUT n=3 avg +0.166% t +0.38 | dividends in data: 560
+     raw vs adjusted total change 1988..2004: raw -23%, adjusted +288%
