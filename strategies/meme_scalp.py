@@ -278,8 +278,15 @@ def status():
             b10 = 20.0
             for r in sorted(v, key=lambda r: r["exit_ts"]):
                 b10 *= 1 + 0.10 * r["net_pct"] / 100
+            stk, vault, base, free2 = 20.0, 0.0, 20.0, 0          # user 12/4 VAULT plan: half the stack per trade, one at a time,
+            for r in v:                                         # lock half into the vault every time the stack doubles
+                if r["entry_ts"] >= free2 and stk >= 0.5:
+                    stk *= 1 + 0.5 * r["net_pct"] / 100; free2 = r["exit_ts"]
+                    if stk >= 2 * base:
+                        vault += stk / 2; stk /= 2; base = stk
             if v:
-                print("    %-15s all-in %3d trades -> $%7.2f | 10%%/trade %3d trades -> $%6.2f" % (rule, k, b, len(v), b10))
+                print("    %-15s all-in %3d trades -> $%7.2f | 10%%/trade %3d trades -> $%6.2f | 50%%+vault -> $%.2f (vault $%.2f)" % (
+                    rule, k, b, len(v), b10, stk + vault, vault))
 
 
 if __name__ == "__main__":
