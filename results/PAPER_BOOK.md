@@ -33,6 +33,12 @@ archive + ETH US-open short paper (futures lane, nightly).
 To reach $1,000/month at these rates the sizes would need to be ~11x (~$100k risk parity + scaled sleeves) -- the same ~$100k the
 Phase 2 math showed on 11/22. These edges are steady but small; the $1k/month in the near term still has to come from the betting desk.
 
+## The whole stack on $50 (12/3 simulation, run_stack_sim.py -- mostly IN-SAMPLE, a projection not a test)
+One cash account, all-in, 2009-2026: each month-end window splits 3 ways (UPRO turn-of-month / TMF / 3x pension or more UPRO), the 3x
+EEM fade on its days outside the window (close-signal approximation: only +0.06%/trade here vs +0.6% with the tested 15:45 signal), FOMC in UPRO.
+Result: $50 -> ~$550 in 17.4 years (~+15%/yr), worst drop -43%, losing years 2009/2011/2014/2015 (-16% worst).
+Deposits are what move it: $100/month -> $1k in ~10 months, $5k in ~40; $250/month -> $5k in ~18 months; $500/month -> $5k in ~10.
+
 ## What "normal" looks like
 - #1: a bad month is about -3.4%, 1 month in 3 is down; worst month in 22 years -10.6%. Details: `results/PHASE2_STATUS.md`.
 - #3/#4/#5 are small, frequent bets: most single trades are +/- a fraction of a percent; a losing streak of 3-5 trades is normal.
