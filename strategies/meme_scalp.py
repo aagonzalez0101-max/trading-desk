@@ -37,6 +37,10 @@ LINES = {"hold_long": (1.00, 0.35, 1800),      # dip entry, hold up to 30 min, w
          "dip_trail": (5.00, 0.12, 600),       # dip entry, no fixed target: once +15%, sell on a 10% pullback from the peak
          "trend_pullback": (0.20, 0.12, 300),  # 'the graph before': coin up 50%+ this hour, now down 10%+ in 5 min -> buy the dip in the run
          "breakout_3m": (0.20, 0.10, 300)}     # 'the graph before': price clears its own 3-min high, 5m up 5%+, buyers ahead
+# 12/4 SAFE lines (MC-13, user: "filter better coins without it rugging fast"): the base rule PLUS pair >= 2h old, not a Meteora pool,
+# pool >= $20k and >= 90% of its watched peak (no drain under way); exit at once if the pool drops 20% below its level at entry.
+SAFE = {"safe_pump_follow": (0.25, 0.12, 300), "safe_pump_loose": (0.20, 0.12, 300), "safe_dip_bounce": (0.15, 0.12, 300),
+        "safe_breakout_3m": (0.20, 0.10, 300), "safe_hold_long": (1.00, 0.35, 1800)}
 LIMIT = {"pump_limit": (0.25, 0.12, 300)}   # MC-12: pump_follow signal -> paper buy 5% below, 2 min to fill, exits from the fill
 SKIP = {"So11111111111111111111111111111111111111112", "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v", "Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB"}
 
@@ -120,10 +124,15 @@ class Arena:
                     m5 = (p.get("txns") or {}).get("m5") or {}
                     out[t] = dict(px=num(p.get("priceUsd")), liq=liq, ch5=num((p.get("priceChange") or {}).get("m5")) / 100,
                                   ch1=num((p.get("priceChange") or {}).get("h1")) / 100, buys=int(num(m5.get("buys"))), sells=int(num(m5.get("sells"))), sym=(p.get("baseToken") or {}).get("symbol"),
-                                  created=num(p.get("pairCreatedAt")) / 1000, vol5=num((p.get("volume") or {}).get("m5")))
+                                  created=num(p.get("pairCreatedAt")) / 1000, dex=p.get("dexId"), vol5=num((p.get("volume") or {}).get("m5")))
         return out
 
     def signal(self, rule, t, q, now):
+        if rule in SAFE:
+            w = self.watch[t]
+            if (now - q["created"] < 7200 or q.get("dex") == "meteora" or q["liq"] < 20000 or q["liq"] < 0.9 * w["peak_liq"]):
+                return False
+            rule = rule[5:]
         rule = MOON[rule][0] if rule in MOON else ("pump_follow" if rule in LIMIT else rule)
         w = self.watch[t]
         if q["px"] <= 0:
@@ -210,6 +219,8 @@ class Arena:
             p["exit_cost"] = COST + SIZE / max(q["liq"], 1)
             if q["liq"] < 0.3 * p["liq"]:
                 self.close(key, now, q["px"], "rug")
+            elif key[0] in SAFE and q["liq"] < 0.8 * p["liq"]:
+                self.close(key, now, q["px"], "pool_drop")                    # liquidity leaving -> get out before the full rug
             elif r <= -sl:
                 self.close(key, now, q["px"], "stop")
             elif r >= tp:
@@ -304,7 +315,7 @@ if __name__ == "__main__":
         BANK, SIZE, POLL, MAXHOLD, COOLDOWN = 100.0, 2.0, 3, 300, 60
         RULES.update({k: v[1:] for k, v in MOON.items()}); RULES.update(LOOSE)
         WIDE, WATCH_SECS, POLL = True, 3600, 4
-        RULES.update(LINES); RULES.update(LIMIT)
+        RULES.update(LINES); RULES.update(LIMIT); RULES.update(SAFE)
     if "--log" in a:                             # separate file per runner (GitHub overnight vs local sessions)
         LOG = os.path.join(HERE, "results", a[a.index("--log") + 1])
     if a and a[0] == "run":
