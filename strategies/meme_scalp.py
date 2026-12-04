@@ -69,7 +69,7 @@ def num(x, d=0.0):
 class Book:
     """User 12/4 '$20 overnight' paper bankroll (MC-14): $10 sub-stack per rule, 50% of the sub-stack per trade, one trade at a time per
     rule, and every time a sub-stack doubles half of it goes to that rule's VAULT (never traded again). State survives restarts."""
-    PATH = os.path.join(HERE, "results", "meme_bank2_state.json")   # 12/4 02:55: bank 2 (moon swapped for pump_quick); bank 1 file kept
+    PATH = os.path.join(HERE, "results", "meme_bank3_state.json")   # bank 3 (12/4 ~02:50): follow + quick; banks 1-2 files kept   # 12/4 02:55: bank 2 (moon swapped for pump_quick); bank 1 file kept
 
     def __init__(self, rules, start=20.0):
         self.st = json.load(open(self.PATH)) if os.path.exists(self.PATH) else {
@@ -378,7 +378,7 @@ def banks(log):
     bs = Book.PATH
     if os.path.exists(bs):
         st = json.load(open(bs)); tot = sum(v["stack"] + v["vault"] for v in st["subs"].values())
-        print("THE REAL TEST -- $20 PAPER BANK (all $20 on pump_follow, running since %s CT):" % datetime.datetime.fromtimestamp(st["started"]).strftime("%m-%d %H:%M"))
+        print("THE REAL TEST -- $20 PAPER BANK ($10 pump_follow +25%% / $10 pump_quick +15%%, running since %s CT):" % datetime.datetime.fromtimestamp(st["started"]).strftime("%m-%d %H:%M"))
         for r, v in st["subs"].items():
             print("   %-12s stack $%.2f  vault $%.2f" % (r, v["stack"], v["vault"]))
         print("   TOTAL $%.2f  (started $20.00, %+.0f%%)" % (tot, 100 * (tot / 20 - 1)))
@@ -420,11 +420,11 @@ if __name__ == "__main__":
         for k in list(RULES):
             del RULES[k]
     if "--bank20" in a:                          # user 12/4: $20 paper bankroll, pump_follow + pump_moon only, 50% + vault, runs until told
-        LOG = os.path.join(HERE, "results", "meme_bank2.jsonl")
+        LOG = os.path.join(HERE, "results", "meme_bank3.jsonl")
         BANK, POLL, MAXHOLD, COOLDOWN, WIDE, WATCH_SECS = 20.0, 4, 300, 60, True, 3600
         for k in list(RULES):
             del RULES[k]
-        RULES.update({"pump_follow": (0.25, 0.12, 300)})   # user 12/4 ~02:45: "put it all into the other pump" -> one rule, all $20
+        RULES.update({"pump_follow": (0.25, 0.12, 300), "pump_quick": (0.15, 0.12, 300)})   # user 12/4 ~02:50: the mix, $10 each
         if os.path.exists(os.path.join(HERE, "results", "meme_bank_STOP")):
             print("STOP file present -- not running"); sys.exit(0)
         if "--at" in a:                          # wait for the start time (US Central), e.g. --at 02:30

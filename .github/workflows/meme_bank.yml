@@ -1,5 +1,5 @@
 # MEME $20 PAPER BANKROLL (user 12/4: "start the $20 paper overnight... both pumps... starts 2:30am and goes until I text you back").
-# BANK 2 (12/4 ~02:45): ALL $20 on pump_follow (+25%) (bank 1 had pump_moon +200%: dropped), 50% of the sub-stack per trade, half locked in a vault every time a sub-stack doubles.
+# BANK 3 (12/4 ~02:50): $10 pump_follow (+25%) + $10 pump_quick (+15%) (bank 1 had pump_moon; bank 2 all-follow, ~10 min), 50% of the sub-stack per trade, half locked in a vault every time a sub-stack doubles.
 # PAPER ONLY. State: results/meme_bank_state.json (survives restarts). Hourly phone update via notify.json secret.
 # STOP: commit an empty results/meme_bank_STOP file (the run exits and does not restart).
 name: meme-bank
@@ -39,7 +39,7 @@ jobs:
         run: |
           git config user.name "trading-desk-bot"
           git config user.email "trading-desk-bot@users.noreply.github.com"
-          git add results/meme_bank.jsonl results/meme_bank_state.json results/meme_bank2.jsonl results/meme_bank2_state.json 2>/dev/null || true
+          git add results/meme_bank.jsonl results/meme_bank_state.json results/meme_bank2.jsonl results/meme_bank2_state.json results/meme_bank3.jsonl results/meme_bank3_state.json 2>/dev/null || true
           if git diff --cached --quiet; then echo "nothing to commit"; exit 0; fi
           git commit -m "meme \$20 bank: $(date -u +'%Y-%m-%d %H:%M') UTC"
           for i in 1 2 3 4 5; do git pull --rebase && git push && exit 0; git rebase --abort 2>/dev/null; sleep 10; done; echo "PUSH FAILED"; exit 1
