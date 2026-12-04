@@ -24,7 +24,10 @@ API = "https://api.dexscreener.com"
 H = {"User-Agent": "Mozilla/5.0"}
 BANK, SIZE, COST = 1000.0, 20.0, 0.0125
 RULES = {"pump_follow": (0.25, 0.12, 600), "dip_bounce": (0.15, 0.12, 600), "fresh_boost": (0.30, 0.20, 1800)}
+MOON = {"pump_moon": ("pump_follow", 2.0, 0.12, 300), "dip_moon": ("dip_bounce", 2.0, 0.12, 300),    # user 12/4: take profit +200%
+        "boost_moon": ("fresh_boost", 2.0, 0.20, 300)}                                               # (MC-1m..3m, --fast only)
 WATCH_SECS, POLL, COOLDOWN, GONE = 3 * 3600, 10, 600, 120
+MAXHOLD = 10 ** 9   # --fast: every rule capped at 5 min (MC-1f..3f)
 
 
 def get(path):
@@ -87,6 +90,7 @@ class Arena:
         return out
 
     def signal(self, rule, t, q, now):
+        rule = MOON[rule][0] if rule in MOON else rule
         w = self.watch[t]
         if q["px"] <= 0:
             return False
@@ -104,7 +108,7 @@ class Arena:
         net = (1 + gross) * (1 - p["exit_cost"]) * (1 - p["entry_cost"]) - 1 if how != "rug" else -1.0
         row = dict(rule=key[0], token=key[1], sym=p["sym"], entry_ts=p["ts"], exit_ts=int(now), entry=p["entry"], exit=px, how=how,
                    move_pct=round(100 * gross, 2), net_pct=round(100 * net, 2), pnl=round(SIZE * net, 2), liq_entry=p["liq"],
-                   mode="PAPER", tag="STRATEGY")
+                   peak_pct=round(100 * (p.get("peak", p["entry"]) / p["entry"] - 1), 2), mode="PAPER", tag="STRATEGY")
         with open(LOG, "a") as f:
             f.write(json.dumps(row) + "\n")
         self.cool[key] = now + COOLDOWN
@@ -123,6 +127,8 @@ class Arena:
                     f.write(json.dumps(dict(ts=int(now), t=t, **{k: q[k] for k in ("px", "liq", "ch5", "buys", "sells", "vol5")})) + "\n")
         for key, p in list(self.open.items()):                                # exits first
             tp, sl, mx = RULES[key[0]]; q = qs.get(key[1])
+            if q is not None and q["px"] > 0:
+                p["peak"] = max(p.get("peak", p["entry"]), q["px"])
             if q is None or q["px"] <= 0:
                 if now - self.watch.get(key[1], {}).get("last_seen", now) >= GONE:
                     self.close(key, now, 0.0, "rug")
@@ -135,7 +141,7 @@ class Arena:
                 self.close(key, now, q["px"], "stop")
             elif r >= tp:
                 self.close(key, now, q["px"], "target")
-            elif now - p["ts"] >= mx:
+            elif now - p["ts"] >= min(mx, MAXHOLD):
                 self.close(key, now, q["px"], "time")
         for t, q in qs.items():                                               # then entries
             for rule in RULES:
@@ -144,7 +150,7 @@ class Arena:
                     continue
                 c = COST + SIZE / max(q["liq"], 1)
                 self.open[key] = dict(ts=int(now), entry=q["px"], liq=q["liq"], sym=q["sym"], entry_cost=c, exit_cost=c)
-                if rule == "fresh_boost":
+                if rule in ("fresh_boost", "boost_moon") and all((r, t) in self.open for r in RULES if "boost" in r):
                     self.watch[t]["boost"] = False
                 print(time.strftime("%H:%M:%S"), "ENTRY", rule, q["sym"], "px %.8g liq $%.0f 5m %+.0f%%" % (q["px"], q["liq"], 100 * q["ch5"]), flush=True)
 
@@ -165,7 +171,7 @@ class Arena:
 def status():
     import numpy as np
     rows = [json.loads(x) for x in open(LOG)] if os.path.exists(LOG) else []
-    print("MEME SCALP PAPER ($20/trade, $1,000 per bot, ~2.5%%+ round-trip cost): %d trades" % len(rows))
+    print("MEME SCALP PAPER ($%.0f/trade, $%.0f per bot, ~2.5%%+ round-trip cost): %d trades" % (SIZE, BANK, len(rows)))
     for rule in RULES:
         v = [r["net_pct"] for r in rows if r["rule"] == rule]
         if v:
@@ -174,10 +180,19 @@ def status():
                 rule, len(v), sum(x > 0 for x in v), np.mean(v), t, sum(r["pnl"] for r in rows if r["rule"] == rule),
                 sum(r["how"] == "rug" for r in rows if r["rule"] == rule)))
     print("  total P&L $%+.2f" % sum(r["pnl"] for r in rows))
+    if rows:                                     # what-if only, NOT the sizing: the whole bankroll rolled into every trade in order
+        b = BANK
+        for r in sorted(rows, key=lambda r: r["exit_ts"]):
+            b *= 1 + r["net_pct"] / 100
+        print("  what-if ALL-IN every trade in sequence: $%.0f -> $%.2f" % (BANK, b))
 
 
 if __name__ == "__main__":
     a = sys.argv[1:]
+    if "--fast" in a:                            # user 12/4: $100, in and out in seconds, max hold 5 min, 3-second polls
+        LOG = os.path.join(HERE, "results", "meme_fast.jsonl")
+        BANK, SIZE, POLL, MAXHOLD, COOLDOWN = 100.0, 2.0, 3, 300, 60
+        RULES.update({k: v[1:] for k, v in MOON.items()})
     if a and a[0] == "run":
         Arena().run(float(a[a.index("--minutes") + 1]) if "--minutes" in a else 330)
     status()
