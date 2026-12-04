@@ -1,0 +1,173 @@
+01:39:37 ENTRY dip_loose SUZY px 3.011e-05 liq $10949 5m -21%
+01:39:37 ENTRY pump_follow LOKI px 2.549e-05 liq $43767 5m +25%
+01:39:37 ENTRY pump_moon LOKI px 2.549e-05 liq $43767 5m +25%
+01:39:37 ENTRY pump_loose LOKI px 2.549e-05 liq $43767 5m +25%
+01:39:37 ENTRY pump_follow QRL px 1.787e-05 liq $31123 5m +21%
+01:39:37 ENTRY pump_moon QRL px 1.787e-05 liq $31123 5m +21%
+01:39:37 ENTRY pump_loose QRL px 1.787e-05 liq $31123 5m +21%
+01:39:37 ENTRY pump_loose NAEST px 3.676e-05 liq $12103 5m +44%
+01:39:37 ENTRY pump_follow IMBREL px 0.06399 liq $82801 5m +16%
+01:39:37 ENTRY pump_moon IMBREL px 0.06399 liq $82801 5m +16%
+01:39:37 ENTRY pump_loose IMBREL px 0.06399 liq $82801 5m +16%
+01:40:09 ENTRY pump_loose Quantum AI px 2.493e-05 liq $33589 5m +11%
+01:40:40 ENTRY dip_bounce SQI px 0.000209 liq $31544 5m -26%
+01:40:40 ENTRY dip_moon SQI px 0.000209 liq $31544 5m -26%
+01:40:40 ENTRY dip_loose SQI px 0.000209 liq $31544 5m -26%
+01:40:40 ENTRY hold_long SQI px 0.000209 liq $31544 5m -26%
+01:40:40 ENTRY dip_2min SQI px 0.000209 liq $31544 5m -26%
+01:40:40 ENTRY dip_trail SQI px 0.000209 liq $31544 5m -26%
+01:41:13 EXIT  pump_loose NAEST stop -15.3%
+01:41:17 ENTRY dip_loose MrBeast px 4.875e-05 liq $14149 5m -27%
+01:41:40 ENTRY pump_follow NAEST px 2.227e-05 liq $35695 5m +32%
+01:41:40 ENTRY pump_moon NAEST px 2.227e-05 liq $35695 5m +32%
+01:41:40 ENTRY pump_loose NAEST px 2.227e-05 liq $35695 5m +32%
+01:41:44 ENTRY pump_loose ICE px 1.98e-05 liq $32896 5m +12%
+01:41:44 ENTRY pump_follow DCTY px 0.00772 liq $190984 5m +15%
+01:41:44 ENTRY pump_moon DCTY px 0.00772 liq $190984 5m +15%
+01:41:44 ENTRY pump_loose DCTY px 0.00772 liq $190984 5m +15%
+01:42:12 ENTRY pump_loose Datacat px 6.331e-06 liq $11700 5m +14%
+01:42:16 EXIT  pump_loose IMBREL target +17.1%
+01:42:16 ENTRY dip_loose Jesus px 0.0002853 liq $37850 5m -17%
+01:42:42 EXIT  dip_2min SQI notup -1.9%
+01:42:48 FILL  pump_limit LOKI limit 2.5574e-05
+01:42:48 ENTRY breakout_3m FIGHT px 0.00012 liq $22885 5m +13%
+01:42:48 ENTRY breakout_3m Jesus px 5.952e-05 liq $39847 5m +18%
+01:42:48 ENTRY pump_follow ICE px 1.988e-05 liq $32951 5m +15%
+01:42:48 ENTRY pump_moon ICE px 1.988e-05 liq $32951 5m +15%
+01:42:48 ENTRY breakout_3m ICE px 1.988e-05 liq $32951 5m +15%
+01:42:48 ENTRY breakout_3m HEHE px 6.64e-05 liq $16647 5m +7%
+01:42:48 ENTRY breakout_3m Quantum AI px 2.754e-05 liq $35318 5m +9%
+01:42:48 ENTRY breakout_3m IMBREL px 0.07749 liq $91142 5m +29%
+01:43:20 EXIT  pump_follow IMBREL target +22.3%
+01:43:20 ENTRY breakout_3m OPCAT px 8.838e-05 liq $26384 5m +6%
+01:43:20 ENTRY pump_loose IMBREL px 0.08026 liq $92704 5m +27%
+01:43:45 ENTRY dip_2min SQI px 0.0001965 liq $30576 5m -33%
+01:43:47 ENTRY pump_follow NO cash px 5.777e-05 liq $104528 5m +20%
+01:43:47 ENTRY pump_moon NO cash px 5.777e-05 liq $104528 5m +20%
+01:43:47 ENTRY pump_loose NO cash px 5.777e-05 liq $104528 5m +20%
+01:43:53 EXIT  pump_follow LOKI rug -100.0%
+01:43:53 EXIT  pump_moon LOKI rug -100.0%
+01:43:53 EXIT  pump_loose LOKI rug -100.0%
+01:43:53 EXIT  pump_limit LOKI rug -100.0%
+01:43:53 ENTRY pump_loose Pois px 0.002272 liq $133869 5m +12%
+01:43:53 ENTRY breakout_3m DCTY px 0.008012 liq $194376 5m +15%
+01:44:00 ENTRY pump_loose BI px 7.533e-06 liq $14326 5m +10%
+01:44:25 EXIT  dip_loose MrBeast rug -100.0%
+01:44:25 ENTRY pump_follow IMBREL px 0.08162 liq $93491 5m +16%
+01:44:40 EXIT  dip_loose SUZY time -1.7%
+01:44:40 EXIT  pump_follow QRL time +12.6%
+01:44:40 EXIT  pump_moon QRL time +12.6%
+01:44:40 EXIT  pump_loose QRL time +12.6%
+01:44:40 EXIT  pump_moon IMBREL time +24.4%
+01:44:57 EXIT  pump_loose Datacat target +18.5%
+01:44:57 EXIT  breakout_3m IMBREL rug -100.0%
+01:44:57 EXIT  pump_loose IMBREL rug -100.0%
+01:44:57 EXIT  pump_follow IMBREL rug -100.0%
+01:44:57 ENTRY breakout_3m NAEST px 2.495e-05 liq $37704 5m +20%
+01:44:57 ENTRY pump_follow BI px 8.328e-06 liq $15045 5m +22%
+01:44:57 ENTRY pump_moon BI px 8.328e-06 liq $15045 5m +22%
+01:44:59 ENTRY dip_bounce Warren px 6.092e-05 liq $15924 5m -33%
+01:44:59 ENTRY dip_moon Warren px 6.092e-05 liq $15924 5m -33%
+01:44:59 ENTRY dip_loose Warren px 6.092e-05 liq $15924 5m -33%
+01:44:59 ENTRY hold_long Warren px 6.092e-05 liq $15924 5m -33%
+01:44:59 ENTRY dip_2min Warren px 6.092e-05 liq $15924 5m -33%
+01:44:59 ENTRY dip_trail Warren px 6.092e-05 liq $15924 5m -33%
+01:44:59 ENTRY trend_pullback Warren px 6.092e-05 liq $15924 5m -33%
+01:45:12 EXIT  pump_loose Quantum AI time +11.9%
+01:45:20 ENTRY breakout_3m Emmy px 0.002086 liq $104777 5m +10%
+01:45:28 ENTRY breakout_3m Rockstar px 5.913e-05 liq $15694 5m +7%
+01:45:36 EXIT  dip_bounce SQI time -9.0%
+01:45:36 EXIT  dip_moon SQI time -9.0%
+01:45:36 EXIT  dip_loose SQI time -9.0%
+01:45:43 EXIT  dip_2min SQI notup -3.2%
+01:45:56 ENTRY pump_loose Emmy px 0.002157 liq $106591 5m +13%
+01:45:56 ENTRY pump_loose Datacat px 8.001e-06 liq $13154 5m +33%
+01:45:59 ENTRY pump_loose BI px 1.831e-05 liq $23661 5m +118%
+01:45:59 ENTRY pump_follow Banger px 1.861e-05 liq $31653 5m +19%
+01:45:59 ENTRY pump_moon Banger px 1.861e-05 liq $31653 5m +19%
+01:45:59 ENTRY pump_loose Banger px 1.861e-05 liq $31653 5m +19%
+01:45:59 ENTRY pump_loose ELON px 7.692e-06 liq $13283 5m +20%
+01:46:19 ENTRY pump_follow Emmy px 0.002209 liq $107873 5m +18%
+01:46:19 ENTRY pump_moon Emmy px 0.002209 liq $107873 5m +18%
+01:46:28 EXIT  pump_loose BI rug -100.0%
+01:46:33 EXIT  pump_loose NAEST target +20.7%
+01:46:33 EXIT  pump_loose BI target +20.1%
+01:46:33 ENTRY breakout_3m QEPE px 0.00211 liq $106604 5m +7%
+01:46:33 ENTRY breakout_3m Warren px 6.627e-05 liq $16665 5m +34%
+01:46:45 EXIT  pump_follow NAEST time +20.7%
+01:46:45 EXIT  pump_moon NAEST time +20.7%
+01:47:02 EXIT  pump_loose ICE time +8.5%
+01:47:02 EXIT  pump_follow DCTY time +1.7%
+01:47:02 EXIT  pump_moon DCTY time +1.7%
+01:47:02 EXIT  pump_loose DCTY time +1.7%
+01:47:05 EXIT  breakout_3m FIGHT target +20.2%
+01:47:05 EXIT  pump_loose Datacat stop -15.7%
+01:47:05 ENTRY breakout_3m BI px 1.021e-05 liq $16654 5m +50%
+01:47:05 ENTRY pump_loose KROOBERT px 7.636e-05 liq $17979 5m +29%
+01:47:21 FILL  pump_limit Emmy limit 0.00209855
+01:47:21 EXIT  dip_loose Jesus time -4.2%
+01:47:32 ENTRY pump_loose NAEST px 2.909e-05 liq $40684 5m +33%
+01:47:32 ENTRY pump_loose BI px 1.021e-05 liq $16654 5m +50%
+01:47:32 ENTRY pump_follow KROOBERT px 7.543e-05 liq $17867 5m +32%
+01:47:32 ENTRY pump_moon KROOBERT px 7.543e-05 liq $17867 5m +32%
+01:47:36 EXIT  breakout_3m Jesus target +17.5%
+01:47:36 EXIT  breakout_3m Quantum AI rug -100.0%
+01:47:36 EXIT  pump_follow BI target +24.6%
+01:47:36 ENTRY breakout_3m QRL px 2.139e-05 liq $34116 5m +7%
+01:47:36 ENTRY breakout_3m NO cash px 6.09e-05 liq $108236 5m +6%
+01:47:48 EXIT  pump_follow ICE time +2.4%
+01:47:48 EXIT  pump_moon ICE time +2.4%
+01:47:48 EXIT  breakout_3m ICE time +2.4%
+01:47:48 ENTRY pump_follow NAEST px 2.87e-05 liq $40474 5m +28%
+01:47:48 ENTRY pump_moon NAEST px 2.87e-05 liq $40474 5m +28%
+01:48:00 EXIT  pump_follow Emmy stop -14.3%
+01:48:00 EXIT  pump_moon Emmy stop -14.3%
+01:48:10 EXIT  breakout_3m NAEST target +20.0%
+01:48:10 EXIT  pump_moon BI rug -100.0%
+01:48:10 EXIT  dip_bounce Warren target +13.0%
+01:48:10 EXIT  dip_loose Warren target +13.0%
+01:48:10 EXIT  breakout_3m BI rug -100.0%
+01:48:10 EXIT  pump_loose BI rug -100.0%
+01:48:10 ENTRY breakout_3m FIGHT px 0.0001597 liq $26552 5m +25%
+01:48:22 EXIT  breakout_3m OPCAT time +3.3%
+01:48:42 EXIT  dip_trail SQI stop -15.9%
+01:48:42 ENTRY breakout_3m Jesus px 7.573e-05 liq $45127 5m +20%
+01:48:50 EXIT  pump_follow NO cash time +3.9%
+01:48:50 EXIT  pump_moon NO cash time +3.9%
+01:48:50 EXIT  pump_loose NO cash time +3.9%
+01:49:01 EXIT  pump_loose Pois time -5.1%
+01:49:01 EXIT  breakout_3m DCTY time -2.2%
+01:49:01 EXIT  breakout_3m Emmy stop -18.2%
+01:49:01 EXIT  pump_loose Emmy stop -20.9%
+01:49:01 EXIT  pump_limit Emmy stop -18.7%
+01:49:11 ENTRY breakout_3m Banger px 2.057e-05 liq $33269 5m +19%
+01:49:11 ENTRY breakout_3m CRYPTO px 1.012e-05 liq $16728 5m +39%
+01:49:15 ENTRY breakout_3m NAEST px 3.073e-05 liq $41834 5m +22%
+01:49:27 ENTRY dip_loose Emmy px 0.001765 liq $96209 5m -15%
+01:49:29 entry window closed -- letting 28 open trades finish
+01:49:44 EXIT  pump_loose ELON target +19.6%
+01:50:17 EXIT  dip_loose Emmy stop -24.8%
+01:50:19 EXIT  dip_moon Warren stop -30.6%
+01:50:19 EXIT  dip_2min Warren stop -30.6%
+01:50:19 EXIT  dip_trail Warren stop -30.6%
+01:50:19 EXIT  trend_pullback Warren stop -30.6%
+01:50:19 EXIT  breakout_3m Warren stop -36.1%
+01:50:27 EXIT  breakout_3m Rockstar time +3.9%
+01:50:51 EXIT  pump_loose NAEST rug -100.0%
+01:50:51 EXIT  pump_follow NAEST rug -100.0%
+01:50:51 EXIT  pump_moon NAEST rug -100.0%
+01:50:51 EXIT  breakout_3m FIGHT stop -41.1%
+01:50:51 EXIT  breakout_3m NAEST rug -100.0%
+01:51:04 EXIT  pump_follow Banger time +10.6%
+01:51:04 EXIT  pump_moon Banger time +10.6%
+01:51:04 EXIT  pump_loose Banger time +10.6%
+01:51:31 EXIT  breakout_3m QEPE time +3.8%
+01:52:11 EXIT  pump_loose KROOBERT time +4.1%
+01:52:23 EXIT  breakout_3m CRYPTO rug -100.0%
+01:52:35 EXIT  pump_follow KROOBERT time +0.8%
+01:52:35 EXIT  pump_moon KROOBERT time +0.8%
+01:52:39 EXIT  breakout_3m QRL time +1.9%
+01:52:39 EXIT  breakout_3m NO cash time +3.8%
+01:53:45 EXIT  breakout_3m Jesus time +3.9%
+01:54:21 EXIT  breakout_3m Banger time +12.1%
+01:55:30 EXIT  breakout_3m HEHE stop -42.3%

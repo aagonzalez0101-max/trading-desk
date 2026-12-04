@@ -1,0 +1,286 @@
+02:02:39 ENTRY dip_loose KROOBERT px 7.211e-05 liq $17437 5m -16%
+02:02:39 ENTRY trend_pullback KROOBERT px 7.211e-05 liq $17437 5m -16%
+02:02:39 ENTRY dip_loose Jesus px 0.0002321 liq $34342 5m -19%
+02:02:39 ENTRY dip_loose FIGHT px 3.53e-05 liq $11859 5m -25%
+02:02:39 ENTRY pump_follow Quantum AI px 2.224e-05 liq $34572 5m +26%
+02:02:39 ENTRY pump_moon Quantum AI px 2.224e-05 liq $34572 5m +26%
+02:02:39 ENTRY pump_loose Quantum AI px 2.224e-05 liq $34572 5m +26%
+02:02:39 ENTRY pump_follow STC px 2.543e-05 liq $42991 5m +30%
+02:02:39 ENTRY pump_moon STC px 2.543e-05 liq $42991 5m +30%
+02:02:39 ENTRY pump_loose STC px 2.543e-05 liq $42991 5m +30%
+02:02:39 ENTRY pump_follow STC px 2.341e-05 liq $36389 5m +35%
+02:02:39 ENTRY pump_moon STC px 2.341e-05 liq $36389 5m +35%
+02:02:39 ENTRY pump_loose STC px 2.341e-05 liq $36389 5m +35%
+02:02:39 ENTRY pump_loose Datacat px 6.644e-06 liq $11928 5m +21%
+02:02:47 ENTRY dip_bounce Jesus px 0.0002282 liq $34052 5m -21%
+02:02:47 ENTRY dip_moon Jesus px 0.0002282 liq $34052 5m -21%
+02:02:47 ENTRY hold_long Jesus px 0.0002282 liq $34052 5m -21%
+02:02:47 ENTRY dip_2min Jesus px 0.0002282 liq $34052 5m -21%
+02:02:47 ENTRY dip_trail Jesus px 0.0002282 liq $34052 5m -21%
+02:02:47 ENTRY safe_dip_bounce Jesus px 0.0002282 liq $34052 5m -21%
+02:02:47 ENTRY safe_hold_long Jesus px 0.0002282 liq $34052 5m -21%
+02:03:11 ENTRY pump_follow Schrödinger px 0.0001141 liq $23734 5m +31%
+02:03:11 ENTRY pump_moon Schrödinger px 0.0001141 liq $23734 5m +31%
+02:03:11 ENTRY pump_loose Schrödinger px 0.0001141 liq $23734 5m +31%
+02:03:11 ENTRY pump_loose Peter px 2.05e-05 liq $39021 5m +10%
+02:03:36 EXIT  pump_loose Datacat rug -100.0%
+02:03:37 ENTRY pump_follow CATE px 1.045e-05 liq $16794 5m +47%
+02:03:37 ENTRY pump_moon CATE px 1.045e-05 liq $16794 5m +47%
+02:03:37 ENTRY pump_loose CATE px 1.045e-05 liq $16794 5m +47%
+02:03:45 ENTRY pump_follow Peter px 2.149e-05 liq $39943 5m +16%
+02:03:45 ENTRY pump_moon Peter px 2.149e-05 liq $39943 5m +16%
+02:04:40 ENTRY pump_follow FSD px 5.213e-05 liq $94369 5m +21%
+02:04:40 ENTRY pump_moon FSD px 5.213e-05 liq $94369 5m +21%
+02:04:40 ENTRY pump_loose FSD px 5.213e-05 liq $94369 5m +21%
+02:04:40 ENTRY pump_follow RSG px 1.589e-05 liq $29125 5m +17%
+02:04:40 ENTRY pump_moon RSG px 1.589e-05 liq $29125 5m +17%
+02:04:40 ENTRY pump_loose RSG px 1.589e-05 liq $29125 5m +17%
+02:04:44 EXIT  dip_loose FIGHT target +11.6%
+02:04:44 EXIT  pump_follow Schrödinger target +22.4%
+02:04:44 EXIT  pump_loose Schrödinger target +22.4%
+02:04:48 EXIT  dip_2min Jesus notup -1.4%
+02:05:12 EXIT  pump_loose CATE target +17.2%
+02:05:16 ENTRY pump_loose Jesus px 0.0002453 liq $35335 5m +12%
+02:05:16 ENTRY safe_pump_loose Jesus px 0.0002453 liq $35335 5m +12%
+02:05:20 EXIT  pump_loose STC target +20.1%
+02:05:20 ENTRY dip_loose Rockstar px 5.09e-05 liq $14424 5m -33%
+02:05:44 EXIT  pump_follow CATE target +22.6%
+02:05:44 ENTRY pump_loose Jordglob px 3.769e-05 liq $23665 5m +13%
+02:05:44 ENTRY pump_loose TERMINUS px 8.202e-06 liq $13640 5m +29%
+02:05:47 ENTRY pump_follow Schrödinger px 0.0001756 liq $29914 5m +92%
+02:05:47 ENTRY pump_loose Schrödinger px 0.0001756 liq $29914 5m +92%
+02:05:47 ENTRY breakout_3m Schrödinger px 0.0001756 liq $29914 5m +92%
+02:05:51 ENTRY breakout_3m ICE px 2.543e-05 liq $37279 5m +22%
+02:05:51 ENTRY breakout_3m STC px 2.899e-05 liq $40489 5m +28%
+02:05:51 ENTRY breakout_3m Peter px 2.242e-05 liq $40810 5m +21%
+02:06:16 ENTRY pump_loose CATE px 1.424e-05 liq $19604 5m +51%
+02:06:23 EXIT  pump_follow STC target +34.1%
+02:06:23 ENTRY breakout_3m Quantum AI px 2.467e-05 liq $36373 5m +13%
+02:06:23 ENTRY breakout_3m STC px 2.857e-05 liq $45583 5m +14%
+02:06:48 ENTRY breakout_3m Warren px 9e-05 liq $19557 5m +39%
+02:06:48 ENTRY breakout_3m CATE px 1.489e-05 liq $20052 5m +58%
+02:06:48 ENTRY breakout_3m GORP px 2.124e-05 liq $34499 5m +9%
+02:06:48 ENTRY pump_follow Jordglob px 4.019e-05 liq $24440 5m +18%
+02:06:48 ENTRY pump_moon Jordglob px 4.019e-05 liq $24440 5m +18%
+02:06:48 ENTRY pump_loose Santa dog px 1.617e-05 liq $30035 5m +12%
+02:06:48 ENTRY pump_loose Datacat px 6.414e-06 liq $11702 5m +17%
+02:06:51 ENTRY breakout_3m Jesus px 0.0002561 liq $36146 5m +10%
+02:06:51 ENTRY safe_breakout_3m Jesus px 0.0002561 liq $36146 5m +10%
+02:06:51 ENTRY dip_bounce Rockstar px 5.482e-05 liq $15017 5m -29%
+02:06:51 ENTRY dip_moon Rockstar px 5.482e-05 liq $15017 5m -29%
+02:06:51 ENTRY hold_long Rockstar px 5.482e-05 liq $15017 5m -29%
+02:06:51 ENTRY dip_2min Rockstar px 5.482e-05 liq $15017 5m -29%
+02:06:51 ENTRY dip_trail Rockstar px 5.482e-05 liq $15017 5m -29%
+02:06:51 ENTRY pump_follow CATE px 1.489e-05 liq $20052 5m +58%
+02:06:51 ENTRY pump_follow Jesus px 4.407e-07 liq $79619 5m +20%
+02:06:51 ENTRY pump_moon Jesus px 4.407e-07 liq $79619 5m +20%
+02:06:51 ENTRY pump_loose Jesus px 4.407e-07 liq $79619 5m +20%
+02:07:18 ENTRY breakout_3m HEHE px 5.618e-05 liq $15162 5m +12%
+02:07:18 ENTRY pump_follow Santa dog px 1.679e-05 liq $30616 5m +17%
+02:07:18 ENTRY pump_moon Santa dog px 1.679e-05 liq $30616 5m +17%
+02:07:21 FILL  pump_limit Schrödinger limit 0.000171095
+02:07:21 EXIT  breakout_3m Schrödinger stop -13.8%
+02:07:25 EXIT  pump_loose STC target +17.6%
+02:07:25 EXIT  breakout_3m STC target +17.2%
+02:07:46 EXIT  dip_loose KROOBERT time +5.4%
+02:07:46 EXIT  trend_pullback KROOBERT time +5.4%
+02:07:46 EXIT  dip_loose Jesus time +3.9%
+02:07:46 EXIT  pump_follow Quantum AI time +9.6%
+02:07:46 EXIT  pump_moon Quantum AI time +9.6%
+02:07:46 EXIT  pump_loose Quantum AI time +9.6%
+02:07:46 EXIT  pump_follow STC time +17.6%
+02:07:46 EXIT  pump_moon STC time +17.6%
+02:07:46 EXIT  pump_moon STC time +45.1%
+02:07:48 EXIT  dip_bounce Jesus time +5.7%
+02:07:48 EXIT  dip_moon Jesus time +5.7%
+02:07:48 EXIT  safe_dip_bounce Jesus time +5.7%
+02:07:48 EXIT  safe_hold_long Jesus time +5.7%
+02:07:48 EXIT  pump_loose TERMINUS target +17.7%
+02:07:48 ENTRY breakout_3m RSG px 1.762e-05 liq $30691 5m +24%
+02:07:56 EXIT  breakout_3m ICE rug -100.0%
+02:08:12 EXIT  pump_moon Schrödinger time +34.1%
+02:08:12 EXIT  pump_loose Peter time +16.7%
+02:08:20 ENTRY pump_loose GORP px 2.196e-05 liq $35097 5m +12%
+02:08:20 ENTRY pump_follow TERMINUS px 1.078e-05 liq $15661 5m +70%
+02:08:20 ENTRY pump_moon TERMINUS px 1.078e-05 liq $15661 5m +70%
+02:08:24 EXIT  dip_loose Rockstar target +9.4%
+02:08:24 EXIT  pump_follow Schrödinger stop -30.3%
+02:08:24 EXIT  pump_loose Schrödinger stop -30.3%
+02:08:24 EXIT  pump_limit Schrödinger stop -28.5%
+02:08:28 ENTRY pump_loose STC px 3.106e-05 liq $47544 5m +20%
+02:08:28 ENTRY breakout_3m STC px 3.911e-05 liq $47064 5m +54%
+02:08:40 EXIT  pump_moon CATE time +56.0%
+02:08:50 ENTRY pump_follow STC px 3.106e-05 liq $47544 5m +20%
+02:08:50 ENTRY pump_moon STC px 3.106e-05 liq $47544 5m +20%
+02:08:50 ENTRY breakout_3m TERMINUS px 1.166e-05 liq $16288 5m +84%
+02:08:51 EXIT  pump_follow Peter time +11.0%
+02:08:51 EXIT  pump_moon Peter time +11.0%
+02:08:51 EXIT  pump_loose RSG target +17.3%
+02:08:51 EXIT  pump_loose CATE target +17.9%
+02:08:51 EXIT  dip_2min Rockstar notup +1.5%
+02:08:51 ENTRY breakout_3m Santa dog px 1.765e-05 liq $31405 5m +22%
+02:08:51 ENTRY pump_loose TERMINUS px 1.166e-05 liq $16288 5m +84%
+02:08:55 ENTRY dip_loose KROOBERT px 6.565e-05 liq $16543 5m -18%
+02:08:55 ENTRY breakout_3m QI px 0.001656 liq $143867 5m +6%
+02:08:55 ENTRY safe_breakout_3m QI px 0.001656 liq $143867 5m +6%
+02:08:59 ENTRY pump_follow Quantum AI px 2.746e-05 liq $38399 5m +16%
+02:08:59 ENTRY pump_moon Quantum AI px 2.746e-05 liq $38399 5m +16%
+02:08:59 ENTRY pump_loose Quantum AI px 2.746e-05 liq $38399 5m +16%
+02:09:15 ENTRY pump_loose Peter px 2.5e-05 liq $43118 5m +18%
+02:09:23 EXIT  pump_follow RSG target +22.4%
+02:09:23 EXIT  breakout_3m CATE target +17.4%
+02:09:23 EXIT  pump_loose Datacat target +17.0%
+02:09:23 ENTRY pump_follow GORP px 2.301e-05 liq $35940 5m +18%
+02:09:23 ENTRY pump_moon GORP px 2.301e-05 liq $35940 5m +18%
+02:09:23 ENTRY breakout_3m Jordglob px 4.335e-05 liq $25393 5m +15%
+02:09:27 EXIT  dip_loose KROOBERT stop -16.7%
+02:09:27 ENTRY dip_bounce KROOBERT px 5.61e-05 liq $15208 5m -25%
+02:09:27 ENTRY dip_moon KROOBERT px 5.61e-05 liq $15208 5m -25%
+02:09:27 ENTRY hold_long KROOBERT px 5.61e-05 liq $15208 5m -25%
+02:09:27 ENTRY dip_2min KROOBERT px 5.61e-05 liq $15208 5m -25%
+02:09:27 ENTRY dip_trail KROOBERT px 5.61e-05 liq $15208 5m -25%
+02:09:27 ENTRY pump_loose Rockstar px 5.809e-05 liq $15494 5m +13%
+02:09:27 ENTRY breakout_3m Rockstar px 5.809e-05 liq $15494 5m +13%
+02:09:31 EXIT  breakout_3m STC rug -100.0%
+02:09:43 EXIT  pump_follow FSD time +0.4%
+02:09:43 EXIT  pump_moon FSD time +0.4%
+02:09:43 EXIT  pump_loose FSD time +0.4%
+02:09:43 EXIT  pump_moon RSG time +22.4%
+02:09:43 ENTRY pump_moon CATE px 1.793e-05 liq $22012 5m +41%
+02:09:54 EXIT  pump_follow CATE target +22.3%
+02:09:54 ENTRY pump_follow Peter px 2.665e-05 liq $44540 5m +20%
+02:09:54 ENTRY pump_moon Peter px 2.665e-05 liq $44540 5m +20%
+02:09:54 ENTRY pump_loose CATE px 1.868e-05 liq $22480 5m +47%
+02:09:54 ENTRY pump_loose RSG px 2.091e-05 liq $33459 5m +28%
+02:09:54 ENTRY pump_loose SOLBRO px 1.114e-05 liq $12823 5m +178%
+02:09:58 EXIT  dip_trail Jesus trail +0.7%
+02:10:18 EXIT  pump_loose Jesus time -6.3%
+02:10:18 EXIT  safe_pump_loose Jesus time -6.3%
+02:10:26 EXIT  breakout_3m RSG target +20.3%
+02:10:26 ENTRY breakout_3m CATE px 1.966e-05 liq $23062 5m +38%
+02:10:26 ENTRY pump_follow RSG px 2.174e-05 liq $34123 5m +29%
+02:10:26 ENTRY pump_loose Datacat px 8.013e-06 liq $13090 5m +29%
+02:10:30 ENTRY dip_loose KROOBERT px 5.411e-05 liq $14923 5m -27%
+02:10:35 EXIT  breakout_3m Peter target +19.9%
+02:10:46 EXIT  pump_loose Jordglob time +16.8%
+02:10:46 ENTRY pump_moon RSG px 2.174e-05 liq $34123 5m +29%
+02:10:56 EXIT  pump_loose SOLBRO target +29.9%
+02:10:58 ENTRY dip_loose QEPE px 0.001942 liq $101732 5m -16%
+02:10:58 ENTRY pump_follow CATE px 1.999e-05 liq $23255 5m +40%
+02:10:58 ENTRY breakout_3m Jesus px 4.647e-07 liq $82248 5m +5%
+02:10:58 ENTRY dip_loose QRL px 2.156e-05 liq $34306 5m -19%
+02:10:58 ENTRY trend_pullback QRL px 2.156e-05 liq $34306 5m -19%
+02:10:58 ENTRY pump_follow Resbug px 0.08642 liq $92445 5m +25%
+02:10:58 ENTRY pump_moon Resbug px 0.08642 liq $92445 5m +25%
+02:10:58 ENTRY pump_loose Resbug px 0.08642 liq $92445 5m +25%
+02:10:58 ENTRY pump_loose ICE px 1.473e-05 liq $28050 5m +10%
+02:11:02 ENTRY breakout_3m Pois px 0.002332 liq $134762 5m +9%
+02:11:02 ENTRY safe_breakout_3m Pois px 0.002332 liq $134762 5m +9%
+02:11:26 EXIT  breakout_3m Quantum AI time +6.8%
+02:11:26 EXIT  breakout_3m STC time +10.4%
+02:11:30 EXIT  breakout_3m Warren stop -33.3%
+02:11:30 EXIT  dip_2min KROOBERT notup -0.2%
+02:11:30 EXIT  pump_loose Datacat rug -100.0%
+02:11:30 ENTRY dip_bounce QEPE px 0.001815 liq $98319 5m -22%
+02:11:30 ENTRY dip_moon QEPE px 0.001815 liq $98319 5m -22%
+02:11:30 ENTRY hold_long QEPE px 0.001815 liq $98319 5m -22%
+02:11:30 ENTRY dip_2min QEPE px 0.001815 liq $98319 5m -22%
+02:11:30 ENTRY dip_trail QEPE px 0.001815 liq $98319 5m -22%
+02:11:30 ENTRY breakout_3m PETER px 1.345e-05 liq $20371 5m +25%
+02:11:34 ENTRY dip_loose SUZY px 3.726e-05 liq $12245 5m -18%
+02:11:34 ENTRY dip_bounce Warren px 6.161e-05 liq $15994 5m -32%
+02:11:34 ENTRY dip_moon Warren px 6.161e-05 liq $15994 5m -32%
+02:11:34 ENTRY dip_loose Warren px 6.161e-05 liq $15994 5m -32%
+02:11:34 ENTRY hold_long Warren px 6.161e-05 liq $15994 5m -32%
+02:11:34 ENTRY dip_2min Warren px 6.161e-05 liq $15994 5m -32%
+02:11:34 ENTRY dip_trail Warren px 6.161e-05 liq $15994 5m -32%
+02:11:42 EXIT  breakout_3m GORP time +13.8%
+02:11:42 EXIT  pump_follow Jordglob time +10.9%
+02:11:42 EXIT  pump_moon Jordglob time +10.9%
+02:11:42 EXIT  pump_loose Santa dog time +16.6%
+02:11:50 EXIT  breakout_3m Jesus time -4.1%
+02:11:50 EXIT  safe_breakout_3m Jesus time -4.1%
+02:11:50 EXIT  dip_bounce Rockstar time +4.9%
+02:11:50 EXIT  dip_moon Rockstar time +4.9%
+02:11:50 EXIT  pump_follow Jesus time +4.0%
+02:11:50 EXIT  pump_moon Jesus time +4.0%
+02:11:50 EXIT  pump_loose Jesus time +4.0%
+02:11:50 ENTRY pump_loose Jordglob px 4.573e-05 liq $26088 5m +11%
+02:12:01 FILL  pump_limit TERMINUS limit 1.1533e-05
+02:12:01 EXIT  pump_loose CATE target +17.7%
+02:12:01 EXIT  dip_loose QEPE target +11.6%
+02:12:01 EXIT  dip_bounce QEPE target +19.4%
+02:12:01 ENTRY breakout_3m NO cash px 7.852e-05 liq $128855 5m +6%
+02:12:01 ENTRY breakout_3m FSD px 5.596e-05 liq $98870 5m +6%
+02:12:01 ENTRY pump_follow Jesus px 1.607e-05 liq $29368 5m +15%
+02:12:01 ENTRY pump_moon Jesus px 1.607e-05 liq $29368 5m +15%
+02:12:01 ENTRY pump_loose Jesus px 1.607e-05 liq $29368 5m +15%
+02:12:09 ENTRY breakout_3m Peter px 2.881e-05 liq $46354 5m +23%
+02:12:21 EXIT  breakout_3m HEHE time +10.4%
+02:12:21 EXIT  pump_follow Santa dog time +15.7%
+02:12:21 EXIT  pump_moon Santa dog time +15.7%
+02:12:30 EXIT  dip_loose QRL target +11.0%
+02:12:31 entry window closed -- letting 64 open trades finish
+02:12:34 FILL  pump_limit RSG limit 2.06055e-05
+02:12:34 EXIT  pump_loose RSG stop -34.5%
+02:12:34 EXIT  pump_follow RSG stop -37.0%
+02:12:34 EXIT  pump_moon RSG stop -37.0%
+02:12:34 EXIT  pump_limit RSG stop -33.6%
+02:12:38 EXIT  dip_bounce KROOBERT rug -100.0%
+02:12:38 EXIT  dip_moon KROOBERT rug -100.0%
+02:12:38 EXIT  hold_long KROOBERT rug -100.0%
+02:12:38 EXIT  dip_trail KROOBERT rug -100.0%
+02:12:38 EXIT  dip_loose KROOBERT rug -100.0%
+02:13:18 EXIT  trend_pullback QRL target +18.3%
+02:13:20 EXIT  pump_loose GORP time +13.2%
+02:13:20 EXIT  pump_follow TERMINUS time +10.8%
+02:13:20 EXIT  pump_moon TERMINUS time +10.8%
+02:13:20 EXIT  breakout_3m CATE target +17.0%
+02:13:20 EXIT  breakout_3m PETER target +24.0%
+02:13:28 EXIT  pump_loose STC time +3.0%
+02:13:45 EXIT  pump_follow STC time +3.0%
+02:13:45 EXIT  pump_moon STC time +3.0%
+02:13:45 EXIT  breakout_3m TERMINUS time +2.4%
+02:13:52 EXIT  breakout_3m Santa dog time +9.1%
+02:13:52 EXIT  pump_loose TERMINUS time +0.3%
+02:13:52 EXIT  pump_loose Peter rug -100.0%
+02:13:52 EXIT  pump_follow Peter rug -100.0%
+02:13:52 EXIT  pump_moon Peter rug -100.0%
+02:13:52 EXIT  dip_2min QEPE target +27.1%
+02:13:52 EXIT  breakout_3m Peter rug -100.0%
+02:13:57 EXIT  breakout_3m QI time +0.3%
+02:13:57 EXIT  safe_breakout_3m QI time +0.3%
+02:14:07 EXIT  pump_follow Quantum AI time +7.9%
+02:14:07 EXIT  pump_moon Quantum AI time +7.9%
+02:14:07 EXIT  pump_loose Quantum AI time +7.9%
+02:14:10 EXIT  pump_follow Jesus stop -35.1%
+02:14:10 EXIT  pump_moon Jesus stop -35.1%
+02:14:10 EXIT  pump_loose Jesus stop -35.1%
+02:14:26 EXIT  pump_follow GORP time +16.6%
+02:14:26 EXIT  pump_moon GORP time +16.6%
+02:14:26 EXIT  breakout_3m Jordglob time +10.2%
+02:14:26 EXIT  dip_bounce Warren stop -41.0%
+02:14:26 EXIT  dip_moon Warren stop -41.0%
+02:14:26 EXIT  dip_loose Warren stop -41.0%
+02:14:26 EXIT  hold_long Warren stop -41.0%
+02:14:26 EXIT  dip_2min Warren stop -41.0%
+02:14:26 EXIT  dip_trail Warren stop -41.0%
+02:14:30 EXIT  pump_loose Rockstar time +4.6%
+02:14:30 EXIT  breakout_3m Rockstar time +4.6%
+02:14:46 EXIT  pump_moon CATE time +35.5%
+02:14:58 EXIT  pump_follow CATE target +23.6%
+02:16:02 EXIT  breakout_3m Jesus time +2.7%
+02:16:02 EXIT  pump_follow Resbug time +8.2%
+02:16:02 EXIT  pump_moon Resbug time +8.2%
+02:16:02 EXIT  pump_loose Resbug time +8.2%
+02:16:02 EXIT  pump_loose ICE time +4.6%
+02:16:11 EXIT  breakout_3m Pois time -0.8%
+02:16:11 EXIT  safe_breakout_3m Pois time -0.8%
+02:16:33 EXIT  dip_moon QEPE time +28.9%
+02:16:38 EXIT  dip_loose SUZY time -4.8%
+02:16:54 EXIT  dip_trail Rockstar time +15.6%
+02:16:54 EXIT  pump_loose Jordglob time +8.3%
+02:17:02 EXIT  pump_limit TERMINUS time +13.4%
+02:17:02 EXIT  breakout_3m NO cash time -2.2%
+02:17:02 EXIT  breakout_3m FSD time -0.0%
+02:21:32 EXIT  dip_trail QEPE time +29.8%
