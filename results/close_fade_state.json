@@ -1,4 +1,28 @@
 {
- "open": null,
+ "open": {
+  "name": "eem_tlt_fade@10k",
+  "tid": "63dceee8fb",
+  "opened": "2026-12-04",
+  "exit_day": "2026-12-08",
+  "d": -0.03280591076105599,
+  "legs": [
+   {
+    "sym": "IEMG",
+    "dir": 1,
+    "qty": 13,
+    "ref": 71.985,
+    "entry_id": "7e7f2e5c-84f4-4383-b6e0-d5584e58a426",
+    "entry_px": null
+   },
+   {
+    "sym": "SCHQ",
+    "dir": -1,
+    "qty": 34,
+    "ref": 29.34,
+    "entry_id": "da3561a7-327c-42ee-8df3-4fef81a121f5",
+    "entry_px": null
+   }
+  ]
+ },
  "history": []
 }

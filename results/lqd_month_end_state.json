@@ -18,5 +18,17 @@
  "tmf_month_end@10k": {
   "open": null,
   "history": []
+ },
+ "efa_month_end@10k": {
+  "open": null,
+  "history": []
+ },
+ "spy_tom_3x@10k": {
+  "open": null,
+  "history": []
+ },
+ "reit_tom_3x@10k": {
+  "open": null,
+  "history": []
  }
 }
