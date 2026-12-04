@@ -1,0 +1,22 @@
+HTTP Error 404: {"quoteSummary":{"result":null,"error":{"code":"Not Found","description":"Quote not found for symbol: RAD"}}}
+HTTP Error 404: {"quoteSummary":{"result":null,"error":{"code":"Not Found","description":"Quote not found for symbol: QTRN"}}}
+current members parsed: 502
+downloading 283
+tickers with prices: 647 of 859
+avg members priced per cohort: 403
+F-35 reversal 10 worst long / 10 best short, 5-day hold (% per $ per cohort)
+  first half : n=550 net %+62.68 avg +0.1140 win 50% t +1.12
+  second half: n=551 net %-30.08 avg -0.0546 win 49% t -0.57
+  all        : n=1101 net %+32.60 avg +0.0296 win 49% t +0.42  perm p=0.345  -> FAIL
+  long losers vs SPY: avg +0.221% t +2.03
+  short winners vs SPY: avg -0.162% t -1.85
+  PLACEBO random 10/10: avg -0.156% t -2.78
+  2016-2026: n=548 avg -0.056% t -0.58
+   2005-2007 avg +0.035% t +0.30
+   2008-2010 avg +0.389% t +1.33
+   2011-2013 avg +0.152% t +0.86
+   2014-2016 avg -0.132% t -1.10
+   2017-2019 avg +0.061% t +0.62
+   2020-2022 avg -0.113% t -0.45
+   2023-2025 avg -0.087% t -0.63
+   2026-2028 avg -0.297% t -0.57
