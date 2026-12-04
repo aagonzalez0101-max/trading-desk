@@ -15,6 +15,20 @@ WINDOW = 45
 WINDOWS = {"pension": 8}                            # must land before the ~15:50 ET market-on-close cutoff
 
 
+def early_close(d):
+    """NYSE 1pm-ET half days: Dec 24 and Jul 3 (weekdays, Jul 4 also a weekday), and the day after Thanksgiving (4th Thursday of Nov)."""
+    if d.weekday() >= 5:
+        return False
+    if (d.month, d.day) == (12, 24):
+        return True
+    if (d.month, d.day) == (7, 3) and datetime.date(d.year, 7, 4).weekday() < 5:
+        return True
+    if d.month == 11 and d.weekday() == 4:
+        thu = [x for x in range(1, 31) if datetime.date(d.year, 11, x).weekday() == 3][3]
+        return d.day == thu + 1
+    return False
+
+
 def gh(*args):
     r = subprocess.run(["gh", *args], capture_output=True, text=True, timeout=60)
     return r.returncode, r.stdout.strip(), r.stderr.strip()
@@ -48,6 +62,8 @@ def tick():
         if len(tgt) > 4:                                  # a local-time target (follows daylight saving), e.g. 15:40 New York
             from zoneinfo import ZoneInfo
             loc = now.astimezone(ZoneInfo(tgt[4]))
+            if job == "pension" and early_close(loc.date()):
+                h = 12                                    # 12/3: half day (1pm ET close) -> run at 12:40 ET, before the ~12:50 MOC cutoff
             t0 = loc.replace(hour=h, minute=m, second=0, microsecond=0).astimezone(datetime.timezone.utc)
         else:
             t0 = now.replace(hour=h, minute=m, second=0, microsecond=0)
