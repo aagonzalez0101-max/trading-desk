@@ -229,6 +229,7 @@ class Arena:
         if now - self.last_disc >= 60:
             self.discover(now); self.last_disc = now
         qs = self.quotes()
+        snaps = []                                                          # 12/4: one gzip write per poll (per-row writes didn't compress)
         for t, q in qs.items():
             h = self.hist.setdefault(t, [])
             q["jump"] = (q["px"] / h[-1][1] - 1) if h and h[-1][1] > 0 and q["px"] > 0 else None   # move since our last poll
@@ -237,11 +238,13 @@ class Arena:
             while h and now - h[0][0] > 600:
                 h.pop(0)
             w = self.watch[t]; w["last_seen"] = now; w["peak_liq"] = max(w["peak_liq"], q["liq"])
-            if now - self.last_snap.get(t, 0) >= SNAP_EVERY:                          # one research snapshot per token per minute
+            if now - self.last_snap.get(t, 0) >= SNAP_EVERY:                  # research snapshot per token
                 self.last_snap[t] = now
-                os.makedirs(SNAP, exist_ok=True)
-                with gzip.open(os.path.join(SNAP, datetime.datetime.now(datetime.timezone.utc).strftime(SNAP_FMT) + ".jsonl.gz"), "at") as f:
-                    f.write(json.dumps(dict(ts=int(now), t=t, **{k: q.get(k) for k in ("sym", "px", "liq", "ch5", "ch1", "buys", "sells", "vol5", "created", "dex")})) + "\n")
+                snaps.append(json.dumps(dict(ts=int(now), t=t, **{k: q.get(k) for k in ("sym", "px", "liq", "ch5", "ch1", "buys", "sells", "vol5", "created", "dex")})))
+        if snaps:
+            os.makedirs(SNAP, exist_ok=True)
+            with gzip.open(os.path.join(SNAP, datetime.datetime.now(datetime.timezone.utc).strftime(SNAP_FMT) + ".jsonl.gz"), "at") as f:
+                f.write("\n".join(snaps) + "\n")
         for key, o in list(self.pending.items()):                             # resting paper limit buys
             q = qs.get(key[1])
             if now > o["until"]:

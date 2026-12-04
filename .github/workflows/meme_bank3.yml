@@ -36,14 +36,24 @@ jobs:
       - run: pip install requests numpy
       - name: notify.json from secret (never committed)
         run: if [ -n "$NOTIFY_JSON" ]; then printf '%s' "$NOTIFY_JSON" > notify.json; fi
-      - name: $20 bank loop
-        run: python -m strategies.meme_scalp run --minutes 320 --bank20
+      - name: $20 bank loop, saved to GitHub every hour
+        run: |
+          git config user.name "trading-desk-bot"
+          git config user.email "trading-desk-bot@users.noreply.github.com"
+          for h in 1 2 3 4 5; do
+            python -m strategies.meme_scalp run --minutes 60 --bank20 || true
+            for f in results/meme_bank3.jsonl results/meme_bank3_state.json; do [ -e "$f" ] && git add "$f"; done
+            if ! git diff --cached --quiet; then
+              git commit -q -m "meme \$20 bank3 hourly: $(date -u +'%Y-%m-%d %H:%M') UTC"
+              for i in 1 2 3 4 5; do git pull -q --rebase && git push -q && break; git rebase --abort 2>/dev/null; sleep 10; done
+            fi
+          done
       - name: Commit
         if: always()
         run: |
           git config user.name "trading-desk-bot"
           git config user.email "trading-desk-bot@users.noreply.github.com"
-          git add results/meme_bank.jsonl results/meme_bank_state.json results/meme_bank2.jsonl results/meme_bank2_state.json results/meme_bank3.jsonl results/meme_bank3_state.json 2>/dev/null || true
+          for f in results/meme_bank.jsonl results/meme_bank_state.json results/meme_bank2.jsonl results/meme_bank2_state.json results/meme_bank3.jsonl results/meme_bank3_state.json; do [ -e "$f" ] && git add "$f"; done   # 12/4 fix: one missing file made git add skip ALL of them
           if git diff --cached --quiet; then echo "nothing to commit"; exit 0; fi
           git commit -m "meme \$20 bank: $(date -u +'%Y-%m-%d %H:%M') UTC"
           for i in 1 2 3 4 5; do git pull --rebase && git push && exit 0; git rebase --abort 2>/dev/null; sleep 10; done; echo "PUSH FAILED"; exit 1
