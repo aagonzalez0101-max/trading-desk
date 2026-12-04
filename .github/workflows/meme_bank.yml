@@ -1,5 +1,5 @@
 # MEME $20 PAPER BANKROLL (user 12/4: "start the $20 paper overnight... both pumps... starts 2:30am and goes until I text you back").
-# BANK 2 (12/4 02:55): pump_follow (+25%) + pump_quick (+15%), $10 sub-stack each (bank 1 had pump_moon +200%: dropped), 50% of the sub-stack per trade, half locked in a vault every time a sub-stack doubles.
+# BANK 2 (12/4 ~02:45): ALL $20 on pump_follow (+25%) (bank 1 had pump_moon +200%: dropped), 50% of the sub-stack per trade, half locked in a vault every time a sub-stack doubles.
 # PAPER ONLY. State: results/meme_bank_state.json (survives restarts). Hourly phone update via notify.json secret.
 # STOP: commit an empty results/meme_bank_STOP file (the run exits and does not restart).
 name: meme-bank

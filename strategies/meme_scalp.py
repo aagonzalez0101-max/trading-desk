@@ -378,7 +378,7 @@ def banks(log):
     bs = Book.PATH
     if os.path.exists(bs):
         st = json.load(open(bs)); tot = sum(v["stack"] + v["vault"] for v in st["subs"].values())
-        print("THE REAL TEST -- $20 PAPER BANK (pump_follow +25%% / pump_quick +15%%, running since %s CT):" % datetime.datetime.fromtimestamp(st["started"]).strftime("%m-%d %H:%M"))
+        print("THE REAL TEST -- $20 PAPER BANK (all $20 on pump_follow, running since %s CT):" % datetime.datetime.fromtimestamp(st["started"]).strftime("%m-%d %H:%M"))
         for r, v in st["subs"].items():
             print("   %-12s stack $%.2f  vault $%.2f" % (r, v["stack"], v["vault"]))
         print("   TOTAL $%.2f  (started $20.00, %+.0f%%)" % (tot, 100 * (tot / 20 - 1)))
@@ -424,7 +424,7 @@ if __name__ == "__main__":
         BANK, POLL, MAXHOLD, COOLDOWN, WIDE, WATCH_SECS = 20.0, 4, 300, 60, True, 3600
         for k in list(RULES):
             del RULES[k]
-        RULES.update({"pump_follow": (0.25, 0.12, 300), "pump_quick": (0.15, 0.12, 300)})   # user 12/4: +200% moon dropped
+        RULES.update({"pump_follow": (0.25, 0.12, 300)})   # user 12/4 ~02:45: "put it all into the other pump" -> one rule, all $20
         if os.path.exists(os.path.join(HERE, "results", "meme_bank_STOP")):
             print("STOP file present -- not running"); sys.exit(0)
         if "--at" in a:                          # wait for the start time (US Central), e.g. --at 02:30
