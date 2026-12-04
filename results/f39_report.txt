@@ -1,0 +1,13 @@
+auctions: 2031 2001-01-02 -> 2026-10-30
+F-39 TLT month-end, HIGH-issuance months (% per trade)
+  first half : n=76 net %+22.05 avg +0.2901 win 62% t +1.56
+  second half: n=77 net %+18.39 avg +0.2388 win 65% t +1.86
+  all        : n=153 net %+40.44 avg +0.2643 win 63% t +2.35  perm p=0.010  -> PASS
+  LOW months: n=133 avg +0.301% t +2.76 | high-minus-low -0.037% t -0.24 | corr(dur$, return) +0.02
+
+F-39 TMF month-end, HIGH-issuance months (% per trade)
+  first half : n=51 net %+60.99 avg +1.1959 win 63% t +2.46
+  second half: n=52 net %+23.39 avg +0.4498 win 65% t +0.86
+  all        : n=103 net %+84.38 avg +0.8192 win 64% t +2.29  perm p=0.013  -> PASS
+  LOW months: n=103 avg +0.795% t +2.06 | high-minus-low +0.024% t +0.05 | corr(dur$, return) -0.02
+
