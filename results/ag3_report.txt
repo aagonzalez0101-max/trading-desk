@@ -1,0 +1,6 @@
+AG-3 Alex G $50 plan: 4H head & shoulders, neckline retest, stop above RS, 2R (R per trade)
+  first half : n=228 net R+24.44 avg +0.1072 win 38% t +1.11
+  second half: n=228 net R-9.12 avg -0.0400 win 33% t -0.43
+  all        : n=456 net R+15.33 avg +0.0336 win 36% t +0.50  perm p=0.312  -> FAIL
+  2022-now: n=183 avg +0.010R | won 36% (2R breakeven 33%) | shorts -0.065R (n=231) longs +0.135R (n=225) | trades/yr 38 (~0.7/week)
+  psychological-level variant (not counted): n=58 avg -0.101R t -0.55

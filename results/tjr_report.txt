@@ -1,0 +1,11 @@
+  bars 500000 2019-03-22T16:07:00Z
+  bars 1000000 2021-10-04T15:49:00Z
+  bars 1500000 2024-02-13T20:51:00Z
+  bars 2000000 2026-05-27T13:33:00Z
+bars: 2122682 2015-12-31 19:00:00-05:00 -> 2026-12-02 19:59:00-05:00
+TJR-1 sweep->MSS->FVG, QQQ NY open, 2R (R per trade)
+  first half : n=485 net R-105.27 avg -0.2170 win 32% t -3.61
+  second half: n=485 net R-118.95 avg -0.2453 win 28% t -4.31
+  all        : n=970 net R-224.22 avg -0.2312 win 30% t -5.59  perm p=1.000  -> FAIL
+  2R: n=970 avg -0.231R t -5.59 | won 30% | longs 377 avg -0.204R, shorts 593 avg -0.248R | avg risk 0.29% of price | trades/yr 89
+  3R: n=970 avg -0.205R t -4.31 | won 27% | longs 377 avg -0.174R, shorts 593 avg -0.225R | avg risk 0.29% of price | trades/yr 89

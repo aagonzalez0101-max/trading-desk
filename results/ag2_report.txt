@@ -1,0 +1,6 @@
+AG-2 Alex G set-and-forget (daily trend, 3-touch area, 4H engulfing, 2.5R) -- R per trade
+  first half : n=1142 net R-54.48 avg -0.0477 win 29% t -1.01
+  second half: n=1143 net R-58.78 avg -0.0514 win 29% t -1.10
+  all        : n=2285 net R-113.26 avg -0.0496 win 29% t -1.49  perm p=0.929  -> FAIL
+  training 2015-21: n=1282 avg -0.006R t -0.14 | final exam 2022-now: n=1003 avg -0.105R t -2.13 | won 29% (break-even at 2.5R ~29%)
+  longs avg -0.011R (n=1137), shorts avg -0.087R (n=1148) | trades per year 192
