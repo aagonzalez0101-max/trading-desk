@@ -17,7 +17,7 @@ SLEEVES = [("lqd_month_end@10k", "LQD", 1000.0), ("agg_month_end@10k", "AGG", 10
            ("schr_month_end@10k", "SCHR", 1000.0),
            ("tmf_month_end@10k", "TMF", 1000.0),
            # 12/3 GEN-1 strategy factory (picked on 2005-15, passed once on 2016-26, beats the drift baseline):
-           ("efa_month_end@10k", "EFA", 1000.0, -6, "last", None),          # last 5 days of the month, excess +0.25%/trade t 3.85
+           ("efa_month_end@10k", "EFA", 1000.0, -5, "next3", None),         # TOM-INT 12/3: same 7-day window as UPRO (FTSE/DAX 1988-2004 pooled t 4.48)
            ("spy_tom_3x@10k", "UPRO", 1000.0, -5, "next3", None)]  # GEN-3 12/3: 5 days before month-end -> 3rd day of next month (was -1/+1 >200d); S&P 1988-2004 t 3.42                         # 12/3 F-32: 3x long Treasuries, +0.94%/month-end t 3.51 (volatile)                       # 12/2 F-23: Treasuries pass too (SCHR t 3.85)
 
 

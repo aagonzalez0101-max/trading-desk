@@ -1,0 +1,23 @@
+=== GEN-4 mid-month payday window ===
+  SPY picked E-3/X+2 (5d): 2005-26 avg +0.249% t +1.82 excess t +0.56 || 1988-2004 avg +0.401% t +2.45 excess t +1.52 FAIL
+  QQQ picked E-3/X+2 (5d): 2005-26 avg +0.392% t +2.38 excess t +0.84 || 1988-2004 avg +0.428% t +1.77 excess t +0.86 FAIL
+  TLT picked E-3/X+5 (8d): 2005-26 avg +0.308% t +2.30 excess t +1.80 || 1988-2004 avg +0.132% t +1.38 excess t -0.76 FAIL
+
+=== H-1 pre-holiday ===
+H-1 pre-holiday SPY 2005-26 (% per trade)
+  first half : n=101 net %+2.72 avg +0.0269 win 52% t +0.23
+  second half: n=102 net %-12.21 avg -0.1197 win 41% t -1.14
+  all        : n=203 net %-9.49 avg -0.0467 win 47% t -0.59  perm p=0.715  -> FAIL
+  excess over any 1-day hold t -0.42
+H-1 pre-holiday ^GSPC 1988-2004 (% per trade)
+  first half : n=73 net %-8.97 avg -0.1229 win 47% t -0.95
+  second half: n=73 net %+5.16 avg +0.0707 win 47% t +0.38
+  all        : n=146 net %-3.81 avg -0.0261 win 47% t -0.23  perm p=0.589  -> FAIL
+  excess over any 1-day hold t -0.06
+
+=== TOM-INT foreign turn-of-month 1988-2004 (local indexes) ===
+  ^FTSE: E-5/X+3 avg +0.681% t +3.50 | E-6/X-1 avg +0.230% t +1.46
+  ^GDAXI: E-5/X+3 avg +0.980% t +3.77 | E-6/X-1 avg +0.204% t +1.00
+  ^N225: E-5/X+3 avg +0.220% t +0.83 | E-6/X-1 avg +0.122% t +0.62
+  pooled (-5, 3): n=613 avg +0.625% t +4.48
+  pooled (-6, -1): n=613 avg +0.185% t +1.72
