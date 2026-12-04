@@ -6,9 +6,6 @@ run-name: "meme night ${{ github.event_name }}"
 
 on:
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths: [".github/workflows/meme_night.yml", "strategies/perp_meme.py"]
 
 concurrency:
   group: meme-night
@@ -45,7 +42,7 @@ jobs:
           git commit -m "meme night paper: $(date -u +'%Y-%m-%d %H:%M') UTC"
           for i in 1 2 3 4 5; do git pull --rebase && git push && exit 0; git rebase --abort 2>/dev/null; sleep 10; done; echo "PUSH FAILED"; exit 1
       - name: Restart
-        if: always()
+        if: ${{ !cancelled() }}     # 12/4: a cancelled run must not restart
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh workflow run meme_night.yml --ref main
