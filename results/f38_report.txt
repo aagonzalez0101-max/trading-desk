@@ -1,0 +1,14 @@
+days with daily closes + a 15:45 price: 2724 2016-01-04 -> 2026-11-30
+F-8c EEM-TLT fade, signal at 15:45, enter at the close (% per trade, 0.03%/side)
+  first half : n=189 net %+79.27 avg +0.4194 win 54% t +1.87
+  second half: n=190 net %+75.68 avg +0.3983 win 56% t +2.37
+  all        : n=379 net %+154.95 avg +0.4088 win 55% t +2.93  perm p=0.002  -> PASS
+  threshold 1.6%: n=543 avg +0.187% t +1.74
+  threshold 2.4%: n=262 avg +0.448% t +2.45
+  placebo random days x100: t median -0.86, 95th +0.68
+  drop best 2: avg +0.347% t +2.60
+F-38 EEM-TLT fade, 3x cash form (% per $ per leg)
+  first half : n=189 net %+229.53 avg +1.2144 win 52% t +1.84
+  second half: n=190 net %+227.01 avg +1.1948 win 55% t +2.40
+  all        : n=379 net %+456.54 avg +1.2046 win 54% t +2.92  perm p=0.002  -> PASS
+  same trades 1x: avg +0.409% t +2.93 | 3x/1x 2.95x | drop best 2 t +2.57 | worst -23.9% best +39.4% | per yr 35

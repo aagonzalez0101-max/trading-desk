@@ -16,10 +16,14 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 STATE = os.path.join(ROOT, "results", "close_fade_state.json")
 NAME, LEG, TH, HOLD = "eem_tlt_fade@10k", 1000.0, 0.02, 2
 SIG = ("EEM", "TLT"); EXE = ("IEMG", "SCHQ")
+# 12/3 F-38: the same signal in 3x funds, both legs BOUGHT (cash-account form). EEM led up -> EDZ + TMF; down -> EDC + TMV.
+SLEEVES = [dict(name=NAME, leg=LEG, state=STATE, exe=EXE),
+           dict(name="eem_tlt_fade_3x@10k", leg=400.0, state=os.path.join(ROOT, "results", "close_fade_3x_state.json"),
+                buy3x=("EDC", "EDZ", "TMF", "TMV"))]
 
 
-def load():
-    return json.load(open(STATE)) if os.path.exists(STATE) else {"open": None, "history": []}
+def load(path=STATE):
+    return json.load(open(path)) if os.path.exists(path) else {"open": None, "history": []}
 
 
 def trading_days(api, start, n_after):
@@ -47,18 +51,24 @@ def reconcile(api, s):
             ledger.close_trade(o["tid"], exit=round(net, 2), net=net, note="fills " + ", ".join(
                 "%s %+d @ %.2f->%.2f" % (l["sym"], l["dir"] * l["qty"], l["entry_px"], l["exit_px"]) for l in o["legs"]))
         s["history"].append(o); s["open"] = None
-        notify("EXIT", "EEM-TLT fade (paper): closed, net $%+.2f" % net)
+        notify("EXIT", "EEM-TLT fade (paper) %s: closed, net $%+.2f" % (o.get("name", ""), net))
 
 
 def run(status=False):
-    api = Paper("10k"); s = load(); today = datetime.datetime.now(ET).date()
+    for c in SLEEVES:
+        run_one(c, status)
+
+
+def run_one(c, status=False):
+    NAME, LEG, STATE = c["name"], c["leg"], c["state"]
+    api = Paper("10k"); s = load(STATE); today = datetime.datetime.now(ET).date()
     if not status:
         reconcile(api, s)
     prev_day, exit_day, is_trading = trading_days(api, today, HOLD)
     if not is_trading:
         print("close fade: not a trading day")
     elif status:
-        print("close fade: today %s, open: %s" % (today, bool(s.get("open"))))
+        print("close fade %s: today %s, open: %s" % (NAME, today, bool(s.get("open"))))
         return
     elif s.get("open"):
         o = s["open"]
@@ -77,14 +87,19 @@ def run(status=False):
             ok, why = guard.allow("PAPER", 2 * LEG, strategy=NAME)
             if ok:
                 legs = []
-                for sym, dr in ((EXE[0], d_stock), (EXE[1], -d_stock)):
+                if c.get("buy3x"):
+                    L, I, LB, IB = c["buy3x"]
+                    plan = ((I, 1), (LB, 1)) if d_stock < 0 else ((L, 1), (IB, 1))
+                else:
+                    plan = ((c["exe"][0], d_stock), (c["exe"][1], -d_stock))
+                for sym, dr in plan:
                     px = api.last_price(sym); q = int(LEG // px)
                     r = send(api, sym, "buy" if dr > 0 else "sell", q)
                     legs.append(dict(sym=sym, dir=dr, qty=q, ref=px, entry_id=r["id"], entry_px=None))
                 with ledger.using(ledger.PHASE2):
-                    tid = ledger.open_trade("PAPER", "STRATEGY", NAME, "alpaca", "IEMG/SCHQ", "SHORT_STOCKS" if d_stock < 0 else "LONG_STOCKS", 1,
+                    tid = ledger.open_trade("PAPER", "STRATEGY", NAME, "alpaca", "/".join(l["sym"] for l in legs), "SHORT_STOCKS" if d_stock < 0 else "LONG_STOCKS", 1,
                                             round(d, 5), 2 * LEG, note="EEM-TLT %+.2f%%; %s" % (100 * d, ", ".join("%s %+d" % (l["sym"], l["dir"] * l["qty"]) for l in legs)))
-                s["open"] = dict(tid=tid, opened=today.isoformat(), exit_day=exit_day.isoformat(), d=d, legs=legs)
+                s["open"] = dict(name=NAME, tid=tid, opened=today.isoformat(), exit_day=exit_day.isoformat(), d=d, legs=legs)
                 notify("FILL", "EEM-TLT fade (paper): move %+.1f%% -> %s EM stocks / %s Treasuries, $%d per leg, market-on-close; exit %s" % (
                     100 * d, "SHORT" if d_stock < 0 else "LONG", "LONG" if d_stock < 0 else "SHORT", LEG, exit_day))
             else:
