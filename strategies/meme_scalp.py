@@ -28,6 +28,9 @@ MOON = {"pump_moon": ("pump_follow", 2.0, 0.12, 300), "dip_moon": ("dip_bounce",
         "boost_moon": ("fresh_boost", 2.0, 0.20, 300)}                                               # (MC-1m..3m, --fast only)
 WATCH_SECS, POLL, COOLDOWN, GONE = 3 * 3600, 10, 600, 120
 MAXHOLD = 10 ** 9   # --fast: every rule capped at 5 min (MC-1f..3f)
+WIDE = False        # --fast 12/4: also watch GeckoTerminal's 5-min trending + new Solana pools and DexScreener ads (MC-*w)
+LOOSE = {"pump_loose": (0.20, 0.12, 300), "dip_loose": (0.12, 0.12, 300)}   # MC-4/MC-5 (--fast only): looser triggers
+SKIP = {"So11111111111111111111111111111111111111112", "EPjFWdd5AufqSSqxM8RnHHK9hCBjQbVVdaqtUcmPRyZnvC", "Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB"}
 
 
 def get(path):
@@ -71,13 +74,32 @@ class Arena:
                 w = self.watch.setdefault(t, {"added": now, "boost": False, "peak_liq": 0.0, "last_seen": now})
                 w["boost"] = w["boost"] or new_boost
                 w["added"] = max(w["added"], now) if new_boost else w["added"]
+        if WIDE:
+            for x in get("/ads/latest/v1") or []:
+                if isinstance(x, dict) and x.get("chainId") == "solana" and x.get("tokenAddress"):
+                    self.watch.setdefault(x["tokenAddress"], {"added": now, "boost": False, "peak_liq": 0.0, "last_seen": now})
+            for path in ("trending_pools?duration=5m&page=1", "trending_pools?duration=5m&page=2", "trending_pools?duration=5m&page=3",
+                         "new_pools?page=1", "new_pools?page=2"):
+                try:
+                    d = requests.get("https://api.geckoterminal.com/api/v2/networks/solana/" + path,
+                                     headers={**H, "Accept": "application/json"}, timeout=15).json().get("data") or []
+                except (requests.RequestException, ValueError):
+                    d = []
+                for x in d:
+                    t = (((x.get("relationships") or {}).get("base_token") or {}).get("data") or {}).get("id", "").replace("solana_", "")
+                    if t and t not in SKIP:
+                        w = self.watch.setdefault(t, {"added": now, "boost": False, "peak_liq": 0.0, "last_seen": now})
+                        w["added"] = max(w["added"], now) if "trending" in path else w["added"]   # still trending -> keep watching
         for t in [t for t, w in self.watch.items() if now - w["added"] > WATCH_SECS and not any(k[1] == t for k in self.open)]:
             del self.watch[t]
 
     def quotes(self):
+        from concurrent.futures import ThreadPoolExecutor
         toks, out = list(self.watch), {}
-        for i in range(0, len(toks), 30):
-            for p in get("/tokens/v1/solana/" + ",".join(toks[i:i + 30])) or []:
+        with ThreadPoolExecutor(6) as ex:
+            pages = list(ex.map(lambda i: get("/tokens/v1/solana/" + ",".join(toks[i:i + 30])) or [], range(0, len(toks), 30)))
+        for pg in pages:
+            for p in pg:
                 if not isinstance(p, dict):
                     continue
                 t = (p.get("baseToken") or {}).get("address")
@@ -94,6 +116,10 @@ class Arena:
         w = self.watch[t]
         if q["px"] <= 0:
             return False
+        if rule == "pump_loose":
+            return q["liq"] >= 10000 and q["ch5"] >= 0.10 and q["buys"] >= 30 and q["buys"] >= 1.2 * max(q["sells"], 1)
+        if rule == "dip_loose":
+            return (q["liq"] >= 10000 and q["ch5"] <= -0.15 and now - q["created"] >= 1800 and q["liq"] >= 0.7 * w["peak_liq"])
         if rule == "pump_follow":
             return q["liq"] >= 15000 and q["ch5"] >= 0.15 and q["buys"] >= 50 and q["buys"] >= 1.3 * max(q["sells"], 1)
         if rule == "dip_bounce":
@@ -108,7 +134,7 @@ class Arena:
         net = (1 + gross) * (1 - p["exit_cost"]) * (1 - p["entry_cost"]) - 1 if how != "rug" else -1.0
         row = dict(rule=key[0], token=key[1], sym=p["sym"], entry_ts=p["ts"], exit_ts=int(now), entry=p["entry"], exit=px, how=how,
                    move_pct=round(100 * gross, 2), net_pct=round(100 * net, 2), pnl=round(SIZE * net, 2), liq_entry=p["liq"],
-                   peak_pct=round(100 * (p.get("peak", p["entry"]) / p["entry"] - 1), 2), mode="PAPER", tag="STRATEGY")
+                   peak_pct=round(100 * (p.get("peak", p["entry"]) / p["entry"] - 1), 2), universe="wide" if WIDE else "feeds", mode="PAPER", tag="STRATEGY")
         with open(LOG, "a") as f:
             f.write(json.dumps(row) + "\n")
         self.cool[key] = now + COOLDOWN
@@ -181,10 +207,11 @@ def status():
                 sum(r["how"] == "rug" for r in rows if r["rule"] == rule)))
     print("  total P&L $%+.2f" % sum(r["pnl"] for r in rows))
     if rows:                                     # what-if only, NOT the sizing: the whole bankroll rolled into every trade in order
-        b = BANK
-        for r in sorted(rows, key=lambda r: r["exit_ts"]):
-            b *= 1 + r["net_pct"] / 100
-        print("  what-if ALL-IN every trade in sequence: $%.0f -> $%.2f" % (BANK, b))
+        b, free, k = BANK, 0, 0
+        for r in sorted(rows, key=lambda r: (r["entry_ts"], r["exit_ts"])):
+            if r["entry_ts"] >= free:                                     # one trade at a time: the whole roll is in it
+                b *= 1 + r["net_pct"] / 100; free = r["exit_ts"]; k += 1
+        print("  what-if ALL-IN, one trade at a time (%d of %d trades fit): $%.0f -> $%.2f" % (k, len(rows), BANK, b))
 
 
 if __name__ == "__main__":
@@ -192,7 +219,8 @@ if __name__ == "__main__":
     if "--fast" in a:                            # user 12/4: $100, in and out in seconds, max hold 5 min, 3-second polls
         LOG = os.path.join(HERE, "results", "meme_fast.jsonl")
         BANK, SIZE, POLL, MAXHOLD, COOLDOWN = 100.0, 2.0, 3, 300, 60
-        RULES.update({k: v[1:] for k, v in MOON.items()})
+        RULES.update({k: v[1:] for k, v in MOON.items()}); RULES.update(LOOSE)
+        WIDE, WATCH_SECS, POLL = True, 3600, 4
     if a and a[0] == "run":
         Arena().run(float(a[a.index("--minutes") + 1]) if "--minutes" in a else 330)
     status()
