@@ -24,6 +24,10 @@ SLEEVES = [
     dict(name="pension_rebal@10k",     sig=("SPY", "TLT"), exe=("IVV", "SPTL"), leg=2000.0),
     dict(name="pension_rebal_efa@10k", sig=("EFA", "TLT"), exe=("VEA", "VGLT"), leg=1000.0),
     dict(name="pension_rebal_eem@10k", sig=("EEM", "TLT"), exe=("EEM", "TLH"),  leg=1000.0),
+    # 12/3 F-36b: the same signal in 3x funds, both legs BOUGHT (inverse 3x fund instead of a short) -> works in a cash account.
+    # buy3x = (3x stocks, -3x stocks, 3x Treasuries, -3x Treasuries). $400/leg: worst backtest trade ~-$200 = 2% of the account.
+    dict(name="pension_3x@10k",        sig=("SPY", "TLT"), buy3x=("UPRO", "SPXU", "TMF", "TMV"), leg=400.0),
+    dict(name="pension_3x_eem@10k",    sig=("EEM", "TLT"), buy3x=("EDC", "EDZ", "TMF", "TMV"),   leg=400.0),
 ]
 
 
@@ -107,7 +111,8 @@ def run(status=False):
     if status:
         return
     for c in SLEEVES:
-        s, name, (st, bd), (xs, xb), LEG = S[c["name"]], c["name"], c["sig"], c["exe"], c["leg"]
+        s, name, (st, bd), LEG = S[c["name"]], c["name"], c["sig"], c["leg"]
+        xs, xb = c.get("exe") or (c["buy3x"][0], c["buy3x"][2])
         if today == entry_day and not s.get("open"):
             p0 = {x: prev_close(api, x, last_prev) for x in (st, bd)}
             p1 = {x: api.last_price(x) for x in (st, bd)}
@@ -120,7 +125,13 @@ def run(status=False):
             if not ok:
                 print("  guard:", why); continue
             legs = []
-            for sym, dr in ((xs, d_stock), (xb, -d_stock)):
+            if c.get("buy3x"):                            # cash-account version: stocks led -> buy -3x stocks + 3x Treasuries; else 3x stocks + -3x Treasuries
+                L, I, LB, IB = c["buy3x"]
+                plan = ((I, 1), (LB, 1)) if d_stock < 0 else ((L, 1), (IB, 1))
+                xs, xb = plan[0][0], plan[1][0]
+            else:
+                plan = ((xs, d_stock), (xb, -d_stock))
+            for sym, dr in plan:
                 px = api.last_price(sym); q = int(LEG // px)
                 r = send(api, sym, "buy" if dr > 0 else "sell", q)
                 legs.append(dict(sym=sym, dir=dr, qty=q, ref=px, entry_id=r["id"], entry_px=None))
