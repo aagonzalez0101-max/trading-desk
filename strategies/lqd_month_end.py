@@ -18,7 +18,7 @@ SLEEVES = [("lqd_month_end@10k", "LQD", 1000.0), ("agg_month_end@10k", "AGG", 10
            ("tmf_month_end@10k", "TMF", 1000.0),
            # 12/3 GEN-1 strategy factory (picked on 2005-15, passed once on 2016-26, beats the drift baseline):
            ("efa_month_end@10k", "EFA", 1000.0, -6, "last", None),          # last 5 days of the month, excess +0.25%/trade t 3.85
-           ("spy_tom_3x@10k", "UPRO", 1000.0, -1, "next1", "spy_above200")]  # last close -> first close of next month, SPY > 200d; 3x                         # 12/3 F-32: 3x long Treasuries, +0.94%/month-end t 3.51 (volatile)                       # 12/2 F-23: Treasuries pass too (SCHR t 3.85)
+           ("spy_tom_3x@10k", "UPRO", 1000.0, -5, "next3", None)]  # GEN-3 12/3: 5 days before month-end -> 3rd day of next month (was -1/+1 >200d); S&P 1988-2004 t 3.42                         # 12/3 F-32: 3x long Treasuries, +0.94%/month-end t 3.51 (volatile)                       # 12/2 F-23: Treasuries pass too (SCHR t 3.85)
 
 
 def run(status=False):
@@ -43,9 +43,9 @@ def cond_ok(api, COND, today):
     return False, "unknown condition " + COND
 
 
-def next_day(api, d):
-    cal = api.calendar(d + datetime.timedelta(days=1), d + datetime.timedelta(days=10))
-    return datetime.date.fromisoformat(cal[0]["date"])
+def next_day(api, d, k=1):
+    cal = api.calendar(d + datetime.timedelta(days=1), d + datetime.timedelta(days=15))
+    return datetime.date.fromisoformat(cal[k - 1]["date"])
 
 
 def one(api, today, s, NAME, SYM, SIZE, status, ENT=-4, EXIT="last", COND=None):
@@ -69,7 +69,7 @@ def one(api, today, s, NAME, SYM, SIZE, status, ENT=-4, EXIT="last", COND=None):
         print("%s month-end: not a trading day" % SYM)
     else:
         entry_day = days[ENT]
-        exit_day = days[-1] if EXIT == "last" else next_day(api, days[-1])
+        exit_day = days[-1] if EXIT == "last" else next_day(api, days[-1], int(EXIT[4:]))
         print("%s month-end: today %s | buy %s, sell %s | open: %s" % (SYM, today, entry_day, exit_day, bool(o)))
         if not status:
             if today == entry_day and not o:

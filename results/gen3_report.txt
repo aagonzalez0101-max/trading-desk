@@ -1,0 +1,29 @@
+SPY  picked E=-5 X=+3 (7 days): 2005-26 n=264 avg +0.583% t +3.63 || 1988-2004 INDEX: n=205 avg +0.627% t +3.42 <-- PASS | current paper window (-1, 1): 2005-26 t +0.94, 1988-2004 t +2.83
+      top-5 windows 2005-26: E-5/X+3 t3.6, E-5/X+2 t3.5, E-6/X+3 t3.5, E-6/X+2 t3.3, E-5/X+1 t3.2
+QQQ  picked E=-5 X=+3 (7 days): 2005-26 n=264 avg +0.706% t +3.62 || 1988-2004 INDEX: n=205 avg +0.862% t +2.94 <-- PASS
+      top-5 windows 2005-26: E-5/X+3 t3.6, E-6/X+3 t3.5, E-5/X+2 t3.5, E-6/X+2 t3.4, E-5/X+1 t3.3
+IWM  picked E=-5 X=-2 (3 days): 2005-26 n=264 avg +0.439% t +2.80 || 1988-2004 INDEX: n=205 avg +0.282% t +2.06 FAIL
+      top-5 windows 2005-26: E-5/X-2 t2.8, E-5/X+2 t2.8, E-6/X+2 t2.8, E-6/X-2 t2.7, E-7/X+2 t2.7
+TLT  picked E=-6 X=-1 (5 days): 2005-26 n=264 avg +0.375% t +3.84 || 1988-2004 INDEX: n=205 avg +0.239% t +3.62 <-- PASS | current paper window (-4, -1): 2005-26 t +3.77, 1988-2004 t +3.75
+      top-5 windows 2005-26: E-6/X-1 t3.8, E-4/X-1 t3.8, E-7/X-1 t3.7, E-8/X-1 t3.5, E-5/X-1 t3.3
+EFA  picked E=-5 X=+1 (5 days): 2005-26 n=264 avg +0.415% t +2.76 | current paper window (-6, -1): 2005-26 t +1.66
+      top-5 windows 2005-26: E-5/X+1 t2.8, E-5/X+2 t2.8, E-5/X+3 t2.7, E-6/X+2 t2.7, E-6/X+1 t2.6
+EEM  picked E=-5 X=+1 (5 days): 2005-26 n=264 avg +0.792% t +3.88
+      top-5 windows 2005-26: E-5/X+1 t3.9, E-5/X+2 t3.8, E-5/X+3 t3.8, E-6/X+1 t3.6, E-6/X+2 t3.6
+LQD  picked E=-6 X=-1 (5 days): 2005-26 n=264 avg +0.227% t +4.25 | current paper window (-4, -1): 2005-26 t +3.54
+      top-5 windows 2005-26: E-6/X-1 t4.2, E-6/X+1 t4.2, E-7/X+1 t4.1, E-6/X+2 t4.1, E-7/X+2 t4.0
+AGG  picked E=-6 X=-1 (5 days): 2005-26 n=264 avg +0.156% t +5.28 | current paper window (-4, -1): 2005-26 t +4.91
+      top-5 windows 2005-26: E-6/X-1 t5.3, E-4/X-1 t4.9, E-5/X-1 t4.8, E-7/X-1 t4.8, E-6/X+2 t4.3
+TIP  picked E=-6 X=-1 (5 days): 2005-26 n=264 avg +0.191% t +4.27 | current paper window (-4, -1): 2005-26 t +4.12
+      top-5 windows 2005-26: E-6/X-1 t4.3, E-4/X-1 t4.1, E-5/X-1 t4.0, E-6/X+1 t4.0, E-6/X+2 t3.9
+GLD  picked E=-7 X=+4 (10 days): 2005-26 n=263 avg +0.563% t +2.89
+      top-5 windows 2005-26: E-7/X+4 t2.9, E-6/X+4 t2.8, E-8/X+4 t2.6, E-1/X+4 t2.4, E-7/X+3 t2.4
+VNQ  picked E=-7 X=+2 (8 days): 2005-26 n=264 avg +0.791% t +3.62
+      top-5 windows 2005-26: E-7/X+2 t3.6, E-6/X+2 t3.6, E-5/X+2 t3.5, E-7/X-1 t3.2, E-6/X+1 t3.2
+HYG  picked E=-5 X=+3 (7 days): 2005-26 n=236 avg +0.319% t +3.17
+      top-5 windows 2005-26: E-5/X+3 t3.2, E-6/X+3 t3.1, E-5/X+2 t3.1, E-7/X+3 t3.0, E-6/X+2 t3.0
+DRIFT CHECK: picked window vs every 7-trading-day hold (same cost), both periods
+  SPY 2005-26: window +0.583% vs any 7-day hold +0.259% -> excess +0.324% t +1.97
+  SPY 1988-2004: window +0.627% vs any 7-day hold +0.230% -> excess +0.397% t +2.12
+  QQQ 2005-26: window +0.706% vs any 7-day hold +0.370% -> excess +0.336% t +1.68
+  QQQ 1988-2004: window +0.862% vs any 7-day hold +0.327% -> excess +0.535% t +1.79
