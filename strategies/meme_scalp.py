@@ -370,6 +370,41 @@ def status():
                     rule, k, b, len(v), b10, stk + vault, vault))
 
 
+def banks(log):
+    """User 12/4 scoreboard: every line as its own $20 bank -- 50% of the stack per trade, one trade at a time, half to a vault at every
+    double, REBUY a fresh $20 after a bust (busts counted). Built from the logged signals in order (= what a live bank would have taken)."""
+    import numpy as np
+    rows = [r for r in (json.loads(x) for x in open(log)) if r.get("tag") == "STRATEGY"] if os.path.exists(log) else []
+    bs = Book.PATH
+    if os.path.exists(bs):
+        st = json.load(open(bs)); tot = sum(v["stack"] + v["vault"] for v in st["subs"].values())
+        print("THE REAL TEST -- $20 PAPER BANK (pump_follow + pump_moon, running since %s CT):" % datetime.datetime.fromtimestamp(st["started"]).strftime("%m-%d %H:%M"))
+        for r, v in st["subs"].items():
+            print("   %-12s stack $%.2f  vault $%.2f" % (r, v["stack"], v["vault"]))
+        print("   TOTAL $%.2f  (started $20.00, %+.0f%%)" % (tot, 100 * (tot / 20 - 1)))
+        print()
+    print("EVERY LINE AS ITS OWN $20 BANK (50%% per trade + vault, rebuy $20 on a bust) -- %s, %d signals" % (os.path.basename(log), len(rows)))
+    print("  %-17s %6s %5s %6s %8s %9s %8s %6s %11s" % ("line", "trades", "won", "rugs", "stack", "vault", "total", "busts", "NET MADE"))
+    out = []
+    for rule in sorted({r["rule"] for r in rows}):
+        v = sorted([r for r in rows if r["rule"] == rule], key=lambda r: (r["entry_ts"], r["exit_ts"]))
+        stk, vault, base, free, busts, n, won, rugs = 20.0, 0.0, 20.0, 0, 0, 0, 0, 0
+        for r in v:
+            if r["entry_ts"] < free:
+                continue
+            free = r["exit_ts"]; n += 1; won += r["net_pct"] > 0; rugs += r["how"] == "rug"
+            stk *= 1 + 0.5 * r["net_pct"] / 100
+            if stk >= 2 * base:
+                vault += stk / 2; stk /= 2; base = stk
+            if stk < 0.50:                                   # busted -> rebuy a fresh $20 (the vault stays)
+                busts += 1; stk, base = 20.0, 20.0
+        made = stk + vault - 20.0 * (1 + busts)
+        out.append((made, rule, n, won, rugs, stk, vault, stk + vault, busts))
+    for made, rule, n, won, rugs, stk, vault, tot, busts in sorted(out, reverse=True):
+        print("  %-17s %6d %5d %6d %8.2f %9.2f %8.2f %6d %+11.2f" % (rule, n, won, rugs, stk, vault, tot, busts, made))
+    print("  NET MADE = stack + vault - every $20 put in (first $20 + one per bust)")
+
+
 if __name__ == "__main__":
     sys.stdout.reconfigure(errors="replace")    # 12/4: emoji coin names crashed a print on Windows
     a = sys.argv[1:]
@@ -401,6 +436,8 @@ if __name__ == "__main__":
                 print("waiting until", go.isoformat()); time.sleep((go - ct).total_seconds())
     if "--log" in a:                             # separate file per runner (GitHub overnight vs local sessions)
         LOG = os.path.join(HERE, "results", a[a.index("--log") + 1])
+    if a and a[0] == "banks":                    # python -m strategies.meme_scalp banks [--log meme_night.jsonl]
+        banks(os.path.join(HERE, "results", a[a.index("--log") + 1]) if "--log" in a else LOG); sys.exit(0)
     if a and a[0] == "run":
         ex = None
         if "--shadow" in a or "--live" in a:     # real Jupiter quotes for the pump lines (shadow) / real swaps (live, user-gated)
