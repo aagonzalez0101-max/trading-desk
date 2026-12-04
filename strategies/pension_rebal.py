@@ -66,7 +66,9 @@ def prev_close(api, sym, day):
 
 def send(api, sym, side, qty):
     """market-on-close if there is still time (Alpaca cutoff ~15:50 ET); a GitHub queue delay past that -> plain market order (fills near the close)."""
-    if datetime.datetime.now(ET).time() < datetime.time(15, 49):
+    from kicker import early_close
+    now = datetime.datetime.now(ET)
+    if now.time() < (datetime.time(12, 49) if early_close(now.date()) else datetime.time(15, 49)):   # half days close at 1pm ET
         return api.order_moc(sym, side, qty)
     return api._req("POST", "/v2/orders", json={"symbol": sym, "side": side, "type": "market", "time_in_force": "day", "qty": str(int(qty))})
 
