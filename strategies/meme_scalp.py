@@ -30,6 +30,13 @@ WATCH_SECS, POLL, COOLDOWN, GONE = 3 * 3600, 10, 600, 120
 MAXHOLD = 10 ** 9   # --fast: every rule capped at 5 min (MC-1f..3f)
 WIDE = False        # --fast 12/4: also watch GeckoTerminal's 5-min trending + new Solana pools and DexScreener ads (MC-*w)
 LOOSE = {"pump_loose": (0.20, 0.12, 300), "dip_loose": (0.12, 0.12, 300)}   # MC-4/MC-5 (--fast only): looser triggers
+# 12/4 LINES (MC-6..11, --fast): six ways to trade the same coins at once. Value: (take profit, stop, max hold secs).
+LINES = {"hold_long": (1.00, 0.35, 1800),      # dip entry, hold up to 30 min, wide stop
+         # "scalp_tick": (0.06, 0.05, 60),     # KILLED 12/4 (user): 46 trades, won 13, -2.6%/trade -- fees eat a +6% target. Was: in and out: price +4% in the last 20-40 s with buyers ahead -> +6% / -5% / 60 s
+         "dip_2min": (0.25, 0.12, 300),        # dip entry, bail at 2 min if not up 5%+
+         "dip_trail": (5.00, 0.12, 600),       # dip entry, no fixed target: once +15%, sell on a 10% pullback from the peak
+         "trend_pullback": (0.20, 0.12, 300),  # 'the graph before': coin up 50%+ this hour, now down 10%+ in 5 min -> buy the dip in the run
+         "breakout_3m": (0.20, 0.10, 300)}     # 'the graph before': price clears its own 3-min high, 5m up 5%+, buyers ahead
 SKIP = {"So11111111111111111111111111111111111111112", "EPjFWdd5AufqSSqxM8RnHHK9hCBjQbVVdaqtUcmPRyZnvC", "Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB"}
 
 
@@ -60,6 +67,8 @@ class Arena:
         self.seen_boosts = set()
         self.last_disc = 0
         self.last_snap = {}
+        self.hist = {}         # token -> [(ts, px)] last 10 min of our own polls
+        self.entries_on = True
 
     def discover(self, now):
         first = not self.seen_boosts
@@ -107,7 +116,7 @@ class Arena:
                 if t in self.watch and (t not in out or liq > out[t]["liq"]):        # the token's deepest pool
                     m5 = (p.get("txns") or {}).get("m5") or {}
                     out[t] = dict(px=num(p.get("priceUsd")), liq=liq, ch5=num((p.get("priceChange") or {}).get("m5")) / 100,
-                                  buys=int(num(m5.get("buys"))), sells=int(num(m5.get("sells"))), sym=(p.get("baseToken") or {}).get("symbol"),
+                                  ch1=num((p.get("priceChange") or {}).get("h1")) / 100, buys=int(num(m5.get("buys"))), sells=int(num(m5.get("sells"))), sym=(p.get("baseToken") or {}).get("symbol"),
                                   created=num(p.get("pairCreatedAt")) / 1000, vol5=num((p.get("volume") or {}).get("m5")))
         return out
 
@@ -116,6 +125,20 @@ class Arena:
         w = self.watch[t]
         if q["px"] <= 0:
             return False
+        dip = q["liq"] >= 15000 and q["ch5"] <= -0.20 and now - q["created"] >= 1800 and q["liq"] >= 0.7 * w["peak_liq"]
+        if rule in ("hold_long", "dip_2min", "dip_trail"):
+            return dip
+        h = self.hist.get(t, [])
+        if rule == "scalp_tick":
+            old = [x for ts, x in h if 20 <= now - ts <= 40]
+            return bool(old) and q["liq"] >= 15000 and q["px"] / old[0] - 1 >= 0.04 and q["buys"] >= q["sells"]
+        if rule == "trend_pullback":
+            return (q["liq"] >= 15000 and q["ch1"] >= 0.50 and q["ch5"] <= -0.10 and now - q["created"] >= 1800
+                    and q["liq"] >= 0.7 * w["peak_liq"])
+        if rule == "breakout_3m":
+            prior = [x for ts, x in h if 3 < now - ts <= 180]
+            return (bool(h) and now - h[0][0] >= 180 and q["liq"] >= 15000 and q["px"] > max(prior) and q["ch5"] >= 0.05
+                    and q["buys"] >= q["sells"])
         if rule == "pump_loose":
             return q["liq"] >= 10000 and q["ch5"] >= 0.10 and q["buys"] >= 30 and q["buys"] >= 1.2 * max(q["sells"], 1)
         if rule == "dip_loose":
@@ -145,6 +168,12 @@ class Arena:
             self.discover(now); self.last_disc = now
         qs = self.quotes()
         for t, q in qs.items():
+            h = self.hist.setdefault(t, [])
+            q["jump"] = (q["px"] / h[-1][1] - 1) if h and h[-1][1] > 0 and q["px"] > 0 else None   # move since our last poll
+            if q["px"] > 0 and (q["jump"] is None or abs(q["jump"]) <= 0.40):
+                h.append((now, q["px"]))
+            while h and now - h[0][0] > 600:
+                h.pop(0)
             w = self.watch[t]; w["last_seen"] = now; w["peak_liq"] = max(w["peak_liq"], q["liq"])
             if now - self.last_snap.get(t, 0) >= 60:                          # one research snapshot per token per minute
                 self.last_snap[t] = now
@@ -153,6 +182,8 @@ class Arena:
                     f.write(json.dumps(dict(ts=int(now), t=t, **{k: q[k] for k in ("px", "liq", "ch5", "buys", "sells", "vol5")})) + "\n")
         for key, p in list(self.open.items()):                                # exits first
             tp, sl, mx = RULES[key[0]]; q = qs.get(key[1])
+            if q is not None and q["jump"] is not None and abs(q["jump"]) > 0.40 and q["liq"] >= 0.3 * p["liq"]:
+                continue                                                      # one-poll 40%+ jump on an intact pool = bad print, wait
             if q is not None and q["px"] > 0:
                 p["peak"] = max(p.get("peak", p["entry"]), q["px"])
             if q is None or q["px"] <= 0:
@@ -167,9 +198,15 @@ class Arena:
                 self.close(key, now, q["px"], "stop")
             elif r >= tp:
                 self.close(key, now, q["px"], "target")
-            elif now - p["ts"] >= min(mx, MAXHOLD):
+            elif key[0] == "dip_trail" and p["peak"] / p["entry"] - 1 >= 0.15 and q["px"] <= 0.90 * p["peak"]:
+                self.close(key, now, q["px"], "trail")
+            elif key[0] == "dip_2min" and now - p["ts"] >= 120 and r < 0.05:
+                self.close(key, now, q["px"], "notup")
+            elif now - p["ts"] >= (mx if key[0] in LINES else min(mx, MAXHOLD)):
                 self.close(key, now, q["px"], "time")
         for t, q in qs.items():                                               # then entries
+            if not self.entries_on or q["jump"] is None or abs(q["jump"]) > 0.25:
+                continue                                                      # need a prior poll, and no glitchy one-poll jump
             for rule in RULES:
                 key = (rule, t)
                 if key in self.open or self.cool.get(key, 0) > now or not self.signal(rule, t, q, now):
@@ -182,7 +219,11 @@ class Arena:
 
     def run(self, minutes):
         end = time.time() + 60 * minutes
-        while time.time() < end:
+        hard = end + max(mx for _, _, mx in RULES.values()) + 120            # entries stop at `end`; holds finish on their own clock
+        while time.time() < end or (self.open and time.time() < hard):
+            if time.time() >= end and self.entries_on:
+                self.entries_on = False
+                print(time.strftime("%H:%M:%S"), "entry window closed -- letting %d open trades finish" % len(self.open), flush=True)
             t0 = time.time()
             try:
                 self.step(t0)
@@ -196,7 +237,7 @@ class Arena:
 
 def status():
     import numpy as np
-    rows = [json.loads(x) for x in open(LOG)] if os.path.exists(LOG) else []
+    rows = [r for r in (json.loads(x) for x in open(LOG)) if r.get("tag") == "STRATEGY"] if os.path.exists(LOG) else []
     print("MEME SCALP PAPER ($%.0f/trade, $%.0f per bot, ~2.5%%+ round-trip cost): %d trades" % (SIZE, BANK, len(rows)))
     for rule in RULES:
         v = [r["net_pct"] for r in rows if r["rule"] == rule]
@@ -212,15 +253,28 @@ def status():
             if r["entry_ts"] >= free:                                     # one trade at a time: the whole roll is in it
                 b *= 1 + r["net_pct"] / 100; free = r["exit_ts"]; k += 1
         print("  what-if ALL-IN, one trade at a time (%d of %d trades fit): $%.0f -> $%.2f" % (k, len(rows), BANK, b))
+        print("  DEGEN $20 per line (whole stack in each trade, one at a time, rugs = -100%):")
+        for rule in RULES:
+            v = sorted([r for r in rows if r["rule"] == rule], key=lambda r: (r["entry_ts"], r["exit_ts"]))
+            b, free, k = 20.0, 0, 0
+            for r in v:
+                if r["entry_ts"] >= free:
+                    b *= 1 + r["net_pct"] / 100; free = r["exit_ts"]; k += 1
+            if v:
+                print("    %-15s %3d trades -> $%.2f" % (rule, k, b))
 
 
 if __name__ == "__main__":
+    sys.stdout.reconfigure(errors="replace")    # 12/4: emoji coin names crashed a print on Windows
     a = sys.argv[1:]
     if "--fast" in a:                            # user 12/4: $100, in and out in seconds, max hold 5 min, 3-second polls
         LOG = os.path.join(HERE, "results", "meme_fast.jsonl")
         BANK, SIZE, POLL, MAXHOLD, COOLDOWN = 100.0, 2.0, 3, 300, 60
         RULES.update({k: v[1:] for k, v in MOON.items()}); RULES.update(LOOSE)
         WIDE, WATCH_SECS, POLL = True, 3600, 4
+    if "--log" in a:                             # separate file per runner (GitHub overnight vs local sessions)
+        LOG = os.path.join(HERE, "results", a[a.index("--log") + 1])
+        RULES.update(LINES)
     if a and a[0] == "run":
         Arena().run(float(a[a.index("--minutes") + 1]) if "--minutes" in a else 330)
     status()
