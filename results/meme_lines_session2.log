@@ -1,0 +1,119 @@
+01:24:38 ENTRY dip_loose Rockstar px 4.128e-05 liq $12893 5m -15%
+01:24:38 ENTRY pump_follow QRL px 1.97e-05 liq $32737 5m +16%
+01:24:38 ENTRY pump_moon QRL px 1.97e-05 liq $32737 5m +16%
+01:24:38 ENTRY pump_loose QRL px 1.97e-05 liq $32737 5m +16%
+01:24:46 ENTRY dip_loose Jesus px 0.000328 liq $40508 5m -16%
+01:25:42 ENTRY pump_follow caT px 1.892e-05 liq $24766 5m +20%
+01:25:42 ENTRY pump_moon caT px 1.892e-05 liq $24766 5m +20%
+01:25:42 ENTRY pump_loose caT px 1.892e-05 liq $24766 5m +20%
+01:26:44 ENTRY pump_loose TERMINUS px 2.168e-05 liq $31254 5m +12%
+01:26:44 ENTRY pump_follow Jarvis px 2.298e-05 liq $36269 5m +19%
+01:26:44 ENTRY pump_moon Jarvis px 2.298e-05 liq $36269 5m +19%
+01:26:44 ENTRY pump_loose Jarvis px 2.298e-05 liq $36269 5m +19%
+01:26:44 ENTRY pump_loose Gold px 6.16e-06 liq $11529 5m +13%
+01:26:48 ENTRY pump_loose QEPE px 0.001933 liq $101929 5m +10%
+01:27:45 ENTRY fresh_boost CBUCKS px 0.003809 liq $222478 5m +0%
+01:27:45 ENTRY boost_moon CBUCKS px 0.003809 liq $222478 5m +0%
+01:28:47 ENTRY pump_follow TERMINUS px 2.383e-05 liq $32844 5m +16%
+01:28:47 ENTRY pump_moon TERMINUS px 2.383e-05 liq $32844 5m +16%
+01:28:49 ENTRY pump_loose KROOBERT px 5.882e-05 liq $15627 5m +15%
+01:29:20 EXIT  pump_follow Jarvis target +23.5%
+01:29:21 EXIT  pump_loose Jarvis target +23.5%
+01:29:21 EXIT  pump_loose Gold target +17.5%
+01:29:25 EXIT  pump_follow caT target +21.9%
+01:29:25 EXIT  pump_loose caT target +21.9%
+01:29:25 ENTRY pump_loose SQI px 0.0002152 liq $32065 5m +12%
+01:29:40 EXIT  dip_loose Rockstar time +7.5%
+01:29:40 EXIT  pump_follow QRL time +5.6%
+01:29:40 EXIT  pump_moon QRL time +5.6%
+01:29:40 EXIT  pump_loose QRL time +5.6%
+01:29:52 EXIT  dip_loose Jesus time -2.1%
+01:29:52 ENTRY pump_loose Jordglob px 6.929e-06 liq $10168 5m +58%
+01:30:24 ENTRY pump_follow Jarvis px 3.191e-05 liq $42785 5m +41%
+01:30:24 ENTRY pump_loose Jarvis px 3.191e-05 liq $42785 5m +41%
+01:30:28 ENTRY pump_follow caT px 2.449e-05 liq $28219 5m +23%
+01:30:28 ENTRY pump_loose caT px 2.449e-05 liq $28219 5m +23%
+01:30:44 EXIT  pump_moon caT time +26.2%
+01:30:56 ENTRY pump_follow Buju px 2.991e-05 liq $35333 5m +29%
+01:30:56 ENTRY pump_moon Buju px 2.991e-05 liq $35333 5m +29%
+01:30:56 ENTRY pump_loose Buju px 2.991e-05 liq $35333 5m +29%
+01:30:56 ENTRY pump_follow Democat px 2.187e-05 liq $31459 5m +24%
+01:30:56 ENTRY pump_moon Democat px 2.187e-05 liq $31459 5m +24%
+01:30:56 ENTRY pump_loose Democat px 2.187e-05 liq $31459 5m +24%
+01:30:56 ENTRY pump_follow Quantum AI px 2.057e-05 liq $30496 5m +25%
+01:30:56 ENTRY pump_moon Quantum AI px 2.057e-05 liq $30496 5m +25%
+01:30:56 ENTRY pump_loose Quantum AI px 2.057e-05 liq $30496 5m +25%
+01:30:56 ENTRY pump_follow Mwjoy px 0.05231 liq $89858 5m +35%
+01:30:56 ENTRY pump_moon Mwjoy px 0.05231 liq $89858 5m +35%
+01:30:56 ENTRY pump_loose Mwjoy px 0.05231 liq $89858 5m +35%
+01:30:56 ENTRY pump_loose e? px 4.383e-05 liq $13466 5m +54%
+01:31:00 ENTRY pump_loose Emmy px 0.001727 liq $95345 5m +11%
+01:31:28 EXIT  pump_loose TERMINUS target +19.6%
+01:31:28 ENTRY pump_loose Gold px 7.76e-06 liq $12980 5m +20%
+01:31:32 ENTRY pump_follow Emmy px 0.001922 liq $100684 5m +19%
+01:31:32 ENTRY pump_moon Emmy px 0.001922 liq $100684 5m +19%
+01:31:48 EXIT  pump_moon Jarvis time +56.6%
+01:31:48 ENTRY pump_moon caT px 2.525e-05 liq $28719 5m +19%
+01:31:57 EXIT  pump_loose QEPE time +2.2%
+01:31:59 EXIT  pump_loose Jarvis target +17.2%
+01:32:15 EXIT  pump_loose e? stop -32.5%
+01:32:27 EXIT  pump_loose Jordglob target +17.1%
+01:32:27 ENTRY pump_loose ICE px 1.689e-05 liq $30314 5m +14%
+01:32:31 EXIT  pump_follow Jarvis target +26.0%
+01:32:43 EXIT  fresh_boost CBUCKS time -4.9%
+01:32:43 EXIT  boost_moon CBUCKS time -4.9%
+01:32:51 ENTRY pump_moon Jarvis px 4.122e-05 liq $48697 5m +53%
+01:33:00 EXIT  pump_follow Buju target +27.4%
+01:33:00 EXIT  pump_loose Buju target +27.4%
+01:33:00 ENTRY pump_follow ICE px 1.784e-05 liq $31192 5m +20%
+01:33:00 ENTRY pump_moon ICE px 1.784e-05 liq $31192 5m +20%
+01:33:02 EXIT  pump_loose KROOBERT stop -21.1%
+01:33:02 ENTRY pump_loose Jarvis px 4.075e-05 liq $48423 5m +51%
+01:33:30 ENTRY pump_loose Jordglob px 8.807e-06 liq $11482 5m +32%
+01:33:32 entry window closed -- letting 26 open trades finish
+01:33:46 EXIT  pump_follow TERMINUS time +14.6%
+01:33:46 EXIT  pump_moon TERMINUS time +14.6%
+01:34:26 EXIT  pump_loose SQI time -7.8%
+01:34:38 EXIT  pump_moon Jarvis stop -36.3%
+01:34:38 EXIT  pump_loose Jarvis stop -35.6%
+01:34:54 EXIT  pump_follow Mwjoy rug -100.0%
+01:34:54 EXIT  pump_moon Mwjoy rug -100.0%
+01:34:54 EXIT  pump_loose Mwjoy rug -100.0%
+01:35:08 EXIT  pump_moon Buju stop -34.4%
+01:35:30 EXIT  pump_follow caT time +9.5%
+01:35:30 EXIT  pump_loose caT time +9.5%
+01:35:58 EXIT  pump_follow Democat time +4.5%
+01:35:58 EXIT  pump_moon Democat time +4.5%
+01:35:58 EXIT  pump_loose Democat time +4.5%
+01:35:58 EXIT  pump_follow Quantum AI time +7.4%
+01:35:58 EXIT  pump_moon Quantum AI time +7.4%
+01:35:58 EXIT  pump_loose Quantum AI time +7.4%
+01:36:02 EXIT  pump_loose Emmy time +5.0%
+01:36:29 EXIT  pump_loose Gold time +13.4%
+01:36:33 EXIT  pump_follow Emmy time -1.4%
+01:36:33 EXIT  pump_moon Emmy time -1.4%
+01:36:49 EXIT  pump_moon caT time +15.6%
+01:37:15 EXIT  pump_loose Jordglob target +18.9%
+01:37:29 EXIT  pump_loose ICE time +0.7%
+01:37:57 EXIT  pump_follow ICE time -4.8%
+01:37:57 EXIT  pump_moon ICE time -4.8%
+MEME SCALP PAPER ($2/trade, $100 per bot, ~2.5%+ round-trip cost): 265 trades
+  pump_follow  n=  49  won  38  avg  +4.95%/trade  t +1.14  P&L $   +4.83  rugs 3
+  dip_bounce   n=  11  won   7  avg  +4.48%/trade  t +0.67  P&L $   +0.99  rugs 0
+  fresh_boost  n=   1  won   0  avg  -4.94%/trade  t +0.00  P&L $   -0.10  rugs 0
+  pump_moon    n=  40  won  26  avg  -0.04%/trade  t -0.01  P&L $   -0.07  rugs 4
+  dip_moon     n=   7  won   4  avg  +4.77%/trade  t +0.38  P&L $   +0.67  rugs 0
+  boost_moon   n=   1  won   0  avg  -4.94%/trade  t +0.00  P&L $   -0.10  rugs 0
+  pump_loose   n=  68  won  50  avg  +1.22%/trade  t +0.33  P&L $   +1.64  rugs 4
+  dip_loose    n=  14  won   7  avg  -9.12%/trade  t -1.03  P&L $   -2.54  rugs 1
+  total P&L $-3.96
+  what-if ALL-IN, one trade at a time (21 of 265 trades fit): $100 -> $417.09
+  DEGEN $20 per line (whole stack in each trade, one at a time, rugs = -100%):
+    pump_follow      11 trades -> $60.83
+    dip_bounce        8 trades -> $19.57
+    fresh_boost       1 trades -> $19.01
+    pump_moon         7 trades -> $0.00
+    dip_moon          5 trades -> $9.79
+    boost_moon        1 trades -> $19.01
+    pump_loose       10 trades -> $15.05
+    dip_loose         9 trades -> $0.00

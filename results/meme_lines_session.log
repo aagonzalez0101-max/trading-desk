@@ -1,0 +1,302 @@
+01:08:38 ENTRY dip_bounce ELON px 0.0001146 liq $24772 5m -47%
+01:08:38 ENTRY dip_moon ELON px 0.0001146 liq $24772 5m -47%
+01:08:38 ENTRY dip_loose ELON px 0.0001146 liq $24772 5m -47%
+01:08:38 ENTRY hold_long ELON px 0.0001146 liq $24772 5m -47%
+01:08:38 ENTRY dip_2min ELON px 0.0001146 liq $24772 5m -47%
+01:08:38 ENTRY dip_trail ELON px 0.0001146 liq $24772 5m -47%
+01:08:38 ENTRY pump_follow Hanukkah px 3.351e-05 liq $43838 5m +50%
+01:08:38 ENTRY pump_moon Hanukkah px 3.351e-05 liq $43838 5m +50%
+01:08:38 ENTRY pump_loose Hanukkah px 3.351e-05 liq $43838 5m +50%
+01:08:38 ENTRY pump_follow KROOBERT px 6.019e-05 liq $15772 5m +41%
+01:08:38 ENTRY pump_moon KROOBERT px 6.019e-05 liq $15772 5m +41%
+01:08:38 ENTRY pump_loose KROOBERT px 6.019e-05 liq $15772 5m +41%
+01:08:38 ENTRY pump_loose QRL px 1.526e-05 liq $28731 5m +12%
+01:08:38 ENTRY pump_follow JESUS px 6.758e-05 liq $21436 5m +854%
+01:08:38 ENTRY pump_moon JESUS px 6.758e-05 liq $21436 5m +854%
+01:08:38 ENTRY pump_loose JESUS px 6.758e-05 liq $21436 5m +854%
+01:08:38 ENTRY pump_loose GORP px 1.913e-05 liq $32886 5m +34%
+01:08:50 EXIT  dip_bounce ELON target +29.2%
+01:08:50 EXIT  dip_loose ELON target +29.2%
+01:08:50 EXIT  dip_2min ELON target +29.2%
+01:08:54 ENTRY scalp_tick ELON px 0.0001519 liq $26795 5m -30%
+01:08:54 ENTRY trend_pullback ELON px 0.0001519 liq $26795 5m -30%
+01:09:10 ENTRY scalp_tick JESUS px 7.223e-05 liq $22168 5m +919%
+01:09:18 EXIT  scalp_tick ELON stop -10.6%
+01:09:18 ENTRY dip_loose PQBTC px 2.707e-05 liq $10227 5m -31%
+01:09:18 ENTRY scalp_tick Jesus px 0.0003971 liq $44502 5m +17%
+01:09:39 ENTRY pump_follow GORP px 2.062e-05 liq $34151 5m +37%
+01:09:39 ENTRY pump_moon GORP px 2.062e-05 liq $34151 5m +37%
+01:09:39 ENTRY scalp_tick GORP px 2.062e-05 liq $34151 5m +37%
+01:09:40 ENTRY pump_follow Qrog px 1.061e-05 liq $18591 5m +31%
+01:09:40 ENTRY pump_moon Qrog px 1.061e-05 liq $18591 5m +31%
+01:09:40 ENTRY pump_loose Qrog px 1.061e-05 liq $18591 5m +31%
+01:09:44 ENTRY pump_loose SQI px 0.0002106 liq $31623 5m +14%
+01:09:44 ENTRY scalp_tick SQI px 0.0002106 liq $31623 5m +14%
+01:09:44 ENTRY pump_loose Jesus px 1.389e-05 liq $18248 5m +14%
+01:09:44 ENTRY scalp_tick Jesus px 1.389e-05 liq $18248 5m +14%
+01:09:48 EXIT  dip_trail ELON trail -1.7%
+01:09:48 EXIT  trend_pullback ELON stop -25.9%
+01:09:48 ENTRY scalp_tick KROOBERT px 6.171e-05 liq $15957 5m +28%
+01:09:52 ENTRY dip_bounce ELON px 0.0001155 liq $23345 5m -33%
+01:09:52 ENTRY dip_loose ELON px 0.0001155 liq $23345 5m -33%
+01:09:52 ENTRY dip_2min ELON px 0.0001155 liq $23345 5m -33%
+01:10:12 EXIT  pump_follow JESUS target +22.8%
+01:10:12 EXIT  pump_loose JESUS target +22.8%
+01:10:12 EXIT  scalp_tick JESUS target +14.9%
+01:10:20 EXIT  scalp_tick Jesus time +1.9%
+01:10:24 ENTRY scalp_tick ELON px 0.0001212 liq $23909 5m -20%
+01:10:41 EXIT  scalp_tick GORP time +1.1%
+01:10:41 ENTRY scalp_tick Qrog px 1.181e-05 liq $19598 5m +46%
+01:10:43 ENTRY pump_follow DCTY px 0.004818 liq $150471 5m +383%
+01:10:43 ENTRY pump_moon DCTY px 0.004818 liq $150471 5m +383%
+01:10:43 ENTRY pump_loose DCTY px 0.004818 liq $150471 5m +383%
+01:10:47 EXIT  scalp_tick SQI stop -10.7%
+01:10:47 EXIT  scalp_tick Jesus time -0.3%
+01:10:51 EXIT  scalp_tick KROOBERT time -0.7%
+01:10:51 EXIT  dip_loose ELON target +10.8%
+01:10:51 EXIT  scalp_tick ELON target +5.6%
+01:11:03 ENTRY pump_follow Jesus px 4.412e-07 liq $80291 5m +18%
+01:11:03 ENTRY pump_moon Jesus px 4.412e-07 liq $80291 5m +18%
+01:11:03 ENTRY pump_loose Jesus px 4.412e-07 liq $80291 5m +18%
+01:11:15 ENTRY pump_follow JESUS px 8.396e-05 liq $23954 5m +71%
+01:11:15 ENTRY pump_loose JESUS px 8.396e-05 liq $23954 5m +71%
+01:11:19 EXIT  dip_loose PQBTC stop -26.1%
+01:11:19 ENTRY dip_trail ELON px 0.0001058 liq $22322 5m -34%
+01:11:46 EXIT  scalp_tick Qrog time -3.4%
+01:11:48 EXIT  pump_loose DCTY target +17.8%
+01:11:48 ENTRY scalp_tick JESUS px 9.261e-05 liq $25148 5m +88%
+01:11:48 ENTRY breakout_3m JESUS px 9.261e-05 liq $25148 5m +88%
+01:11:48 ENTRY breakout_3m GORP px 2.185e-05 liq $35172 5m +25%
+01:11:48 ENTRY scalp_tick DCTY px 0.005818 liq $165470 5m +85%
+01:11:52 ENTRY dip_loose ELON px 0.0001116 liq $22963 5m -30%
+01:11:52 ENTRY scalp_tick SQI px 0.0002015 liq $30918 5m +3%
+01:11:52 ENTRY scalp_tick CBUCKS px 0.003827 liq $223005 5m +5%
+01:11:52 ENTRY breakout_3m CBUCKS px 0.003827 liq $223005 5m +5%
+01:11:52 ENTRY pump_follow Jesus px 1.519e-05 liq $19184 5m +20%
+01:11:52 ENTRY pump_moon Jesus px 1.519e-05 liq $19184 5m +20%
+01:11:52 ENTRY scalp_tick Jesus px 1.519e-05 liq $19184 5m +20%
+01:11:52 ENTRY breakout_3m Jesus px 1.519e-05 liq $19184 5m +20%
+01:11:52 ENTRY breakout_3m Hanukkah px 3.558e-05 liq $45135 5m +13%
+01:11:52 ENTRY scalp_tick QI px 0.001797 liq $96105 5m +1%
+01:11:52 ENTRY scalp_tick ICE px 1.705e-05 liq $30410 5m +6%
+01:11:52 ENTRY breakout_3m ICE px 1.705e-05 liq $30410 5m +6%
+01:11:56 EXIT  dip_2min ELON notup -5.8%
+01:11:56 ENTRY scalp_tick ELON px 0.0001116 liq $22963 5m -30%
+01:12:16 ENTRY pump_follow TERMINUS px 1.448e-05 liq $25480 5m +22%
+01:12:16 ENTRY pump_moon TERMINUS px 1.448e-05 liq $25480 5m +22%
+01:12:16 ENTRY pump_loose TERMINUS px 1.448e-05 liq $25480 5m +22%
+01:12:16 ENTRY scalp_tick TERMINUS px 1.448e-05 liq $25480 5m +22%
+01:12:20 EXIT  pump_loose GORP target +21.7%
+01:12:20 EXIT  pump_follow Qrog rug -100.0%
+01:12:20 EXIT  pump_moon Qrog rug -100.0%
+01:12:20 EXIT  pump_loose Qrog rug -100.0%
+01:12:20 EXIT  pump_follow JESUS stop -28.8%
+01:12:20 EXIT  pump_loose JESUS stop -28.8%
+01:12:20 EXIT  scalp_tick JESUS stop -35.5%
+01:12:20 EXIT  breakout_3m JESUS stop -35.5%
+01:12:20 ENTRY scalp_tick GORP px 2.387e-05 liq $36770 5m +28%
+01:12:24 EXIT  scalp_tick ICE stop -17.6%
+01:12:24 EXIT  breakout_3m ICE stop -17.6%
+01:12:49 EXIT  scalp_tick DCTY time -1.7%
+01:12:49 ENTRY pump_loose DCTY px 0.005864 liq $166136 5m +26%
+01:12:53 EXIT  scalp_tick SQI time -4.6%
+01:12:53 EXIT  scalp_tick CBUCKS time -4.1%
+01:12:53 EXIT  scalp_tick Jesus time -2.4%
+01:12:53 EXIT  scalp_tick QI time -1.9%
+01:12:53 EXIT  scalp_tick ELON target +8.5%
+01:12:57 ENTRY dip_2min ELON px 0.0001242 liq $24491 5m -22%
+01:12:57 ENTRY breakout_3m QI px 0.001841 liq $97284 5m +6%
+01:12:57 ENTRY scalp_tick KROOBERT px 6.191e-05 liq $16000 5m +7%
+01:13:17 EXIT  scalp_tick TERMINUS target +6.5%
+01:13:21 EXIT  scalp_tick GORP time -4.0%
+01:13:21 ENTRY pump_loose GORP px 2.35e-05 liq $36485 5m +26%
+01:13:25 ENTRY pump_loose PQBTC px 3.102e-05 liq $11060 5m +15%
+01:13:25 ENTRY scalp_tick JESUS px 6.564e-05 liq $21199 5m -10%
+01:13:25 ENTRY dip_loose QI px 0.001447 liq $135601 5m -16%
+01:13:29 ENTRY breakout_3m Rockstar px 5.544e-05 liq $15115 5m +12%
+01:13:33 ENTRY scalp_tick ICE px 1.478e-05 liq $28326 5m -9%
+01:13:48 EXIT  dip_moon ELON time +5.9%
+01:13:48 EXIT  pump_follow Hanukkah time +2.5%
+01:13:48 EXIT  pump_moon Hanukkah time +2.5%
+01:13:48 EXIT  pump_loose Hanukkah time +2.5%
+01:13:48 EXIT  pump_follow KROOBERT time +3.0%
+01:13:48 EXIT  pump_moon KROOBERT time +3.0%
+01:13:48 EXIT  pump_loose KROOBERT time +3.0%
+01:13:48 EXIT  pump_loose QRL time +3.2%
+01:13:48 EXIT  pump_moon JESUS time -5.3%
+01:13:50 ENTRY breakout_3m Jesus px 4.685e-07 liq $83401 5m +26%
+01:13:54 ENTRY scalp_tick SQI px 0.0002006 liq $30852 5m -1%
+01:13:58 EXIT  dip_trail ELON trail +0.1%
+01:13:58 EXIT  dip_2min ELON stop -14.8%
+01:13:58 EXIT  scalp_tick KROOBERT time +0.1%
+01:13:58 ENTRY scalp_tick Jesus px 0.0004182 liq $45966 5m +5%
+01:13:58 ENTRY breakout_3m Jesus px 0.0004182 liq $45966 5m +5%
+01:13:58 ENTRY breakout_3m DCTY px 0.00588 liq $166347 5m +27%
+01:14:02 EXIT  pump_loose Jesus target +18.9%
+01:14:02 ENTRY scalp_tick Rockstar px 5.84e-05 liq $15546 5m +17%
+01:14:02 ENTRY scalp_tick Jesus px 1.694e-05 liq $20357 5m +24%
+01:14:26 EXIT  scalp_tick JESUS time -1.8%
+01:14:30 EXIT  dip_bounce ELON stop -14.9%
+01:14:30 EXIT  dip_loose QI target +15.8%
+01:14:34 EXIT  scalp_tick ICE target +7.5%
+01:14:38 EXIT  pump_follow GORP time +18.1%
+01:14:38 EXIT  pump_moon GORP time +18.1%
+01:14:49 ENTRY breakout_3m TERMINUS px 1.585e-05 liq $26669 5m +33%
+01:14:51 EXIT  pump_loose SQI time -8.8%
+01:14:51 ENTRY pump_follow caT px 9.83e-06 liq $17847 5m +21%
+01:14:51 ENTRY pump_moon caT px 9.83e-06 liq $17847 5m +21%
+01:14:51 ENTRY pump_loose caT px 9.83e-06 liq $17847 5m +21%
+01:14:55 EXIT  scalp_tick SQI time -4.3%
+01:14:59 EXIT  scalp_tick Jesus time -5.0%
+01:15:03 EXIT  dip_loose ELON stop -22.0%
+01:15:03 EXIT  scalp_tick Rockstar time -4.8%
+01:15:03 EXIT  scalp_tick Jesus time -1.7%
+01:15:03 ENTRY dip_moon ELON px 8.924e-05 liq $20954 5m -29%
+01:15:03 ENTRY dip_2min ELON px 8.924e-05 liq $20954 5m -29%
+01:15:03 ENTRY dip_trail ELON px 8.924e-05 liq $20954 5m -29%
+01:15:07 ENTRY breakout_3m FIGHT px 1.075e-06 liq $153503 5m +5%
+01:15:19 ENTRY scalp_tick TERMINUS px 1.715e-05 liq $27748 5m +35%
+01:15:19 ENTRY pump_loose 10 px 2.012e-05 liq $33053 5m +13%
+01:15:19 ENTRY scalp_tick caT px 1.039e-05 liq $18356 5m +28%
+01:15:27 ENTRY scalp_tick JESUS px 6.638e-05 liq $21333 5m -20%
+01:15:31 ENTRY dip_bounce ELON px 8.924e-05 liq $20954 5m -29%
+01:15:35 EXIT  scalp_tick JESUS stop -8.7%
+01:15:39 EXIT  breakout_3m Hanukkah rug -100.0%
+01:15:39 ENTRY pump_loose ICE px 1.838e-05 liq $31606 5m +11%
+01:15:39 ENTRY scalp_tick ICE px 1.838e-05 liq $31606 5m +11%
+01:15:39 ENTRY breakout_3m ICE px 1.838e-05 liq $31606 5m +11%
+01:15:39 ENTRY pump_follow GORP px 2.581e-05 liq $38259 5m +18%
+01:15:39 ENTRY pump_moon GORP px 2.581e-05 liq $38259 5m +18%
+01:15:50 EXIT  pump_follow DCTY time +20.3%
+01:15:50 EXIT  pump_moon DCTY time +20.3%
+01:15:52 ENTRY pump_follow 10 px 2.102e-05 liq $33787 5m +18%
+01:15:52 ENTRY pump_moon 10 px 2.102e-05 liq $33787 5m +18%
+01:15:52 ENTRY scalp_tick 10 px 2.102e-05 liq $33787 5m +18%
+01:16:00 ENTRY scalp_tick Jesus px 0.0004185 liq $46063 5m +8%
+01:16:04 EXIT  pump_follow Jesus time +7.7%
+01:16:04 EXIT  pump_moon Jesus time +7.7%
+01:16:04 EXIT  pump_loose Jesus time +7.7%
+01:16:04 ENTRY dip_loose ELON px 8.53e-05 liq $20527 5m -24%
+01:16:08 EXIT  dip_loose ELON target +10.9%
+01:16:08 ENTRY scalp_tick ELON px 9.702e-05 liq $21924 5m -13%
+01:16:08 ENTRY scalp_tick DCTY px 0.006446 liq $174233 5m +32%
+01:16:12 EXIT  pump_follow Jesus target +25.0%
+01:16:12 EXIT  breakout_3m Jesus target +25.0%
+01:16:12 ENTRY scalp_tick SQI px 0.000201 liq $30898 5m +4%
+01:16:12 ENTRY scalp_tick Rockstar px 6.096e-05 liq $15912 5m +21%
+01:16:12 ENTRY scalp_tick Jesus px 1.948e-05 liq $21941 5m +29%
+01:16:21 EXIT  scalp_tick TERMINUS time -3.5%
+01:16:21 EXIT  scalp_tick caT time +1.1%
+01:16:24 EXIT  pump_loose caT target +18.6%
+01:16:40 EXIT  breakout_3m GORP target +29.1%
+01:16:40 EXIT  pump_loose GORP target +20.1%
+01:16:40 EXIT  scalp_tick ICE time -4.7%
+01:16:40 EXIT  scalp_tick ELON stop -13.8%
+01:16:40 ENTRY scalp_tick GORP px 2.894e-05 liq $40514 5m +22%
+01:16:51 ENTRY pump_follow ICE px 1.795e-05 liq $31245 5m +25%
+01:16:51 ENTRY pump_moon ICE px 1.795e-05 liq $31245 5m +25%
+01:16:53 EXIT  breakout_3m CBUCKS time -4.1%
+01:16:53 EXIT  pump_moon Jesus time +26.4%
+01:16:53 EXIT  scalp_tick 10 time -2.7%
+01:16:57 EXIT  pump_loose TERMINUS target +19.1%
+01:17:01 EXIT  scalp_tick Jesus time -1.6%
+01:17:05 EXIT  dip_2min ELON notup -6.2%
+01:17:09 EXIT  scalp_tick DCTY time -2.4%
+01:17:09 ENTRY dip_loose ELON px 8.583e-05 liq $20616 5m -26%
+01:17:13 EXIT  scalp_tick SQI time -5.9%
+01:17:13 EXIT  scalp_tick Rockstar time +0.3%
+01:17:13 EXIT  scalp_tick Jesus time -1.4%
+01:17:17 EXIT  pump_follow TERMINUS time +19.1%
+01:17:17 EXIT  pump_moon TERMINUS time +19.1%
+01:17:21 ENTRY breakout_3m Jesus px 1.991e-05 liq $22227 5m +23%
+01:17:25 ENTRY pump_loose caT px 1.199e-05 liq $19745 5m +48%
+01:17:29 EXIT  pump_follow caT target +26.4%
+01:17:29 ENTRY scalp_tick TERMINUS px 1.822e-05 liq $28610 5m +15%
+01:17:29 ENTRY scalp_tick caT px 1.274e-05 liq $20358 5m +42%
+01:17:41 EXIT  scalp_tick GORP time -1.9%
+01:17:41 ENTRY pump_loose GORP px 2.911e-05 liq $40638 5m +23%
+01:17:53 ENTRY scalp_tick ICE px 1.978e-05 liq $32806 5m +34%
+01:17:53 ENTRY breakout_3m GORP px 2.936e-05 liq $40822 5m +20%
+01:17:56 EXIT  pump_loose DCTY time +7.5%
+01:17:56 ENTRY pump_loose Quantum AI px 1.331e-05 liq $24427 5m +12%
+01:17:56 ENTRY pump_loose Jarvis px 1.686e-05 liq $31096 5m +13%
+01:18:00 EXIT  breakout_3m QI time -0.5%
+01:18:00 ENTRY scalp_tick KROOBERT px 6.136e-05 liq $15935 5m -2%
+01:18:00 ENTRY pump_loose TERMINUS px 1.822e-05 liq $28610 5m +15%
+01:18:00 ENTRY scalp_tick 10 px 2.266e-05 liq $35128 5m +13%
+01:18:00 ENTRY breakout_3m 10 px 2.266e-05 liq $35128 5m +13%
+01:18:00 ENTRY breakout_3m caT px 1.32e-05 liq $20720 5m +47%
+01:18:08 ENTRY dip_2min ELON px 8.445e-05 liq $20485 5m -30%
+01:18:20 ENTRY pump_follow TERMINUS px 1.827e-05 liq $28683 5m +15%
+01:18:20 ENTRY pump_moon TERMINUS px 1.827e-05 liq $28683 5m +15%
+01:18:24 EXIT  breakout_3m Rockstar stop -18.9%
+01:18:24 EXIT  scalp_tick ICE target +4.9%
+01:18:24 EXIT  scalp_tick KROOBERT stop -8.2%
+01:18:24 ENTRY scalp_tick Jesus px 2.167e-05 liq $23251 5m +30%
+01:18:24 ENTRY pump_follow Jarvis px 1.794e-05 liq $32089 5m +20%
+01:18:24 ENTRY pump_moon Jarvis px 1.794e-05 liq $32089 5m +20%
+01:18:24 ENTRY scalp_tick Jarvis px 1.794e-05 liq $32089 5m +20%
+01:18:24 ENTRY pump_loose Democat px 1.266e-05 liq $23852 5m +13%
+01:18:24 ENTRY scalp_tick Democat px 1.266e-05 liq $23852 5m +13%
+01:18:28 EXIT  pump_loose PQBTC time -2.5%
+01:18:28 ENTRY dip_loose Rockstar px 4.611e-05 liq $13704 5m -19%
+01:18:32 EXIT  scalp_tick TERMINUS time -2.2%
+01:18:32 EXIT  scalp_tick caT time -1.8%
+01:18:32 ENTRY pump_follow caT px 1.283e-05 liq $20429 5m +36%
+01:18:33 entry window closed -- letting 41 open trades finish
+01:18:59 EXIT  breakout_3m Jesus time +4.6%
+01:19:04 EXIT  breakout_3m Jesus time -5.8%
+01:19:04 EXIT  breakout_3m DCTY time +7.6%
+01:19:04 EXIT  scalp_tick 10 time -1.9%
+01:19:25 EXIT  scalp_tick Jesus time +1.9%
+01:19:25 EXIT  scalp_tick Jarvis time -3.6%
+01:19:25 EXIT  scalp_tick Democat target +4.6%
+01:19:45 EXIT  breakout_3m TERMINUS time +10.8%
+01:19:58 EXIT  pump_moon caT time +34.7%
+01:19:58 EXIT  pump_loose ICE target +19.7%
+01:19:58 EXIT  breakout_3m ICE target +19.7%
+01:19:58 EXIT  pump_follow ICE target +22.6%
+01:20:06 EXIT  dip_moon ELON time +3.9%
+01:20:11 EXIT  breakout_3m FIGHT time +0.9%
+01:20:11 EXIT  pump_loose caT target +17.9%
+01:20:24 EXIT  pump_loose 10 time +16.0%
+01:20:31 EXIT  pump_follow GORP target +25.6%
+01:20:31 EXIT  breakout_3m Jesus target +17.6%
+01:20:35 EXIT  dip_bounce ELON time +2.8%
+01:20:44 EXIT  pump_moon GORP time +25.6%
+01:21:02 EXIT  pump_follow 10 time +16.1%
+01:21:02 EXIT  pump_moon 10 time +16.1%
+01:21:02 EXIT  pump_loose Democat target +20.2%
+01:21:14 EXIT  breakout_3m caT target +19.1%
+01:21:14 EXIT  pump_follow caT target +22.6%
+01:21:33 EXIT  hold_long ELON rug -100.0%
+01:21:33 EXIT  dip_trail ELON rug -100.0%
+01:21:33 EXIT  pump_moon ICE rug -100.0%
+01:21:33 EXIT  dip_loose ELON rug -100.0%
+01:21:33 EXIT  dip_2min ELON rug -100.0%
+01:22:39 EXIT  dip_loose Rockstar stop -16.3%
+01:22:43 EXIT  pump_loose GORP time +12.5%
+01:22:47 EXIT  breakout_3m GORP time +11.6%
+01:22:54 EXIT  breakout_3m 10 target +17.5%
+01:23:08 EXIT  pump_loose Quantum AI time +16.6%
+01:23:08 EXIT  pump_loose Jarvis time +10.8%
+01:23:14 EXIT  pump_loose TERMINUS time +8.9%
+01:23:24 EXIT  pump_follow TERMINUS time +8.6%
+01:23:24 EXIT  pump_moon TERMINUS time +8.6%
+01:23:29 EXIT  pump_follow Jarvis time +5.4%
+01:23:29 EXIT  pump_moon Jarvis time +5.4%
+MEME SCALP PAPER ($2/trade, $100 per bot, ~2.5%+ round-trip cost): 216 trades
+  pump_follow  n=  37  won  29  avg  +5.64%/trade  t +1.16  P&L $   +4.15  rugs 2
+  dip_bounce   n=  11  won   7  avg  +4.48%/trade  t +0.67  P&L $   +0.99  rugs 0
+  pump_moon    n=  28  won  19  avg  +1.60%/trade  t +0.21  P&L $   +0.88  rugs 3
+  dip_moon     n=   7  won   4  avg  +4.77%/trade  t +0.38  P&L $   +0.67  rugs 0
+  pump_loose   n=  47  won  34  avg  +1.46%/trade  t +0.31  P&L $   +1.36  rugs 3
+  dip_loose    n=  12  won   6  avg -11.10%/trade  t -1.08  P&L $   -2.65  rugs 1
+  hold_long    n=   1  won   0  avg -100.00%/trade  t +0.00  P&L $   -2.00  rugs 1
+  scalp_tick   n=  46  won  13  avg  -2.62%/trade  t -2.36  P&L $   -2.39  rugs 0
+  dip_2min     n=   5  won   1  avg -19.51%/trade  t -0.91  P&L $   -1.95  rugs 1
+  dip_trail    n=   3  won   1  avg -33.89%/trade  t -1.02  P&L $   -2.03  rugs 1
+  trend_pullback n=   1  won   0  avg -25.86%/trade  t +0.00  P&L $   -0.52  rugs 0
+  breakout_3m  n=  18  won  11  avg  -1.05%/trade  t -0.15  P&L $   -0.39  rugs 1
+  total P&L $-3.88
+  what-if ALL-IN, one trade at a time (18 of 216 trades fit): $100 -> $328.60
