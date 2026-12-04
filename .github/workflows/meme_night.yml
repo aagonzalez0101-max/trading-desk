@@ -40,7 +40,7 @@ jobs:
           for f in results/meme_night.jsonl results/perp_meme.jsonl results/meme_shadow.jsonl; do if [ -e "$f" ]; then git add "$f"; fi; done   # 12/4 fix: one missing file made git add skip ALL of them
           if git diff --cached --quiet; then echo "nothing to commit"; exit 0; fi
           git commit -m "meme night paper: $(date -u +'%Y-%m-%d %H:%M') UTC"
-          for i in 1 2 3 4 5; do git pull --rebase && git push && exit 0; git rebase --abort 2>/dev/null || true; sleep 10; done; echo "PUSH FAILED"; exit 1
+          for i in 1 2 3 4 5; do git pull --rebase --autostash && git push && exit 0; git rebase --abort 2>/dev/null || true; sleep 10; done; echo "PUSH FAILED"; exit 1
       - name: Restart
         if: ${{ !cancelled() }}     # 12/4: a cancelled run must not restart
         env:

@@ -47,4 +47,4 @@ jobs:
           git add collected/futures results/paper_eth_open.jsonl 2>/dev/null || true
           if git diff --cached --quiet; then echo "nothing to commit"; exit 0; fi
           git commit -m "futures nightly: $(date -u +'%Y-%m-%d %H:%M') UTC"
-          for i in 1 2 3 4 5; do git pull --rebase && git push && exit 0; git rebase --abort 2>/dev/null || true; sleep 10; done; echo "PUSH FAILED after 5 tries"; exit 1
+          for i in 1 2 3 4 5; do git pull --rebase --autostash && git push && exit 0; git rebase --abort 2>/dev/null || true; sleep 10; done; echo "PUSH FAILED after 5 tries"; exit 1
