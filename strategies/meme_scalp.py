@@ -169,7 +169,8 @@ class Arena:
                     m5 = (p.get("txns") or {}).get("m5") or {}
                     out[t] = dict(px=num(p.get("priceUsd")), liq=liq, ch5=num((p.get("priceChange") or {}).get("m5")) / 100,
                                   ch1=num((p.get("priceChange") or {}).get("h1")) / 100, buys=int(num(m5.get("buys"))), sells=int(num(m5.get("sells"))), sym=(p.get("baseToken") or {}).get("symbol"),
-                                  created=num(p.get("pairCreatedAt")) / 1000, dex=p.get("dexId"), vol5=num((p.get("volume") or {}).get("m5")))
+                                  created=num(p.get("pairCreatedAt")) / 1000, dex=p.get("dexId"), pair=p.get("pairAddress"),
+                                  quote=(p.get("quoteToken") or {}).get("address"), vol5=num((p.get("volume") or {}).get("m5")))
         return out
 
     def signal(self, rule, t, q, now):
@@ -222,7 +223,7 @@ class Arena:
             f.write(json.dumps(row) + "\n")
         self.cool[key] = now + COOLDOWN
         if self.ex:
-            self.ex.on_exit(key, px, how)
+            self.ex.on_exit(key, px, how, net=row["net_pct"])
         print(time.strftime("%H:%M:%S"), "EXIT ", key[0], p["sym"], how, "%+.1f%%" % row["net_pct"], flush=True)
 
     def step(self, now):
@@ -300,7 +301,7 @@ class Arena:
                 if rule in ("fresh_boost", "boost_moon") and all((r, t) in self.open for r in RULES if "boost" in r):
                     self.watch[t]["boost"] = False
                 if self.ex:
-                    self.ex.on_entry(key, q["px"], q["sym"])
+                    self.ex.on_entry(key, q["px"], q["sym"], pair=q.get("pair"))
                 print(time.strftime("%H:%M:%S"), "ENTRY", rule, q["sym"], "px %.8g liq $%.0f 5m %+.0f%%" % (q["px"], q["liq"], 100 * q["ch5"]), flush=True)
 
     def run(self, minutes):
@@ -422,6 +423,12 @@ if __name__ == "__main__":
         SNAP_FMT = "%Y-%m-%d_%H"
         for k in list(RULES):
             del RULES[k]
+    if "--rugwatch" in a:                        # RG-1 (12/4): pump_follow $2 flat on the wide universe + the on-chain rug detector shadowing it
+        LOG = os.path.join(HERE, "results", "rug_watch_arena.jsonl")
+        BANK, SIZE, POLL, MAXHOLD, COOLDOWN, WIDE, WATCH_SECS = 100.0, 2.0, 4, 300, 60, True, 3600
+        for k in list(RULES):
+            del RULES[k]
+        RULES.update({"pump_follow": (0.25, 0.12, 300)})
     if "--bank20" in a:                          # user 12/4: $20 paper bankroll, pump_follow + pump_moon only, 50% + vault, runs until told
         LOG = os.path.join(HERE, "results", "meme_bank3.jsonl")
         BANK, POLL, MAXHOLD, COOLDOWN, WIDE, WATCH_SECS = 20.0, 4, 300, 60, True, 3600
@@ -443,6 +450,9 @@ if __name__ == "__main__":
         banks(os.path.join(HERE, "results", a[a.index("--log") + 1]) if "--log" in a else LOG); sys.exit(0)
     if a and a[0] == "run":
         ex = None
+        if "--rugwatch" in a:
+            from strategies.rug_watch import RugWatch
+            ex = RugWatch()
         if "--shadow" in a or "--live" in a:     # real Jupiter quotes for the pump lines (shadow) / real swaps (live, user-gated)
             from strategies.meme_live import Executor
             ex = Executor(rules=("pump_follow", "pump_loose", "pump_limit"), live="--live" in a)

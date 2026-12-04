@@ -106,11 +106,11 @@ class Executor:
         print("meme executor: %s for %s, $%.2f/trade" % (self.mode, ",".join(sorted(self.rules)), usd), flush=True)
 
     # ---- hooks called by the arena (run in a thread so 4-second polling never waits on the network) ----
-    def on_entry(self, key, paper_px, sym):
+    def on_entry(self, key, paper_px, sym, **kw):
         if key[0] in self.rules:
             self.pool.submit(self._entry, key, paper_px, sym)
 
-    def on_exit(self, key, paper_px, how):
+    def on_exit(self, key, paper_px, how, **kw):
         if key[0] in self.rules:
             self.pool.submit(self._exit, key, paper_px, how)
 
