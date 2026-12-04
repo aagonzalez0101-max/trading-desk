@@ -425,7 +425,7 @@ if __name__ == "__main__":
         for k in list(RULES):
             del RULES[k]
         RULES.update({"pump_follow": (0.25, 0.12, 300), "pump_quick": (0.15, 0.12, 300)})   # user 12/4 ~02:50: the mix, $10 each
-        if os.path.exists(os.path.join(HERE, "results", "meme_bank_STOP")):
+        if os.path.exists(os.path.join(HERE, "results", "meme_bank3_STOP")):
             print("STOP file present -- not running"); sys.exit(0)
         if "--at" in a:                          # wait for the start time (US Central), e.g. --at 02:30
             import zoneinfo
