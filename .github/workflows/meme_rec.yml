@@ -1,0 +1,54 @@
+# MEME PRICE RECORDER (user 12/4: "make sure another thing runs so we can easily backtest tmr morning").
+# No trades: every watched Solana coin (DexScreener + GeckoTerminal wide universe) snapshotted every 10 s -- price, pool $, 5m/1h
+# change, buys/sells, volume, pair age, dex -> collected/meme_rec/YYYY-MM-DD_HH.jsonl.gz, committed EVERY HOUR, restarts itself.
+# STOP: commit an empty results/meme_rec_STOP file.
+name: meme-recorder
+run-name: "meme rec ${{ github.event_name }}"
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [".github/workflows/meme_rec.yml"]
+
+concurrency:
+  group: meme-rec
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  actions: write
+
+jobs:
+  rec:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+      - name: Sync to the latest main
+        run: git fetch origin main && git reset --hard origin/main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests numpy
+      - name: Record 5 x 1 hour, commit after each hour
+        run: |
+          git config user.name "trading-desk-bot"
+          git config user.email "trading-desk-bot@users.noreply.github.com"
+          for h in 1 2 3 4 5; do
+            python -m strategies.meme_scalp run --minutes 60 --record > /dev/null 2>&1 || true
+            git add collected/meme_rec 2>/dev/null || true
+            if ! git diff --cached --quiet; then
+              git commit -q -m "meme recorder: $(date -u +'%Y-%m-%d %H:%M') UTC"
+              for i in 1 2 3 4 5; do git pull -q --rebase && git push -q && break; git rebase --abort 2>/dev/null; sleep 10; done
+            fi
+            ls -la collected/meme_rec | tail -3
+          done
+      - name: Restart (until the STOP file exists)
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git pull -q || true
+          if [ -f results/meme_rec_STOP ]; then echo "STOP"; exit 0; fi
+          gh workflow run meme_rec.yml --ref main

@@ -27,6 +27,8 @@ RULES = {"pump_follow": (0.25, 0.12, 600), "dip_bounce": (0.15, 0.12, 600), "fre
 MOON = {"pump_moon": ("pump_follow", 2.0, 0.12, 300), "dip_moon": ("dip_bounce", 2.0, 0.12, 300),    # user 12/4: take profit +200%
         "boost_moon": ("fresh_boost", 2.0, 0.20, 300)}                                               # (MC-1m..3m, --fast only)
 WATCH_SECS, POLL, COOLDOWN, GONE = 3 * 3600, 10, 600, 120
+SNAP_FMT = "%Y-%m-%d"  # --record: one file per UTC hour (so hourly commits never rewrite old files)
+SNAP_EVERY = 60      # seconds between research snapshots per token (--record: 10)
 MAXHOLD = 10 ** 9   # --fast: every rule capped at 5 min (MC-1f..3f)
 WIDE = False        # --fast 12/4: also watch GeckoTerminal's 5-min trending + new Solana pools and DexScreener ads (MC-*w)
 LOOSE = {"pump_loose": (0.20, 0.12, 300), "dip_loose": (0.12, 0.12, 300)}   # MC-4/MC-5 (--fast only): looser triggers
@@ -235,11 +237,11 @@ class Arena:
             while h and now - h[0][0] > 600:
                 h.pop(0)
             w = self.watch[t]; w["last_seen"] = now; w["peak_liq"] = max(w["peak_liq"], q["liq"])
-            if now - self.last_snap.get(t, 0) >= 60:                          # one research snapshot per token per minute
+            if now - self.last_snap.get(t, 0) >= SNAP_EVERY:                          # one research snapshot per token per minute
                 self.last_snap[t] = now
                 os.makedirs(SNAP, exist_ok=True)
-                with gzip.open(os.path.join(SNAP, datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%d") + ".jsonl.gz"), "at") as f:
-                    f.write(json.dumps(dict(ts=int(now), t=t, **{k: q[k] for k in ("px", "liq", "ch5", "buys", "sells", "vol5")})) + "\n")
+                with gzip.open(os.path.join(SNAP, datetime.datetime.now(datetime.timezone.utc).strftime(SNAP_FMT) + ".jsonl.gz"), "at") as f:
+                    f.write(json.dumps(dict(ts=int(now), t=t, **{k: q.get(k) for k in ("sym", "px", "liq", "ch5", "ch1", "buys", "sells", "vol5", "created", "dex")})) + "\n")
         for key, o in list(self.pending.items()):                             # resting paper limit buys
             q = qs.get(key[1])
             if now > o["until"]:
@@ -300,7 +302,7 @@ class Arena:
 
     def run(self, minutes):
         end = time.time() + 60 * minutes
-        hard = end + max(mx for _, _, mx in RULES.values()) + 120
+        hard = end + max([mx for _, _, mx in RULES.values()] or [0]) + 120
         if self.book:
             try:
                 from core.notify import send
@@ -377,6 +379,11 @@ if __name__ == "__main__":
         RULES.update({k: v[1:] for k, v in MOON.items()}); RULES.update(LOOSE)
         WIDE, WATCH_SECS, POLL = True, 3600, 4
         RULES.update(LINES); RULES.update(LIMIT); RULES.update(SAFE)
+    if "--record" in a:                          # user 12/4: full-night price recorder for backtesting any rule tomorrow (no trades)
+        SNAP, SNAP_EVERY, POLL, WIDE, WATCH_SECS = os.path.join(HERE, "collected", "meme_rec"), 10, 5, True, 3600
+        SNAP_FMT = "%Y-%m-%d_%H"
+        for k in list(RULES):
+            del RULES[k]
     if "--bank20" in a:                          # user 12/4: $20 paper bankroll, pump_follow + pump_moon only, 50% + vault, runs until told
         LOG = os.path.join(HERE, "results", "meme_bank.jsonl")
         BANK, POLL, MAXHOLD, COOLDOWN, WIDE, WATCH_SECS = 20.0, 4, 300, 60, True, 3600
