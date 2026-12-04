@@ -78,6 +78,7 @@ SURPLUS (the betting desk's plan says above ~$5k), never the roll the model plan
 | 12/3: F-30 tax-date drain, F-31 buyback blackout, P2-G PutWrite index allocation | **ALL FAILED** (F-30 opposite sign = FOMC confound; F-31 t -0.44; PutWrite Sharpe ties SPY 0.52, loses 2011-26; P2-H short TQQQ+SQQQ decay ~cash after borrow) | `results/f30_report.txt`, `results/f31_report.txt`, `results/p2g_putwrite_report.txt` |
 | 12/3: F-33 month-end FX hedge rebalance (EURUSD), F-33b same on GBP/AUD/CAD/CHF, F-34 commodity index roll (USO/USL, UNG/UNL) | **ALL FAILED** (EUR t 0.65; 4-pair pool t 0.26; roll pooled t -0.21; yen t 2.32 was a post-look pick, not confirmed) | `run_f33.py`, `run_f34.py` |
 | 12/3: PM-17 prop-model legs on Kalshi (n=15 +3.4c, too few; Kalshi now off-limits -- user runs his own bot), F-35 S&P 500 5-day reversal (20 trades/day volume lane) | **FAILED** (F-35 t 0.42, 2016-26 negative) | `run_pm17.py`, `run_f35.py` |
+| 12/3: CS-1..3 crypto 1-min scalps at 10x (BTC/ETH: 3-candle fade, 60-min breakout, liquidation-flush fade) | **ALL FAILED** (~-1% of the bot per trade, t -10 to -22, ~30 trades/day; gross ~0, the fee x 10x is the loss) | `strategies/crypto_scalp.py`, `results/crypto_scalp_backtest.txt` |
 | Kalshi "buy both sides at 49c" | **FAILED** (-$14 to -$28/day; lone losing leg fills 13%) | `run_kalshi_study.py` |
 | Seconds scalping QQQ (5 ideas) | **FAILED** (edge 0.03-0.15c vs ~2c spread) | `results/replay_scalp.csv` |
 | Forex: 19 variants, 9 chart-pattern families, Alex G rules | **ALL FAILED** after costs 2015-now | `results/sweep_log.csv`, `round5_patterns.csv` |
@@ -90,7 +91,7 @@ SURPLUS (the betting desk's plan says above ~$5k), never the roll the model plan
 | Phase 2 ETF trend (3/6/12m, 8 and 25 ETFs), dual momentum | **FAILED** (trend-8 beat only 82% of random-signal placebos; wide-25 and dual below SPY's Sharpe) | `results/phase2_backtest_report.txt` |
 | Forex paper ARENA (6 scalpers, OANDA practice) | running since 10/9, all far short of 100 trades; rsi_m5 t -3.2 | `run_arena.py --report` |
 
-Tally: **120+ ideas tested, 5 passed (FOMC drift; Phase 2 risk parity -- a slow allocation; F-5 pension month-end rebalancing -- a forced flow, ~8-9 trades/yr, confirmed on EFA/EEM; F-8c EEM-TLT daily rebalance fade, ~38 trades/yr; F-16 LQD month-end, 12/yr).** That is the honest base rate for retail trading edges -- the next strategy
+Tally: **126+ ideas tested, 5 passed (FOMC drift; Phase 2 risk parity -- a slow allocation; F-5 pension month-end rebalancing -- a forced flow, ~8-9 trades/yr, confirmed on EFA/EEM; F-8c EEM-TLT daily rebalance fade, ~38 trades/yr; F-16 LQD month-end, 12/yr).** That is the honest base rate for retail trading edges -- the next strategy
 needs a reason it should work (a structural edge: fees/rebates, slow-updating prices, a forced flow), not a chart pattern.
 
 # Where to look next (priority order, rewritten 12/2 from 106+ tests)

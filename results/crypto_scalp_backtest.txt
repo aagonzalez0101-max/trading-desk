@@ -1,0 +1,35 @@
+  print(f"\n{coin}: {len(ts):,} bars {datetime.datetime.utcfromtimestamp(ts[0]).date()} .. {datetime.datetime.utcfromtimestamp(ts[-1]).date()}")
+
+BTC: 129,601 bars 2026-09-03 .. 2026-12-02
+  BTC rev3_5m (% of the bot per trade, 10x, after fees)
+  first half : n=1306 net %-1257.63 avg -0.9630 win 32% t -15.03
+  second half: n=1307 net %-1321.05 avg -1.0107 win 33% t -14.09
+  all        : n=2613 net %-2578.68 avg -0.9869 win 32% t -20.52  perm p=1.000  -> FAIL
+     trades/day 29.0 | before fees avg +0.013% | $ on $1,000 over the 90 days: -25787 | longs 1330 shorts 1283
+  BTC brk60 (% of the bot per trade, 10x, after fees)
+  first half : n=1182 net %-1320.84 avg -1.1175 win 29% t -16.34
+  second half: n=1182 net %-1263.10 avg -1.0686 win 31% t -14.26
+  all        : n=2364 net %-2583.94 avg -1.0930 win 30% t -21.55  perm p=1.000  -> FAIL
+     trades/day 26.3 | before fees avg -0.093% | $ on $1,000 over the 90 days: -25839 | longs 1122 shorts 1242
+  BTC flush (% of the bot per trade, 10x, after fees)
+  first half : n=321 net %-353.15 avg -1.1001 win 25% t -9.22
+  second half: n=321 net %-325.51 avg -1.0141 win 33% t -7.29
+  all        : n=642 net %-678.66 avg -1.0571 win 29% t -11.55  perm p=1.000  -> FAIL
+     trades/day 7.1 | before fees avg -0.057% | $ on $1,000 over the 90 days: -6787 | longs 313 shorts 329
+
+ETH: 129,601 bars 2026-09-03 .. 2026-12-02
+  ETH rev3_5m (% of the bot per trade, 10x, after fees)
+  first half : n=1493 net %-1481.47 avg -0.9923 win 32% t -15.09
+  second half: n=1493 net %-1342.30 avg -0.8991 win 35% t -12.80
+  all        : n=2986 net %-2823.77 avg -0.9457 win 33% t -19.66  perm p=1.000  -> FAIL
+     trades/day 33.2 | before fees avg +0.054% | $ on $1,000 over the 90 days: -28238 | longs 1513 shorts 1473
+  ETH brk60 (% of the bot per trade, 10x, after fees)
+  first half : n=1273 net %-1246.11 avg -0.9789 win 32% t -13.44
+  second half: n=1274 net %-1380.85 avg -1.0839 win 31% t -14.46
+  all        : n=2547 net %-2626.95 avg -1.0314 win 32% t -19.74  perm p=1.000  -> FAIL
+     trades/day 28.3 | before fees avg -0.031% | $ on $1,000 over the 90 days: -26270 | longs 1219 shorts 1328
+  ETH flush (% of the bot per trade, 10x, after fees)
+  first half : n=328 net %-331.28 avg -1.0100 win 30% t -7.21
+  second half: n=328 net %-365.36 avg -1.1139 win 31% t -7.52
+  all        : n=656 net %-696.64 avg -1.0620 win 31% t -10.43  perm p=1.000  -> FAIL
+     trades/day 7.3 | before fees avg -0.062% | $ on $1,000 over the 90 days: -6966 | longs 328 shorts 328
