@@ -1,2 +1,3 @@
 {"date": "2026-12-02", "signal": "none", "move": 2.74}
 {"date": "2026-12-03", "signal": "none", "move": 1.84}
+{"date": "2026-12-04", "signal": "SHORT", "entry": 1563.71, "move": -21.31, "result": {"1": {"roi": 0.019, "exit": "target", "minutes": 197}, "5": {"roi": 0.0948, "exit": "target", "minutes": 197}, "10": {"roi": 0.1896, "exit": "target", "minutes": 197}, "25": {"roi": 0.474, "exit": "target", "minutes": 197}}}
