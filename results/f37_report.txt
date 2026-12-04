@@ -1,0 +1,10 @@
+F-37 SHORT TLT, close of day 3 -> close of day 8 (% per trade)
+  first half : n=146 net %-21.28 avg -0.1457 win 45% t -1.01
+  second half: n=146 net %+46.67 avg +0.3197 win 55% t +2.08
+  all        : n=292 net %+25.39 avg +0.0870 win 50% t +0.82  perm p=0.197  -> FAIL
+  placebo random mid-month 5-day shorts x200: 95th -0.169% vs real +0.087% -> beats 100%
+  3x cash form: BUY TMV: n=212 avg +0.828% t +2.04
+  short ZROZ: n=205 avg +0.426% t +2.03
+  NOT-APPEAR 1962-1985 (pre-indexing, 10y yield): n=288 avg +0.001% t +0.01
+  1986-2002 (10y yield): n=204 avg +0.129% t +1.62
+  2003-2026 (10y yield): n=287 avg +0.095% t +1.79
