@@ -41,7 +41,7 @@ jobs:
             for f in results/rug_watch.jsonl results/rug_watch_arena.jsonl results/rug_offsets.json results/dump_bounce.jsonl; do if [ -e "$f" ]; then git add "$f"; fi; done
             if ! git diff --cached --quiet; then
               git commit -q -m "rug detector hourly: $(date -u +'%Y-%m-%d %H:%M') UTC"
-              for i in 1 2 3 4 5; do git pull -q --rebase && git push -q && break; git rebase --abort 2>/dev/null; sleep 10; done
+              for i in 1 2 3 4 5; do git pull -q --rebase --autostash && git push -q && break; git rebase --abort 2>/dev/null || true; sleep 10; done
             fi
             python -m strategies.rug_watch || true
           done

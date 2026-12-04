@@ -42,7 +42,7 @@ jobs:
           for f in results/meme_bank.jsonl results/meme_bank_state.json results/meme_bank2.jsonl results/meme_bank2_state.json results/meme_bank3.jsonl results/meme_bank3_state.json; do if [ -e "$f" ]; then git add "$f"; fi; done   # 12/4 fix: one missing file made git add skip ALL of them
           if git diff --cached --quiet; then echo "nothing to commit"; exit 0; fi
           git commit -m "meme \$20 bank: $(date -u +'%Y-%m-%d %H:%M') UTC"
-          for i in 1 2 3 4 5; do git pull --rebase && git push && exit 0; git rebase --abort 2>/dev/null; sleep 10; done; echo "PUSH FAILED"; exit 1
+          for i in 1 2 3 4 5; do git pull --rebase && git push && exit 0; git rebase --abort 2>/dev/null || true; sleep 10; done; echo "PUSH FAILED"; exit 1
       - name: Restart (until the STOP file exists)
         if: ${{ !cancelled() }}     # 12/4: a cancelled run must not restart (two runs would keep cancelling each other)
         env:
