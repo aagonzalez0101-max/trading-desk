@@ -64,9 +64,52 @@ def num(x, d=0.0):
         return d
 
 
+class Book:
+    """User 12/4 '$20 overnight' paper bankroll (MC-14): $10 sub-stack per rule, 50% of the sub-stack per trade, one trade at a time per
+    rule, and every time a sub-stack doubles half of it goes to that rule's VAULT (never traded again). State survives restarts."""
+    PATH = os.path.join(HERE, "results", "meme_bank_state.json")
+
+    def __init__(self, rules, start=20.0):
+        self.st = json.load(open(self.PATH)) if os.path.exists(self.PATH) else {
+            "started": int(time.time()), "subs": {r: {"stack": start / len(rules), "vault": 0.0, "base": start / len(rules)} for r in rules}}
+        self.live = {}                          # key -> stake $
+
+    def can(self, rule):
+        return rule in self.st["subs"] and not any(k[0] == rule for k in self.live) and self.st["subs"][rule]["stack"] >= 0.05
+
+    def open(self, key):
+        self.live[key] = round(0.5 * self.st["subs"][key[0]]["stack"], 6)
+        return self.live[key]
+
+    def close(self, key, net_pct):
+        stake = self.live.pop(key, None)
+        if stake is None:
+            return None
+        sb = self.st["subs"][key[0]]; pnl = stake * net_pct / 100
+        sb["stack"] += pnl
+        if sb["stack"] >= 2 * sb["base"]:
+            sb["vault"] += sb["stack"] / 2; sb["stack"] /= 2; sb["base"] = sb["stack"]
+            try:
+                from core.notify import send
+                send("EXIT", "meme $20 paper: %s stack doubled -> $%.2f locked in the vault" % (key[0], sb["stack"]))
+            except Exception:
+                pass
+        self.save()
+        return stake, pnl
+
+    def total(self):
+        return sum(v["stack"] + v["vault"] for v in self.st["subs"].values())
+
+    def line(self):
+        return " | ".join("%s stack $%.2f vault $%.2f" % (r, v["stack"], v["vault"]) for r, v in self.st["subs"].items()) +             " | TOTAL $%.2f (started $20)" % self.total()
+
+    def save(self):
+        json.dump(self.st, open(self.PATH, "w"), indent=1)
+
+
 class Arena:
-    def __init__(self, ex=None):
-        self.ex = ex           # strategies.meme_live.Executor (shadow quotes / live swaps) or None
+    def __init__(self, ex=None, book=None):
+        self.ex, self.book, self.last_ping = ex, book, time.time()           # strategies.meme_live.Executor (shadow quotes / live swaps) or None
         self.watch = {}        # token -> {"added": ts, "boost": bool, "peak_liq": x, "last_seen": ts}
         self.open = {}         # (rule, token) -> position
         self.cool = {}         # (rule, token) -> ts allowed again
@@ -167,9 +210,12 @@ class Arena:
         p = self.open.pop(key)
         gross = px / p["entry"] - 1 if how != "rug" else -1.0
         net = (1 + gross) * (1 - p["exit_cost"]) * (1 - p["entry_cost"]) - 1 if how != "rug" else -1.0
+        bk = self.book.close(key, round(100 * net, 2)) if self.book else None
         row = dict(rule=key[0], token=key[1], sym=p["sym"], entry_ts=p["ts"], exit_ts=int(now), entry=p["entry"], exit=px, how=how,
                    move_pct=round(100 * gross, 2), net_pct=round(100 * net, 2), pnl=round(SIZE * net, 2), liq_entry=p["liq"],
                    peak_pct=round(100 * (p.get("peak", p["entry"]) / p["entry"] - 1), 2), universe="wide" if WIDE else "feeds", mode="PAPER", tag="STRATEGY")
+        if bk:
+            row.update(stake=round(bk[0], 4), book_pnl=round(bk[1], 4), book_total=round(self.book.total(), 4))
         with open(LOG, "a") as f:
             f.write(json.dumps(row) + "\n")
         self.cool[key] = now + COOLDOWN
@@ -229,7 +275,7 @@ class Arena:
                 self.close(key, now, q["px"], "trail")
             elif key[0] == "dip_2min" and now - p["ts"] >= 120 and r < 0.05:
                 self.close(key, now, q["px"], "notup")
-            elif now - p["ts"] >= (mx if key[0] in LINES else min(mx, MAXHOLD)):
+            elif now - p["ts"] >= (mx if (key[0] in LINES or key[0] in SAFE) else min(mx, MAXHOLD)):
                 self.close(key, now, q["px"], "time")
         for t, q in qs.items():                                               # then entries
             if not self.entries_on or q["jump"] is None or abs(q["jump"]) > 0.25:
@@ -238,11 +284,13 @@ class Arena:
                 key = (rule, t)
                 if key in self.open or key in self.pending or self.cool.get(key, 0) > now or not self.signal(rule, t, q, now):
                     continue
+                if self.book and not self.book.can(rule):
+                    continue
                 if rule in LIMIT:
                     self.pending[key] = dict(limit=0.95 * q["px"], until=now + 120, sym=q["sym"])
                     self.cool[key] = now + 120
                     continue
-                c = COST + SIZE / max(q["liq"], 1)
+                c = COST + (self.book.open(key) if self.book else SIZE) / max(q["liq"], 1)
                 self.open[key] = dict(ts=int(now), entry=q["px"], liq=q["liq"], sym=q["sym"], entry_cost=c, exit_cost=c)
                 if rule in ("fresh_boost", "boost_moon") and all((r, t) in self.open for r in RULES if "boost" in r):
                     self.watch[t]["boost"] = False
@@ -252,7 +300,13 @@ class Arena:
 
     def run(self, minutes):
         end = time.time() + 60 * minutes
-        hard = end + max(mx for _, _, mx in RULES.values()) + 120            # entries stop at `end`; holds finish on their own clock
+        hard = end + max(mx for _, _, mx in RULES.values()) + 120
+        if self.book:
+            try:
+                from core.notify import send
+                send("SIGNAL", "meme $20 paper run started: " + self.book.line())
+            except Exception:
+                pass            # entries stop at `end`; holds finish on their own clock
         while time.time() < end or (self.open and time.time() < hard):
             if time.time() >= end and self.entries_on:
                 self.entries_on = False
@@ -262,6 +316,13 @@ class Arena:
                 self.step(t0)
             except Exception as e:                                            # one bad response never kills the run
                 print("error:", e, flush=True)
+            if self.book and time.time() - self.last_ping >= 3600:            # hourly phone update
+                self.last_ping = time.time()
+                try:
+                    from core.notify import send
+                    send("DAILY", "meme $20 paper (hourly): " + self.book.line())
+                except Exception:
+                    pass
             time.sleep(max(0.0, POLL - (time.time() - t0)))
         for key, p in list(self.open.items()):                                # run over: close at the last price (no dangling)
             q = self.quotes().get(key[1])
@@ -316,6 +377,21 @@ if __name__ == "__main__":
         RULES.update({k: v[1:] for k, v in MOON.items()}); RULES.update(LOOSE)
         WIDE, WATCH_SECS, POLL = True, 3600, 4
         RULES.update(LINES); RULES.update(LIMIT); RULES.update(SAFE)
+    if "--bank20" in a:                          # user 12/4: $20 paper bankroll, pump_follow + pump_moon only, 50% + vault, runs until told
+        LOG = os.path.join(HERE, "results", "meme_bank.jsonl")
+        BANK, POLL, MAXHOLD, COOLDOWN, WIDE, WATCH_SECS = 20.0, 4, 300, 60, True, 3600
+        for k in list(RULES):
+            del RULES[k]
+        RULES.update({"pump_follow": (0.25, 0.12, 300), "pump_moon": (2.0, 0.12, 300)})
+        if os.path.exists(os.path.join(HERE, "results", "meme_bank_STOP")):
+            print("STOP file present -- not running"); sys.exit(0)
+        if "--at" in a:                          # wait for the start time (US Central), e.g. --at 02:30
+            import zoneinfo
+            ct = datetime.datetime.now(zoneinfo.ZoneInfo("America/Chicago"))
+            hh, mm = map(int, a[a.index("--at") + 1].split(":"))
+            go = ct.replace(hour=hh, minute=mm, second=0, microsecond=0)
+            if ct < go and not os.path.exists(Book.PATH):
+                print("waiting until", go.isoformat()); time.sleep((go - ct).total_seconds())
     if "--log" in a:                             # separate file per runner (GitHub overnight vs local sessions)
         LOG = os.path.join(HERE, "results", a[a.index("--log") + 1])
     if a and a[0] == "run":
@@ -323,5 +399,5 @@ if __name__ == "__main__":
         if "--shadow" in a or "--live" in a:     # real Jupiter quotes for the pump lines (shadow) / real swaps (live, user-gated)
             from strategies.meme_live import Executor
             ex = Executor(rules=("pump_follow", "pump_loose", "pump_limit"), live="--live" in a)
-        Arena(ex).run(float(a[a.index("--minutes") + 1]) if "--minutes" in a else 330)
+        Arena(ex, Book(list(RULES)) if "--bank20" in a else None).run(float(a[a.index("--minutes") + 1]) if "--minutes" in a else 330)
     status()

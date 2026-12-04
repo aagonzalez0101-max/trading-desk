@@ -1,0 +1,56 @@
+# MEME $20 PAPER BANKROLL (user 12/4: "start the $20 paper overnight... both pumps... starts 2:30am and goes until I text you back").
+# pump_follow + pump_moon, $10 sub-stack each, 50% of the sub-stack per trade, half locked in a vault every time a sub-stack doubles.
+# PAPER ONLY. State: results/meme_bank_state.json (survives restarts). Hourly phone update via notify.json secret.
+# STOP: commit an empty results/meme_bank_STOP file (the run exits and does not restart).
+name: meme-bank
+run-name: "meme bank ${{ github.event_name }}"
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [".github/workflows/meme_bank.yml"]
+
+concurrency:
+  group: meme-bank
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  actions: write
+
+jobs:
+  bank:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    env:
+      NOTIFY_JSON: ${{ secrets.NOTIFY_JSON }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Sync to the latest main
+        run: git fetch origin main && git reset --hard origin/main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests numpy
+      - name: notify.json from secret (never committed)
+        run: if [ -n "$NOTIFY_JSON" ]; then printf '%s' "$NOTIFY_JSON" > notify.json; fi
+      - name: $20 bank loop
+        run: python -m strategies.meme_scalp run --minutes 320 --bank20 --at 02:30
+      - name: Commit
+        if: always()
+        run: |
+          git config user.name "trading-desk-bot"
+          git config user.email "trading-desk-bot@users.noreply.github.com"
+          git add results/meme_bank.jsonl results/meme_bank_state.json 2>/dev/null || true
+          if git diff --cached --quiet; then echo "nothing to commit"; exit 0; fi
+          git commit -m "meme \$20 bank: $(date -u +'%Y-%m-%d %H:%M') UTC"
+          for i in 1 2 3 4 5; do git pull --rebase && git push && exit 0; git rebase --abort 2>/dev/null; sleep 10; done; echo "PUSH FAILED"; exit 1
+      - name: Restart (until the STOP file exists)
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git pull -q || true
+          if [ -f results/meme_bank_STOP ]; then echo "STOP file -> not restarting"; exit 0; fi
+          gh workflow run meme_bank.yml --ref main
