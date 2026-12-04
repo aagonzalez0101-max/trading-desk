@@ -230,6 +230,8 @@ class Arena:
         if now - self.last_disc >= 60:
             self.discover(now); self.last_disc = now
         qs = self.quotes()
+        if self.ex is not None and hasattr(self.ex, "on_quotes"):
+            self.ex.on_quotes(qs, now)
         snaps = []                                                          # 12/4: one gzip write per poll (per-row writes didn't compress)
         for t, q in qs.items():
             h = self.hist.setdefault(t, [])
@@ -451,8 +453,8 @@ if __name__ == "__main__":
     if a and a[0] == "run":
         ex = None
         if "--rugwatch" in a:
-            from strategies.rug_watch import RugWatch
-            ex = RugWatch()
+            from strategies.rug_watch import RugWatch, DumpBounce, Hooks
+            ex = Hooks(RugWatch(), DumpBounce())
         if "--shadow" in a or "--live" in a:     # real Jupiter quotes for the pump lines (shadow) / real swaps (live, user-gated)
             from strategies.meme_live import Executor
             ex = Executor(rules=("pump_follow", "pump_loose", "pump_limit"), live="--live" in a)

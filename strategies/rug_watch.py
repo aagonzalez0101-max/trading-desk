@@ -209,5 +209,116 @@ def report():
     print("  detector exit reasons:", {h: sum(r["B_how"] == h for r in tr) for h in ("dump", "drain", "stop", "target", "time")})
 
 
+DB_LOG = os.path.join(HERE, "results", "dump_bounce.jsonl")
+DB_N, DB_DUMP, DB_KEEP, DB_DROP, DB_TP, DB_SL, DB_MAX = 30, 0.10, 0.85, 0.08, 0.10, 0.10, 180
+
+
+class DumpBounce:
+    """DB-1 (user 12/4 'test the dump bounce'): a whale dumps into a pool that is NOT being drained -> buy the bounce.
+    Watches the 30 busiest SOL-quoted coins (pool >= $15k, pair >= 30 min old) on-chain ~1/s. Trigger: pool token balance +10% vs
+    ~10 s ago AND pool SOL >= 85% of ~10 s ago AND on-chain price -8% vs ~10 s ago. Entry = the price at the NEXT read; exits +10% / -10% /
+    3 min on the on-chain price, or a drain (SOL -25% vs ~10 s ago). 1.25%/side. Logs results/dump_bounce.jsonl."""
+
+    def __init__(self):
+        self.lock, self.watch, self.vcache, self.pos, self.cool, self.want = threading.Lock(), {}, {}, {}, {}, []
+        threading.Thread(target=self._loop, daemon=True).start()
+        threading.Thread(target=self._resolver, daemon=True).start()
+        print("dump bounce: watching up to %d coins on-chain" % DB_N, flush=True)
+
+    def on_quotes(self, qs, now):
+        c = [(q.get("vol5") or 0, t, q) for t, q in qs.items() if q.get("pair") and q.get("quote") == WSOL and (q.get("liq") or 0) >= 15000
+             and now - (q.get("created") or now) >= 1800]
+        c.sort(reverse=True)
+        with self.lock:
+            self.want = [(t, q["pair"], q.get("sym")) for _, t, q in c[:DB_N]]
+
+    def _resolver(self):
+        while True:
+            with self.lock:
+                want = list(self.want)
+            for t, pair, sym in want:
+                if t not in self.vcache:
+                    self.vcache[t] = vaults(t, pair)
+                    self._rebuild(want)                                    # start watching each coin as soon as it resolves
+            self._rebuild(want)
+            time.sleep(5)
+
+    def _rebuild(self, want):
+            with self.lock:
+                self.watch = {t: dict(v=self.vcache[t], sym=sym, hist=self.watch.get(t, {}).get("hist", []))
+                              for t, _, sym in want if self.vcache.get(t)}
+                for t in list(self.pos):                                   # keep watching coins we hold
+                    if t not in self.watch and self.vcache.get(t):
+                        self.watch[t] = dict(v=self.vcache[t], sym=self.pos[t]["sym"], hist=[])
+
+    def _loop(self):
+        while True:
+            t0 = time.time()
+            try:
+                with self.lock:
+                    w = dict(self.watch)
+                b = balances(sorted({a for x in w.values() for a in x["v"]})) if w else {}
+                now = time.time()
+                with self.lock:
+                    for t, x in w.items():
+                        bt, st = b.get(x["v"][0]), b.get(x["v"][1])
+                        if not bt or not st:
+                            continue
+                        px = st / bt
+                        h = self.watch.get(t, x)["hist"]
+                        old = [e for e in h if now - e[0] >= 8]
+                        ref = old[-1] if old else None
+                        p = self.pos.get(t)
+                        if p:
+                            if p.get("pending"):                           # fill at this read
+                                p.update(entry=px, pending=False, t_in=now); continue
+                            mv = px / p["entry"] - 1
+                            drain = ref and st <= 0.75 * ref[2]
+                            how = "drain" if drain else "target" if mv >= DB_TP else "stop" if mv <= -DB_SL else "time" if now - p["t_in"] >= DB_MAX else None
+                            if how:
+                                net = 100 * ((1 + mv) * (1 - COST) ** 2 - 1)
+                                with open(DB_LOG, "a") as f:
+                                    f.write(json.dumps(dict(mint=t, sym=p["sym"], ts=int(p["t_in"]), secs=round(now - p["t_in"], 1), how=how,
+                                                            net=round(net, 2), dump=p["dump"], mode="PAPER", tag="STRATEGY")) + "\n")
+                                print(time.strftime("%H:%M:%S"), "DUMP-BOUNCE EXIT", p["sym"], how, "%+.1f%%" % net, flush=True)
+                                del self.pos[t]; self.cool[t] = now + 120
+                        elif ref and self.cool.get(t, 0) < now and bt >= (1 + DB_DUMP) * ref[1] and st >= DB_KEEP * ref[2] and px <= (1 - DB_DROP) * (ref[2] / ref[1]):
+                            self.pos[t] = dict(sym=x["sym"], pending=True, dump=round(bt / ref[1] - 1, 3))
+                            print(time.strftime("%H:%M:%S"), "DUMP-BOUNCE ENTRY", x["sym"], "pool tokens +%.0f%%" % (100 * (bt / ref[1] - 1)), flush=True)
+                        h.append((now, bt, st))
+                        while h and now - h[0][0] > 30:
+                            h.pop(0)
+                        if t in self.watch:
+                            self.watch[t]["hist"] = h
+            except Exception as e:
+                print("dump bounce error:", e, flush=True)
+            time.sleep(max(0.0, 1.0 - (time.time() - t0)))
+
+
+class Hooks:
+    """Fan the arena's hooks out to several watchers."""
+
+    def __init__(self, *hs):
+        self.hs = hs
+
+    def __getattr__(self, name):
+        def call(*a, **k):
+            for h in self.hs:
+                if hasattr(h, name):
+                    getattr(h, name)(*a, **k)
+        return call
+
+
+def db_report():
+    import numpy as np
+    rows = [json.loads(x) for x in open(DB_LOG)] if os.path.exists(DB_LOG) else []
+    if not rows:
+        print("DUMP BOUNCE: no trades yet"); return
+    v = np.array([r["net"] for r in rows]); t = v.mean() / (v.std(ddof=1) / len(v) ** 0.5) if len(v) > 1 and v.std() > 0 else 0
+    print("DUMP BOUNCE (paper): n=%d won %d avg %+.2f%%/trade t %+.2f | exits %s" % (len(v), (v > 0).sum(), v.mean(), t,
+          {h: sum(r["how"] == h for r in rows) for h in ("target", "stop", "time", "drain")}))
+
+
 if __name__ == "__main__":
     report()
+    db_report()

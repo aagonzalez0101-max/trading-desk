@@ -1,0 +1,55 @@
+# RUG DETECTOR PAPER TEST (RG-1, user 12/4: "build the rug detector"). pump_follow entries ($2 flat, wide universe) each shadowed on-chain
+# (pool vault balances ~1/s via the free public Solana RPC): dump / drain / fast-stop exits vs the plain exits on the same trades.
+# Also DB-1 DUMP BOUNCE (user 12/4): buy a coin right after a fast dump if the pool is still there; results/dump_bounce.jsonl.
+# Saves to GitHub EVERY HOUR. Restarts itself until results/meme_rug_STOP exists. PAPER ONLY.
+name: meme-rug
+run-name: "meme rug ${{ github.event_name }}"
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [".github/workflows/meme_rug.yml"]
+
+concurrency:
+  group: meme-rug
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  actions: write
+
+jobs:
+  rug:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+      - name: Sync to the latest main
+        run: git fetch origin main && git reset --hard origin/main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests numpy
+      - name: Detector loop, saved every hour
+        run: |
+          git config user.name "trading-desk-bot"
+          git config user.email "trading-desk-bot@users.noreply.github.com"
+          for h in 1 2 3 4 5; do
+            [ -f results/meme_rug_STOP ] && break
+            python -m strategies.meme_scalp run --minutes 55 --rugwatch || true
+            for f in results/rug_watch.jsonl results/rug_watch_arena.jsonl results/rug_offsets.json results/dump_bounce.jsonl; do [ -e "$f" ] && git add "$f"; done
+            if ! git diff --cached --quiet; then
+              git commit -q -m "rug detector hourly: $(date -u +'%Y-%m-%d %H:%M') UTC"
+              for i in 1 2 3 4 5; do git pull -q --rebase && git push -q && break; git rebase --abort 2>/dev/null; sleep 10; done
+            fi
+            python -m strategies.rug_watch || true
+          done
+      - name: Restart (until the STOP file exists)
+        if: ${{ !cancelled() }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git pull -q || true
+          if [ -f results/meme_rug_STOP ]; then echo "STOP"; exit 0; fi
+          gh workflow run meme_rug.yml --ref main
