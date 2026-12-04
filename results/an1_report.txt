@@ -1,0 +1,26 @@
+AN-1 SPY candle analogs, next day (% per trade)
+  first half : n=2472 net %-134.42 avg -0.0544 win 48% t -2.05
+  second half: n=2473 net %-19.60 avg -0.0079 win 48% t -0.34
+  all        : n=4945 net %-154.02 avg -0.0311 win 48% t -1.77  perm p=0.965  -> FAIL
+AN-1 QQQ candle analogs, next day (% per trade)
+  first half : n=2472 net %-33.23 avg -0.0134 win 50% t -0.49
+  second half: n=2473 net %+7.73 avg +0.0031 win 50% t +0.11
+  all        : n=4945 net %-25.50 avg -0.0052 win 50% t -0.26  perm p=0.615  -> FAIL
+AN-1 TLT candle analogs, next day (% per trade)
+  first half : n=2472 net %-50.08 avg -0.0203 win 49% t -1.04
+  second half: n=2473 net %-85.72 avg -0.0347 win 49% t -1.85
+  all        : n=4945 net %-135.79 avg -0.0275 win 49% t -2.03  perm p=0.976  -> FAIL
+AN-1 GLD candle analogs, next day (% per trade)
+  first half : n=2361 net %-56.75 avg -0.0240 win 48% t -0.95
+  second half: n=2362 net %-106.94 avg -0.0453 win 47% t -2.05
+  all        : n=4723 net %-163.68 avg -0.0347 win 48% t -2.06  perm p=0.980  -> FAIL
+AN-1 EURUSD=X candle analogs, next day (% per trade)
+  first half : n=2563 net %-26.69 avg -0.0104 win 48% t -0.59
+  second half: n=2563 net %-81.27 avg -0.0317 win 47% t -3.61
+  all        : n=5126 net %-107.96 avg -0.0211 win 47% t -2.14  perm p=0.986  -> FAIL
+AN-1 BTC-USD candle analogs, next day (% per trade)
+  first half : n=1819 net %+506.57 avg +0.2785 win 53% t +2.83
+  second half: n=1820 net %-41.51 avg -0.0228 win 47% t -0.37
+  all        : n=3639 net %+465.06 avg +0.1278 win 50% t +2.20  perm p=0.014  -> FAIL
+
+POOLED 6 markets: n=28323 avg -0.0043% t -0.44 | win 48.6%

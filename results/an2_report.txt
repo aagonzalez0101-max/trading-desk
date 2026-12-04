@@ -1,0 +1,20 @@
+  2a SPY       n= 105 avg -0.098% t -0.78 win 53%
+  2b SPY       n= 277 avg +0.023% t +0.44 win 52%
+  2a QQQ       n= 100 avg +0.204% t +1.58 win 62%
+  2b QQQ       n= 285 avg +0.066% t +1.05 win 57%
+  2a TLT       n=  46 avg -0.057% t -0.42 win 48%
+  2b TLT       n= 139 avg -0.106% t -1.46 win 43%
+  2a GLD       n=  54 avg +0.134% t +0.89 win 54%
+  2b GLD       n= 138 avg +0.047% t +0.45 win 51%
+  2a EURUSD=X  n=  31 avg +0.039% t +0.52 win 58%
+  2b EURUSD=X  n=  79 avg -0.117% t -1.76 win 44%
+  2a BTC-USD   n=  73 avg -0.263% t -0.60 win 48%
+  2b BTC-USD   n= 188 avg +0.524% t +1.82 win 54%
+AN-2a >=70% of analogs agree, pooled 6 markets (% per trade)
+  first half : n=204 net %+6.82 avg +0.0334 win 54% t +0.31
+  second half: n=205 net %-10.06 avg -0.0491 win 55% t -0.32
+  all        : n=409 net %-3.24 avg -0.0079 win 54% t -0.08  perm p=0.547  -> FAIL
+AN-2b >=65% agree AND with the 200-day trend, pooled 6 markets (% per trade)
+  first half : n=553 net %+21.95 avg +0.0397 win 50% t +0.45
+  second half: n=553 net %+84.20 avg +0.1523 win 54% t +2.22
+  all        : n=1106 net %+106.15 avg +0.0960 win 52% t +1.71  perm p=0.041  -> FAIL
