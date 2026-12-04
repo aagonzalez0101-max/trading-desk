@@ -1,0 +1,35 @@
+rules with n >= 60 in training: 12792
+training t >= 2: 217 (luck ~294) | t >= 3: 19 (luck ~17) | t >= 4: 0
+
+TOP 30 (training) judged ONCE on 2016-2026  [PASS = holdout t >= 2.9 and excess-over-any-day t >= 2]
+  LQD  LONG  dom-2  hold 1 above200  | train n=77 +0.155% t +3.67 | HOLDOUT n=86 +0.013% t +0.34 excess t +1.54 
+  XLV  LONG  dom+8  hold 5 always    | train n=95 +0.743% t +3.44 | HOLDOUT n=131 +0.095% t +0.47 excess t -0.39 
+  DBC  SHORT Mon    hold 5 vix<15    | train n=105 +0.597% t +3.41 | HOLDOUT n=179 -0.364% t -2.46 excess t -0.87 
+  QQQ  LONG  Thu    hold 5 gap>+2    | train n=180 +0.495% t +3.40 | HOLDOUT n=225 -0.137% t -0.72 excess t -1.19 
+  XLV  LONG  Mon    hold 5 gap>+2    | train n=165 +0.419% t +3.35 | HOLDOUT n=205 -0.111% t -0.76 excess t -0.11 
+  XLV  LONG  Fri    hold 5 gap>+2    | train n=176 +0.399% t +3.32 | HOLDOUT n=222 -0.189% t -1.30 excess t -0.60 
+  DBC  SHORT Fri    hold 5 vix<15    | train n=101 +0.607% t +3.28 | HOLDOUT n=192 -0.278% t -2.02 excess t -0.36 
+  QQQ  LONG  Fri    hold 5 gap>+2    | train n=176 +0.527% t +3.27 | HOLDOUT n=222 +0.078% t +0.43 excess t -0.15 
+  DBC  SHORT Tue    hold 5 vix<15    | train n=100 +0.565% t +3.26 | HOLDOUT n=197 -0.195% t -1.38 excess t +0.18 
+  XLV  LONG  Tue    hold 5 gap>+2    | train n=168 +0.383% t +3.26 | HOLDOUT n=226 +0.019% t +0.17 excess t +0.86 
+  LQD  LONG  dom-6  hold 5 above200  | train n=76 +0.330% t +3.25 | HOLDOUT n=84 +0.178% t +2.40 excess t +2.37 
+  EEM  SHORT Fri    hold 5 vix<15    | train n=101 +0.680% t +3.25 | HOLDOUT n=192 -0.125% t -0.82 excess t -0.14 
+  HYG  LONG  Tue    hold 3 gap>+2    | train n=168 +0.254% t +3.12 | HOLDOUT n=226 -0.015% t -0.36 excess t +1.10 
+  QQQ  LONG  Mon    hold 3 gap>+2    | train n=165 +0.339% t +3.08 | HOLDOUT n=205 -0.103% t -0.77 excess t -0.68 
+  TIP  LONG  dom-5  hold 5 above200  | train n=65 +0.304% t +3.05 | HOLDOUT n=95 +0.097% t +1.67 excess t +1.87 
+  XLP  LONG  Thu    hold 5 mtd>+2    | train n=111 +0.402% t +3.02 | HOLDOUT n=123 +0.116% t +0.54 excess t +0.20 
+  QQQ  LONG  Tue    hold 5 gap>+2    | train n=168 +0.441% t +3.01 | HOLDOUT n=226 +0.309% t +1.84 excess t +1.08 
+  XLV  LONG  dom+7  hold 5 always    | train n=95 +0.628% t +2.95 | HOLDOUT n=131 +0.205% t +1.04 excess t +0.16 
+  XLY  LONG  Wed    hold 3 mtd>+2    | train n=142 +0.484% t +2.94 | HOLDOUT n=178 +0.262% t +1.81 excess t +0.79 
+  TIP  LONG  dom-3  hold 3 above200  | train n=71 +0.240% t +2.94 | HOLDOUT n=92 -0.031% t -0.56 excess t -0.01 
+  XLY  LONG  Fri    hold 5 gap>+2    | train n=176 +0.510% t +2.92 | HOLDOUT n=222 -0.103% t -0.54 excess t -0.35 
+  IWM  LONG  Wed    hold 5 mtd>+2    | train n=150 +0.538% t +2.91 | HOLDOUT n=199 +0.063% t +0.31 excess t -0.15 
+  TLT  SHORT dom+2  hold 1 always    | train n=95 +0.279% t +2.91 | HOLDOUT n=132 -0.029% t -0.33 excess t +0.35 
+  QQQ  LONG  Mon    hold 5 gap>+2    | train n=165 +0.464% t +2.89 | HOLDOUT n=205 +0.212% t +1.23 excess t +0.55 
+  QQQ  LONG  Wed    hold 3 gap>+2    | train n=178 +0.375% t +2.89 | HOLDOUT n=223 +0.012% t +0.08 excess t +0.10 
+  XLV  LONG  Thu    hold 5 gap>+2    | train n=180 +0.370% t +2.88 | HOLDOUT n=225 -0.226% t -1.47 excess t -0.80 
+  XLP  LONG  dom+7  hold 5 always    | train n=95 +0.512% t +2.87 | HOLDOUT n=131 +0.382% t +2.54 excess t +1.69 
+  XLY  LONG  Mon    hold 1 mtd<-2    | train n=73 +0.764% t +2.85 | HOLDOUT n=125 +0.400% t +2.44 excess t +2.03 
+  QQQ  LONG  Wed    hold 5 gap>+2    | train n=178 +0.428% t +2.82 | HOLDOUT n=223 +0.086% t +0.47 excess t -0.11 
+  XLY  LONG  Wed    hold 1 mtd>+2    | train n=142 +0.330% t +2.82 | HOLDOUT n=178 +0.047% t +0.58 excess t +0.20 
+top 30 positive in holdout: 17 of 30 (luck ~15)
