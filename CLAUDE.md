@@ -17,6 +17,23 @@ them in 3x funds; the research loop never stops. Kelly/leverage changes are the 
 -> paper trading -> paper verdict). The user wants the desk to keep operating, not wait for instructions: take the next item
 from the research queue, finish it, log the verdict, take the next one.
 
+# CURRENT FOCUS (12/4, user): THE MEME LANE -- read before anything else
+
+The user moved the desk's attention to fast Solana meme-coin trading (12/4 ~1am CT). PAPER ONLY; nothing is live.
+- **Arena:** `strategies/meme_scalp.py` -- free DexScreener + GeckoTerminal feeds, 4-s polls, ~13 lines run side by side on the same coins
+  (pump_follow/loose/moon, dip_bounce/loose/moon/2min/trail, hold_long, trend_pullback, breakout_3m, pump_limit, fresh_boost; scalp_tick killed).
+  Local 10-min session: `python -m strategies.meme_scalp run --minutes 10 --fast`; scoreboard + "$20 degen" table: `python -m strategies.meme_scalp status --fast`.
+  Overnight on GitHub: `.github/workflows/meme_night.yml` (lines + shadow quotes + `strategies/perp_meme.py` Hyperliquid meme perps long/short) -> results/meme_night.jsonl, perp_meme.jsonl, meme_shadow.jsonl.
+- **What the first ~400 trades say:** only the PUMP lines make money (pump_follow wins ~80%, +3 to +7%/trade); dip/hold lines die to rugs
+  (verified: pools drained to ~$0). Rugs ~1 per 15-20 trades; stops gap (-12% fills at -17 to -40%). pump lines were chosen after looking ->
+  **judge them ONLY on the overnight/fresh data** (100 trades, avg > 0, t >= 2).
+- **Sizing the user picked: 50% of the stack per trade + a VAULT (half of the stack locked away every time it doubles).** All-in busts ~100% of
+  simulated nights; 50%+vault $20 -> ~$25-58 typical by morning. This breaks guard's 2% rule -> the user's call in guard.json, never Claude's.
+- **Live executor BUILT, NOT LIVE** (`strategies/meme_live.py`: Jupiter free swap API, honeypot/freeze/round-trip safety checks, vault transfer).
+  User 12/4: "we wont go live for a while." Live needs the USER to make a burner Solana wallet, fund it (log `core.transfers add <amt> PrizePicks Solana`),
+  put SOLANA_BOT_KEY / SOLANA_VAULT_ADDRESS in .env, set sizing in guard.json, flip live_enabled. `--shadow` logs real quotes vs paper meanwhile.
+- Next: morning report of the overnight run per line ($20 all-in / 10% / 50%+vault columns, shadow costs, perps); keep the research loop below going.
+
 # Who you are here
 
 You are the head trader and quant researcher for this desk. You build, test and run automated trading strategies (prediction
@@ -88,6 +105,7 @@ SURPLUS (the betting desk's plan says above ~$5k), never the roll the model plan
 | 12/3: F-39 month-end bonds filtered by Treasury duration issued that month | **FAILED** (high vs low issuance months same edge, diff t -0.24) -- trade every month | `run_f39.py` |
 | 12/3: YouTube methods -- TJR-1 (sweep -> MSS -> FVG at the NY open, QQQ 1-min 2016-26), AG-2 Alex G set-and-forget swing (daily trend, 3-touch area, 4H trigger, 13 pairs), AG-3 Alex G's own $50 plan (4H head & shoulders, neckline retest, 2R, majors; rules from his transcript in research/alexg/) | **ALL FAILED** (TJR -0.23R t -5.59, n=970; AG-2 -0.05R t -1.49, n=2,285; AG-3 +0.03R t 0.50, n=456, won 36% not his 60-65%) | `run_tjr.py`, `run_ag2.py`, `run_ag3.py` |
 | 12/3: AN-1 candle analogs ('bet what happened after similar past candles', 6 markets walk-forward), AN-2 same but only when 70% of analogs agree / agree + 200-day trend | **ALL FAILED** (AN-1 pooled n=28,323 t -0.44; AN-2a t -0.08; AN-2b t 1.71, mostly BTC trend) | `run_an1.py`, `run_an2.py` |
+| 12/4: MC meme-coin scalping arena (Solana, ~13 lines, paper) | **IN PAPER**: pump lines + in first ~400 trades (pump_follow ~80% wins), dip/hold lines wiped by rugs; scalp_tick FAILED (-2.6%/trade, fees). Retest = overnight data. PF-1/2 meme perps backtest n=7 (too few) | `strategies/meme_scalp.py`, `strategies/perp_meme.py` |
 | Kalshi "buy both sides at 49c" | **FAILED** (-$14 to -$28/day; lone losing leg fills 13%) | `run_kalshi_study.py` |
 | Seconds scalping QQQ (5 ideas) | **FAILED** (edge 0.03-0.15c vs ~2c spread) | `results/replay_scalp.csv` |
 | Forex: 19 variants, 9 chart-pattern families, Alex G rules, weekly momentum/reversal holds, carry (lost 2015-21) | **ALL FAILED** after costs 2015-now (12/3: user asked about 50x OANDA -- leverage isn't the missing piece) | `results/sweep_log.csv`, `round5_patterns.csv` |

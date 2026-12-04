@@ -38,7 +38,7 @@ LINES = {"hold_long": (1.00, 0.35, 1800),      # dip entry, hold up to 30 min, w
          "trend_pullback": (0.20, 0.12, 300),  # 'the graph before': coin up 50%+ this hour, now down 10%+ in 5 min -> buy the dip in the run
          "breakout_3m": (0.20, 0.10, 300)}     # 'the graph before': price clears its own 3-min high, 5m up 5%+, buyers ahead
 LIMIT = {"pump_limit": (0.25, 0.12, 300)}   # MC-12: pump_follow signal -> paper buy 5% below, 2 min to fill, exits from the fill
-SKIP = {"So11111111111111111111111111111111111111112", "EPjFWdd5AufqSSqxM8RnHHK9hCBjQbVVdaqtUcmPRyZnvC", "Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB"}
+SKIP = {"So11111111111111111111111111111111111111112", "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v", "Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB"}
 
 
 def get(path):
@@ -61,7 +61,8 @@ def num(x, d=0.0):
 
 
 class Arena:
-    def __init__(self):
+    def __init__(self, ex=None):
+        self.ex = ex           # strategies.meme_live.Executor (shadow quotes / live swaps) or None
         self.watch = {}        # token -> {"added": ts, "boost": bool, "peak_liq": x, "last_seen": ts}
         self.open = {}         # (rule, token) -> position
         self.cool = {}         # (rule, token) -> ts allowed again
@@ -163,6 +164,8 @@ class Arena:
         with open(LOG, "a") as f:
             f.write(json.dumps(row) + "\n")
         self.cool[key] = now + COOLDOWN
+        if self.ex:
+            self.ex.on_exit(key, px, how)
         print(time.strftime("%H:%M:%S"), "EXIT ", key[0], p["sym"], how, "%+.1f%%" % row["net_pct"], flush=True)
 
     def step(self, now):
@@ -189,6 +192,8 @@ class Arena:
             if q and q["px"] > 0 and q["jump"] is not None and abs(q["jump"]) <= 0.40 and q["px"] <= o["limit"]:
                 c = COST + SIZE / max(q["liq"], 1)                            # traded through the limit -> filled AT the limit
                 self.open[key] = dict(ts=int(now), entry=o["limit"], liq=q["liq"], sym=o["sym"], entry_cost=c, exit_cost=c)
+                if self.ex:
+                    self.ex.on_entry(key, o["limit"], o["sym"])
                 del self.pending[key]
                 print(time.strftime("%H:%M:%S"), "FILL ", key[0], o["sym"], "limit %.8g" % o["limit"], flush=True)
         for key, p in list(self.open.items()):                                # exits first
@@ -230,6 +235,8 @@ class Arena:
                 self.open[key] = dict(ts=int(now), entry=q["px"], liq=q["liq"], sym=q["sym"], entry_cost=c, exit_cost=c)
                 if rule in ("fresh_boost", "boost_moon") and all((r, t) in self.open for r in RULES if "boost" in r):
                     self.watch[t]["boost"] = False
+                if self.ex:
+                    self.ex.on_entry(key, q["px"], q["sym"])
                 print(time.strftime("%H:%M:%S"), "ENTRY", rule, q["sym"], "px %.8g liq $%.0f 5m %+.0f%%" % (q["px"], q["liq"], 100 * q["ch5"]), flush=True)
 
     def run(self, minutes):
@@ -301,5 +308,9 @@ if __name__ == "__main__":
     if "--log" in a:                             # separate file per runner (GitHub overnight vs local sessions)
         LOG = os.path.join(HERE, "results", a[a.index("--log") + 1])
     if a and a[0] == "run":
-        Arena().run(float(a[a.index("--minutes") + 1]) if "--minutes" in a else 330)
+        ex = None
+        if "--shadow" in a or "--live" in a:     # real Jupiter quotes for the pump lines (shadow) / real swaps (live, user-gated)
+            from strategies.meme_live import Executor
+            ex = Executor(rules=("pump_follow", "pump_loose", "pump_limit"), live="--live" in a)
+        Arena(ex).run(float(a[a.index("--minutes") + 1]) if "--minutes" in a else 330)
     status()

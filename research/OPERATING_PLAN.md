@@ -6,6 +6,10 @@ logged, graded, reported. Real money is NOT part of this plan; the user decides 
 
 **Cloud research agent (11/22):** a daily claude.ai routine (7am CT, https://claude.ai/code/routines/trig_01LeR5Rz1ieGchg2dwRggPHW) runs this loop and logs to `results/RESEARCH_LOG.md`.
 
+**12/4 CURRENT FOCUS -- MEME LANE (user):** fast Solana meme-coin paper arena (`strategies/meme_scalp.py`, overnight `meme_night.yml`),
+50%-per-trade + vault sizing plan, live executor built but NOT live (`strategies/meme_live.py`). Details + rules: CLAUDE.md "CURRENT FOCUS".
+First job each session while this is the focus: report the overnight lines (`python -m strategies.meme_scalp status --fast --log meme_night.jsonl`).
+
 ## The loop (repeat until a strategy is paper-trading and passing, then keep the loop going for the next one)
 
 **Stage 0 -- Start of session (5 min)**

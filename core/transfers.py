@@ -11,7 +11,7 @@ CT = __import__("zoneinfo").ZoneInfo("America/Chicago")
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 F = os.path.join(ROOT, "results", "transfers.jsonl")
 ROAD = os.path.join(os.path.dirname(ROOT), "sports betting", "road.json")
-VENUES = ("PrizePicks", "Kalshi", "Polymarket", "Alpaca", "Bank")
+VENUES = ("PrizePicks", "Kalshi", "Polymarket", "Alpaca", "Solana", "Bank")   # 12/4: Solana = the meme bot wallet
 
 
 def rows():
@@ -35,7 +35,7 @@ def add(amount, src, dst, note=""):
             json.dump(rd, open(ROAD, "w"), indent=1)
         except Exception as e:
             print("could not mirror to road.json:", e)
-    if dst in ("Kalshi", "Polymarket", "Alpaca"):                       # raise the trading guard's live bankroll
+    if dst in ("Kalshi", "Polymarket", "Alpaca", "Solana"):                     # raise the trading guard's live bankroll
         from core import guard
         c = guard.cfg(); c["bankroll"] = round(float(c["bankroll"]) + r["amount"], 2)
         json.dump(c, open(guard.CFG, "w"), indent=1)
