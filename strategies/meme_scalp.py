@@ -37,6 +37,7 @@ LINES = {"hold_long": (1.00, 0.35, 1800),      # dip entry, hold up to 30 min, w
          "dip_trail": (5.00, 0.12, 600),       # dip entry, no fixed target: once +15%, sell on a 10% pullback from the peak
          "trend_pullback": (0.20, 0.12, 300),  # 'the graph before': coin up 50%+ this hour, now down 10%+ in 5 min -> buy the dip in the run
          "breakout_3m": (0.20, 0.10, 300)}     # 'the graph before': price clears its own 3-min high, 5m up 5%+, buyers ahead
+LIMIT = {"pump_limit": (0.25, 0.12, 300)}   # MC-12: pump_follow signal -> paper buy 5% below, 2 min to fill, exits from the fill
 SKIP = {"So11111111111111111111111111111111111111112", "EPjFWdd5AufqSSqxM8RnHHK9hCBjQbVVdaqtUcmPRyZnvC", "Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB"}
 
 
@@ -69,6 +70,7 @@ class Arena:
         self.last_snap = {}
         self.hist = {}         # token -> [(ts, px)] last 10 min of our own polls
         self.entries_on = True
+        self.pending = {}      # (rule, token) -> {"limit": px, "until": ts, "sym": s}
 
     def discover(self, now):
         first = not self.seen_boosts
@@ -121,7 +123,7 @@ class Arena:
         return out
 
     def signal(self, rule, t, q, now):
-        rule = MOON[rule][0] if rule in MOON else rule
+        rule = MOON[rule][0] if rule in MOON else ("pump_follow" if rule in LIMIT else rule)
         w = self.watch[t]
         if q["px"] <= 0:
             return False
@@ -180,6 +182,15 @@ class Arena:
                 os.makedirs(SNAP, exist_ok=True)
                 with gzip.open(os.path.join(SNAP, datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%d") + ".jsonl.gz"), "at") as f:
                     f.write(json.dumps(dict(ts=int(now), t=t, **{k: q[k] for k in ("px", "liq", "ch5", "buys", "sells", "vol5")})) + "\n")
+        for key, o in list(self.pending.items()):                             # resting paper limit buys
+            q = qs.get(key[1])
+            if now > o["until"]:
+                del self.pending[key]; continue
+            if q and q["px"] > 0 and q["jump"] is not None and abs(q["jump"]) <= 0.40 and q["px"] <= o["limit"]:
+                c = COST + SIZE / max(q["liq"], 1)                            # traded through the limit -> filled AT the limit
+                self.open[key] = dict(ts=int(now), entry=o["limit"], liq=q["liq"], sym=o["sym"], entry_cost=c, exit_cost=c)
+                del self.pending[key]
+                print(time.strftime("%H:%M:%S"), "FILL ", key[0], o["sym"], "limit %.8g" % o["limit"], flush=True)
         for key, p in list(self.open.items()):                                # exits first
             tp, sl, mx = RULES[key[0]]; q = qs.get(key[1])
             if q is not None and q["jump"] is not None and abs(q["jump"]) > 0.40 and q["liq"] >= 0.3 * p["liq"]:
@@ -209,7 +220,11 @@ class Arena:
                 continue                                                      # need a prior poll, and no glitchy one-poll jump
             for rule in RULES:
                 key = (rule, t)
-                if key in self.open or self.cool.get(key, 0) > now or not self.signal(rule, t, q, now):
+                if key in self.open or key in self.pending or self.cool.get(key, 0) > now or not self.signal(rule, t, q, now):
+                    continue
+                if rule in LIMIT:
+                    self.pending[key] = dict(limit=0.95 * q["px"], until=now + 120, sym=q["sym"])
+                    self.cool[key] = now + 120
                     continue
                 c = COST + SIZE / max(q["liq"], 1)
                 self.open[key] = dict(ts=int(now), entry=q["px"], liq=q["liq"], sym=q["sym"], entry_cost=c, exit_cost=c)
@@ -253,15 +268,18 @@ def status():
             if r["entry_ts"] >= free:                                     # one trade at a time: the whole roll is in it
                 b *= 1 + r["net_pct"] / 100; free = r["exit_ts"]; k += 1
         print("  what-if ALL-IN, one trade at a time (%d of %d trades fit): $%.0f -> $%.2f" % (k, len(rows), BANK, b))
-        print("  DEGEN $20 per line (whole stack in each trade, one at a time, rugs = -100%):")
+        print("  DEGEN $20 per line: ALL-IN one trade at a time | 10% of the stack on every trade (rugs = -100% of that trade):")
         for rule in RULES:
             v = sorted([r for r in rows if r["rule"] == rule], key=lambda r: (r["entry_ts"], r["exit_ts"]))
             b, free, k = 20.0, 0, 0
             for r in v:
                 if r["entry_ts"] >= free:
                     b *= 1 + r["net_pct"] / 100; free = r["exit_ts"]; k += 1
+            b10 = 20.0
+            for r in sorted(v, key=lambda r: r["exit_ts"]):
+                b10 *= 1 + 0.10 * r["net_pct"] / 100
             if v:
-                print("    %-15s %3d trades -> $%.2f" % (rule, k, b))
+                print("    %-15s all-in %3d trades -> $%7.2f | 10%%/trade %3d trades -> $%6.2f" % (rule, k, b, len(v), b10))
 
 
 if __name__ == "__main__":
@@ -272,9 +290,9 @@ if __name__ == "__main__":
         BANK, SIZE, POLL, MAXHOLD, COOLDOWN = 100.0, 2.0, 3, 300, 60
         RULES.update({k: v[1:] for k, v in MOON.items()}); RULES.update(LOOSE)
         WIDE, WATCH_SECS, POLL = True, 3600, 4
+        RULES.update(LINES); RULES.update(LIMIT)
     if "--log" in a:                             # separate file per runner (GitHub overnight vs local sessions)
         LOG = os.path.join(HERE, "results", a[a.index("--log") + 1])
-        RULES.update(LINES)
     if a and a[0] == "run":
         Arena().run(float(a[a.index("--minutes") + 1]) if "--minutes" in a else 330)
     status()
