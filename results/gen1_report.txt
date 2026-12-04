@@ -1,0 +1,29 @@
+rules generated with n >= 60 in training: 2304
+training t >= 2: 59 (luck alone ~52); t >= 3: 4
+
+TOP 20 from training, judged ONCE on 2016-2026 holdout (pass = holdout t >= 2.6 and avg > 0):
+  GLD  SHORT day +2 hold 1 above200  | train n=82 avg +0.306% t +3.76 | HOLDOUT n=96 avg -0.021% t -0.21 
+  TLT  LONG  day -6 hold 5 always    | train n=124 avg +0.234% t +3.08 | HOLDOUT n=131 avg +0.215% t +2.71 <-- PASS
+  EFA  LONG  day -4 hold 3 above200  | train n=84 avg +0.164% t +3.07 | HOLDOUT n=96 avg +0.120% t +2.13 
+  SPY  LONG  day -5 hold 5 always    | train n=124 avg +1.122% t +2.94 | HOLDOUT n=131 avg +0.392% t +2.08 
+  EFA  LONG  day -6 hold 5 always    | train n=124 avg +0.204% t +2.89 | HOLDOUT n=131 avg +0.216% t +3.38 <-- PASS
+  SPY  LONG  day -4 hold 5 above200  | train n=96 avg +0.833% t +2.89 | HOLDOUT n=107 avg -0.012% t -0.05 
+  GLD  LONG  day -6 hold 5 always    | train n=124 avg +0.412% t +2.86 | HOLDOUT n=131 avg +0.330% t +2.34 
+  GLD  LONG  day -2 hold 1 above200  | train n=81 avg +0.292% t +2.77 | HOLDOUT n=96 avg +0.036% t +0.44 
+  GLD  LONG  day -4 hold 3 always    | train n=124 avg +0.361% t +2.75 | HOLDOUT n=131 avg +0.235% t +2.17 
+  TLT  LONG  day -3 hold 3 above200  | train n=80 avg +0.190% t +2.74 | HOLDOUT n=63 avg -0.012% t -0.15 
+  TLT  LONG  day -5 hold 5 above200  | train n=78 avg +0.286% t +2.72 | HOLDOUT n=62 avg +0.127% t +1.25 
+  GLD  LONG  day -3 hold 3 above200  | train n=79 avg +0.487% t +2.60 | HOLDOUT n=96 avg +0.110% t +0.72 
+  QQQ  LONG  day -5 hold 5 always    | train n=124 avg +0.678% t +2.48 | HOLDOUT n=131 avg +0.155% t +1.01 
+  XLE  LONG  day +8 hold 1 above200  | train n=80 avg +0.316% t +2.44 | HOLDOUT n=83 avg -0.057% t -0.33 
+  GLD  LONG  day -5 hold 5 above200  | train n=81 avg +0.486% t +2.42 | HOLDOUT n=96 avg +0.245% t +1.25 
+  SPY  LONG  day -2 hold 3 above200  | train n=96 avg +0.559% t +2.40 | HOLDOUT n=108 avg +0.086% t +0.47 
+  IWM  LONG  day -7 hold 3 always    | train n=124 avg +0.449% t +2.37 | HOLDOUT n=131 avg -0.126% t -0.93 
+  SPY  LONG  day -1 hold 1 above200  | train n=97 avg +0.413% t +2.36 | HOLDOUT n=107 avg +0.290% t +2.71 <-- PASS
+  LQD  LONG  day -5 hold 3 above200  | train n=96 avg +0.356% t +2.36 | HOLDOUT n=83 avg +0.191% t +1.19 
+  EFA  LONG  day -3 hold 3 always    | train n=124 avg +0.157% t +2.30 | HOLDOUT n=130 avg +0.057% t +0.85 
+top 20 positive in holdout: 15 of 20 (luck ~10)
+DRIFT CHECK (holdout 2016-2026): rule avg vs every-day hold of the same length/condition
+  TLT day -6 hold 5 always: rule +0.215% vs any-day +0.000% -> excess +0.215% t +2.59
+  EFA day -6 hold 5 always: rule +0.216% vs any-day -0.038% -> excess +0.254% t +3.85
+  SPY day -1 hold 1 above200: rule +0.290% vs any-day -0.032% -> excess +0.322% t +2.94

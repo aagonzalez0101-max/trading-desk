@@ -12,6 +12,7 @@ For the user and the betting-desk session. All paper (fake money, Alpaca paper a
 | 4b | **EEM-TLT daily fade in 3x funds (cash form)** -- same signal; EEM led up -> buy EDZ + TMF, down -> EDC + TMV | $10k | $400/leg | ~35/yr | any day it triggers | 2016-26 n=379 +1.20%/$/leg t 2.92; worst -23.9% |
 | 4 | **EEM-vs-TLT daily fade** -- at 3:45pm ET, if emerging stocks and long Treasuries split by >2% today, bet on it reversing, exit 2 days later | $10k | $1,000/side (IEMG/SCHQ) | ~38/yr | any day it triggers (live since 12/2) | 2016-26 n=379 +0.41%/trade t 2.93 -- **UNCONFIRMED: the same rule fails on 8 other markets; treat as a coin that paper must prove** |
 | 5 | **Bond month-end index buying** -- hold LQD / AGG / TIP / SCHR / TMF (3x long Treasuries) over the last 3 trading days of each month | $10k | $1,000 each | 12/yr each | Mon 12/28 -> Thu 12/31 | LQD t 3.53, AGG t 4.49, TIP t 4.09 (2002-26); **mechanism confirmed on 1962-2026 Treasury yields: absent before bond indexing, present since 1986 (t 3.65 out-of-sample) -- the best-supported strategy here** |
+| 6 | **Turn-of-month stocks (GEN-1 strategy factory)** -- EFA long the last 5 trading days of each month; UPRO (3x S&P) from the month's last close to the next month's first close when SPY is above its 200-day average | $10k | $1,000 each | 12/yr each | EFA Wed 12/23 -> 12/31; UPRO Thu 12/31 -> Mon 1/4 | picked on 2005-15, judged once on 2016-26: EFA +0.25%/trade over drift t 3.85; SPY +0.32% t 2.94 |
 
 Also running (data, not trading): news-speed collector (Pinnacle vs Kalshi/Polymarket, test ~12/13-15), in-game collector (Kalshi game
 prices + ESPN live score, test ~12/16+), Polymarket props scanner (forward paper; failed as a strategy, kept collecting), 1-min futures
@@ -27,6 +28,7 @@ archive + ETH US-open short paper (futures lane, nightly).
 | Pension 3x (US + EM, cash-account form) | $400/leg | ~$90/yr + ~$95/yr |
 | EEM-TLT fade 3x | $400/leg | ~$170/yr |
 | Pre-FOMC drift (UPRO) | $1k | ~$45/yr |
+| Turn-of-month EFA + UPRO | $1k each | ~$30/yr + ~$115/yr |
 | **Total** | **~$20k deployed** | **~$1,100/yr (~$90/month)** |
 To reach $1,000/month at these rates the sizes would need to be ~11x (~$100k risk parity + scaled sleeves) -- the same ~$100k the
 Phase 2 math showed on 11/22. These edges are steady but small; the $1k/month in the near term still has to come from the betting desk.

@@ -15,20 +15,40 @@ STATE = os.path.join(ROOT, "results", "lqd_month_end_state.json")
 # 12/2: AGG and TIP passed too (F-16b, t 4.49 / 4.09) -> one sleeve per ETF, same rule
 SLEEVES = [("lqd_month_end@10k", "LQD", 1000.0), ("agg_month_end@10k", "AGG", 1000.0), ("tip_month_end@10k", "TIP", 1000.0),
            ("schr_month_end@10k", "SCHR", 1000.0),
-           ("tmf_month_end@10k", "TMF", 1000.0)]                         # 12/3 F-32: 3x long Treasuries, +0.94%/month-end t 3.51 (volatile)                       # 12/2 F-23: Treasuries pass too (SCHR t 3.85)
+           ("tmf_month_end@10k", "TMF", 1000.0),
+           # 12/3 GEN-1 strategy factory (picked on 2005-15, passed once on 2016-26, beats the drift baseline):
+           ("efa_month_end@10k", "EFA", 1000.0, -6, "last", None),          # last 5 days of the month, excess +0.25%/trade t 3.85
+           ("spy_tom_3x@10k", "UPRO", 1000.0, -1, "next1", "spy_above200")]  # last close -> first close of next month, SPY > 200d; 3x                         # 12/3 F-32: 3x long Treasuries, +0.94%/month-end t 3.51 (volatile)                       # 12/2 F-23: Treasuries pass too (SCHR t 3.85)
 
 
 def run(status=False):
     api = Paper("10k"); today = datetime.datetime.now(ET).date()
     allst = json.load(open(STATE)) if os.path.exists(STATE) else {}
-    for NAME, SYM, SIZE in SLEEVES:
+    for sl in SLEEVES:
+        NAME, SYM, SIZE = sl[:3]; ENT, EXIT, COND = sl[3:] if len(sl) == 6 else (-4, "last", None)
         s = allst.setdefault(NAME, {"open": None, "history": []})
-        one(api, today, s, NAME, SYM, SIZE, status)
+        one(api, today, s, NAME, SYM, SIZE, status, ENT, EXIT, COND)
     if not status:
         json.dump(allst, open(STATE, "w"), indent=1)
 
 
-def one(api, today, s, NAME, SYM, SIZE, status):
+def cond_ok(api, COND, today):
+    if COND is None:
+        return True, ""
+    if COND == "spy_above200":                              # SPY's PRIOR close vs its 200-day average (as backtested)
+        b = api.daily_bars(["SPY"], today - datetime.timedelta(days=320), (today - datetime.timedelta(days=1)).isoformat() + "T23:59:00Z")["SPY"]
+        b = [x for x in b if str(x[0])[:10] < today.isoformat()][-200:]
+        sma = sum(x[1] for x in b) / len(b); last = b[-1][1]
+        return last > sma, "SPY prior close %.2f vs 200-day avg %.2f" % (last, sma)
+    return False, "unknown condition " + COND
+
+
+def next_day(api, d):
+    cal = api.calendar(d + datetime.timedelta(days=1), d + datetime.timedelta(days=10))
+    return datetime.date.fromisoformat(cal[0]["date"])
+
+
+def one(api, today, s, NAME, SYM, SIZE, status, ENT=-4, EXIT="last", COND=None):
     o = s.get("open")
     if o and not status:                                 # record fills
         for k in ("entry", "exit"):
@@ -41,17 +61,21 @@ def one(api, today, s, NAME, SYM, SIZE, status):
         if isinstance(o.get("entry_px"), float) and isinstance(o.get("exit_px"), float):
             net = o["qty"] * (o["exit_px"] - o["entry_px"])
             with ledger.using(ledger.PHASE2):
-                ledger.close_trade(o["tid"], exit=o["exit_px"], net=net, note="LQD %d @ %.2f -> %.2f" % (o["qty"], o["entry_px"], o["exit_px"]))
+                ledger.close_trade(o["tid"], exit=o["exit_px"], net=net, note="%s %d @ %.2f -> %.2f" % (SYM, o["qty"], o["entry_px"], o["exit_px"]))
             s["history"].append(o); s["open"] = o = None
             notify("EXIT", "%s month-end (paper): closed, net $%+.2f" % (SYM, net))
     days, _ = month_days(api, today)
     if today not in days:
         print("%s month-end: not a trading day" % SYM)
     else:
-        entry_day, exit_day = days[-4], days[-1]
+        entry_day = days[ENT]
+        exit_day = days[-1] if EXIT == "last" else next_day(api, days[-1])
         print("%s month-end: today %s | buy %s, sell %s | open: %s" % (SYM, today, entry_day, exit_day, bool(o)))
         if not status:
             if today == entry_day and not o:
+                c_ok, c_why = cond_ok(api, COND, today)
+                if not c_ok:
+                    print("%s: condition not met (%s) -- no trade" % (NAME, c_why)); s["history"].append(dict(skipped=today.isoformat(), why=c_why)); return
                 ok, why = guard.allow("PAPER", SIZE, strategy=NAME)
                 if ok:
                     px = api.last_price(SYM); q = int(SIZE // px); r = send(api, SYM, "buy", q)

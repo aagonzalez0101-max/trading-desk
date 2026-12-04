@@ -1,0 +1,3 @@
+F-40 (1986-2002, never seen): BIG months n=105 avg +0.260% t +3.01 | CALM n=95 avg +0.300% t +3.81 | BIG-CALM -0.040% t -0.34
+F-41 SPY/TLT: QUARTER-END n=66 avg +0.083% t +0.25 | other months n=141 avg +0.716% t +2.43 | diff -0.633% t -1.42
+F-41 EEM/TLT: QUARTER-END n=79 avg +0.060% t +0.19 | other months n=148 avg +1.199% t +3.15 | diff -1.139% t -2.31
