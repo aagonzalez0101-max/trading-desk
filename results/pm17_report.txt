@@ -1,0 +1,9 @@
+graded single-stat NBA legs: 44
+kalshi NBA prop markets in window: 21953 | sample: Rudy Gobert: 20+ 19.5
+matched to a Kalshi market at the same line: 15
+priced trades: 15
+PM-17 model legs on Kalshi ($ per 1 contract)
+  first half : n=7 net $+0.27 avg +0.0382 win 57% t +0.19
+  second half: n=8 net $+0.24 avg +0.0304 win 62% t +0.17
+  all        : n=15 net $+0.51 avg +0.0341 win 60% t +0.27  perm p=0.392  -> FAIL
+  hit 60.0% vs avg price paid 53.9c (+fee+slip 56.6c); model said 60.8%
