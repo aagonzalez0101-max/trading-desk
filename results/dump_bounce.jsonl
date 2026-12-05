@@ -85,3 +85,6 @@
 {"mint": "3qLgfmhk3LmHZMVRETdNa49ScdotHbCVoNCVH1G3C7yH", "sym": "P=NIS", "ts": 1796453685, "secs": 2.0, "how": "stop", "net": -12.43, "dump": 0.116, "mode": "PAPER", "tag": "STRATEGY"}
 {"mint": "DiuqGHDN5A8ov2XMEHzCZv7UXUtUGL7PUN7YgbWFpump", "sym": "PQSB", "ts": 1796453748, "secs": 59.0, "how": "target", "net": 8.01, "dump": 0.11, "mode": "PAPER", "tag": "STRATEGY"}
 {"mint": "3DynFDH8RisX4mSje2Vzxoz9Fmz9FxdUU8XkbEWCkwbt", "sym": "KINDELIA", "ts": 1796454139, "secs": 160.0, "how": "target", "net": 7.31, "dump": 0.103, "mode": "PAPER", "tag": "STRATEGY"}
+{"mint": "DCgFwoVGQjDLHYvbwUSNar1t31RJMLk6RLzuHFW9pump", "sym": "QAURA", "ts": 1796455183, "secs": 180.0, "how": "time", "net": -1.51, "dump": 0.101, "mode": "PAPER", "tag": "STRATEGY"}
+{"mint": "6a4cD4t73q5duGAznCzR7pG2ucFPzFFQkzH28G2e6Vz8", "sym": "HOPE", "ts": 1796457325, "secs": 27.0, "how": "stop", "net": -12.59, "dump": 0.103, "mode": "PAPER", "tag": "STRATEGY"}
+{"mint": "6a4cD4t73q5duGAznCzR7pG2ucFPzFFQkzH28G2e6Vz8", "sym": "HOPE", "ts": 1796457506, "secs": 13.0, "how": "stop", "net": -15.24, "dump": 0.111, "mode": "PAPER", "tag": "STRATEGY"}
