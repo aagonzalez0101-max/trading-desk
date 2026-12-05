@@ -52,3 +52,25 @@
 {"mint": "CASHx9KJUStyftLFWGvEVf59SGeG9sh5FfcnZMVPCASH", "sym": "CASH", "ts": 1796439322, "secs": 29.0, "how": "stop", "net": -15.53, "dump": 0.151, "mode": "PAPER", "tag": "STRATEGY"}
 {"mint": "CASHx9KJUStyftLFWGvEVf59SGeG9sh5FfcnZMVPCASH", "sym": "CASH", "ts": 1796439696, "secs": 34.0, "how": "stop", "net": -19.08, "dump": 0.164, "mode": "PAPER", "tag": "STRATEGY"}
 {"mint": "572jdVsax5m14p3Y3MpPPBTBFMsUPfbYGv4L3R5ppump", "sym": "Potatude", "ts": 1796439737, "secs": 19.0, "how": "target", "net": 8.93, "dump": 0.103, "mode": "PAPER", "tag": "STRATEGY"}
+{"mint": "DCgFwoVGQjDLHYvbwUSNar1t31RJMLk6RLzuHFW9pump", "sym": "QAURA", "ts": 1796440430, "secs": 20.0, "how": "stop", "net": -13.63, "dump": 0.147, "mode": "PAPER", "tag": "STRATEGY"}
+{"mint": "P9RUpqaJiWdNbev9u7dHhajxtWFuqdLfg8vc7kmpump", "sym": "QESUS", "ts": 1796440546, "secs": 5.0, "how": "stop", "net": -19.81, "dump": 0.104, "mode": "PAPER", "tag": "STRATEGY"}
+{"mint": "P9RUpqaJiWdNbev9u7dHhajxtWFuqdLfg8vc7kmpump", "sym": "QESUS", "ts": 1796440756, "secs": 50.0, "how": "stop", "net": -14.0, "dump": 0.109, "mode": "PAPER", "tag": "STRATEGY"}
+{"mint": "572jdVsax5m14p3Y3MpPPBTBFMsUPfbYGv4L3R5ppump", "sym": "Potatude", "ts": 1796440813, "secs": 119.0, "how": "stop", "net": -12.57, "dump": 0.104, "mode": "PAPER", "tag": "STRATEGY"}
+{"mint": "P9RUpqaJiWdNbev9u7dHhajxtWFuqdLfg8vc7kmpump", "sym": "QESUS", "ts": 1796440984, "secs": 43.0, "how": "target", "net": 7.32, "dump": 0.127, "mode": "PAPER", "tag": "STRATEGY"}
+{"mint": "3NZ9JMVBmGAqocybic2c7LQCJScmgsAZ6vQqTDzcqmJh", "sym": "WBTC", "ts": 1796440935, "secs": 180.0, "how": "time", "net": -4.59, "dump": 0.115, "mode": "PAPER", "tag": "STRATEGY"}
+{"mint": "P9RUpqaJiWdNbev9u7dHhajxtWFuqdLfg8vc7kmpump", "sym": "QESUS", "ts": 1796441153, "secs": 5.0, "how": "stop", "net": -12.62, "dump": 0.153, "mode": "PAPER", "tag": "STRATEGY"}
+{"mint": "DCgFwoVGQjDLHYvbwUSNar1t31RJMLk6RLzuHFW9pump", "sym": "QAURA", "ts": 1796441262, "secs": 5.0, "how": "stop", "net": -13.42, "dump": 0.13, "mode": "PAPER", "tag": "STRATEGY"}
+{"mint": "572jdVsax5m14p3Y3MpPPBTBFMsUPfbYGv4L3R5ppump", "sym": "Potatude", "ts": 1796441286, "secs": 2.0, "how": "stop", "net": -13.73, "dump": 0.112, "mode": "PAPER", "tag": "STRATEGY"}
+{"mint": "2668KYZnQVN8aPjCscNPc95xmbxBvZNmD7K9iXKfxshk", "sym": "PQSB", "ts": 1796441493, "secs": 17.0, "how": "target", "net": 9.32, "dump": 0.102, "mode": "PAPER", "tag": "STRATEGY"}
+{"mint": "572jdVsax5m14p3Y3MpPPBTBFMsUPfbYGv4L3R5ppump", "sym": "Potatude", "ts": 1796441622, "secs": 16.0, "how": "stop", "net": -18.03, "dump": 0.117, "mode": "PAPER", "tag": "STRATEGY"}
+{"mint": "572jdVsax5m14p3Y3MpPPBTBFMsUPfbYGv4L3R5ppump", "sym": "Potatude", "ts": 1796441779, "secs": 7.0, "how": "stop", "net": -16.73, "dump": 0.105, "mode": "PAPER", "tag": "STRATEGY"}
+{"mint": "3NZ9JMVBmGAqocybic2c7LQCJScmgsAZ6vQqTDzcqmJh", "sym": "WBTC", "ts": 1796441688, "secs": 180.0, "how": "stop", "net": -14.13, "dump": 0.141, "mode": "PAPER", "tag": "STRATEGY"}
+{"mint": "572jdVsax5m14p3Y3MpPPBTBFMsUPfbYGv4L3R5ppump", "sym": "Potatude", "ts": 1796442357, "secs": 5.0, "how": "target", "net": 7.61, "dump": 0.106, "mode": "PAPER", "tag": "STRATEGY"}
+{"mint": "572jdVsax5m14p3Y3MpPPBTBFMsUPfbYGv4L3R5ppump", "sym": "Potatude", "ts": 1796442486, "secs": 1.0, "how": "stop", "net": -21.44, "dump": 0.1, "mode": "PAPER", "tag": "STRATEGY"}
+{"mint": "P9RUpqaJiWdNbev9u7dHhajxtWFuqdLfg8vc7kmpump", "sym": "QESUS", "ts": 1796442752, "secs": 7.0, "how": "drain", "net": -18.9, "dump": 0.122, "mode": "PAPER", "tag": "STRATEGY"}
+{"mint": "P9RUpqaJiWdNbev9u7dHhajxtWFuqdLfg8vc7kmpump", "sym": "QESUS", "ts": 1796442888, "secs": 20.0, "how": "stop", "net": -21.82, "dump": 0.14, "mode": "PAPER", "tag": "STRATEGY"}
+{"mint": "BS371h1WrgBuczYTitvTYntVMY8yL4a3okwfAUXsnike", "sym": "bro", "ts": 1796442921, "secs": 9.0, "how": "target", "net": 7.62, "dump": 0.103, "mode": "PAPER", "tag": "STRATEGY"}
+{"mint": "572jdVsax5m14p3Y3MpPPBTBFMsUPfbYGv4L3R5ppump", "sym": "Potatude", "ts": 1796442970, "secs": 6.1, "how": "stop", "net": -12.34, "dump": 0.117, "mode": "PAPER", "tag": "STRATEGY"}
+{"mint": "2Ln4R91yyQnFXQP2SoReQ2VZJyh8kkmZnbqKob6xxTS2", "sym": "NEX Ai", "ts": 1796443168, "secs": 1.1, "how": "drain", "net": -2.48, "dump": 6188625.575, "mode": "PAPER", "tag": "STRATEGY"}
+{"mint": "CYhqr7b3grdr69YtcEPJDZMcdGRMEqg7AiCdw5baSP6r", "sym": "safecoin", "ts": 1796443072, "secs": 139.0, "how": "stop", "net": -14.09, "dump": 0.103, "mode": "PAPER", "tag": "STRATEGY"}
+{"mint": "BS371h1WrgBuczYTitvTYntVMY8yL4a3okwfAUXsnike", "sym": "bro", "ts": 1796443404, "secs": 9.0, "how": "stop", "net": -15.73, "dump": 0.103, "mode": "PAPER", "tag": "STRATEGY"}
