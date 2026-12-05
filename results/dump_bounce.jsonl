@@ -90,3 +90,5 @@
 {"mint": "6a4cD4t73q5duGAznCzR7pG2ucFPzFFQkzH28G2e6Vz8", "sym": "HOPE", "ts": 1796457506, "secs": 13.0, "how": "stop", "net": -15.24, "dump": 0.111, "mode": "PAPER", "tag": "STRATEGY"}
 {"mint": "HuY8cSA6utZPU3LobnnbHyJFqcRSQpB5nJVoYTyRpump", "sym": "QBTC", "ts": 1796458634, "secs": 79.0, "how": "target", "net": 7.88, "dump": 0.121, "mode": "PAPER", "tag": "STRATEGY"}
 {"mint": "G1fRxKmgmLnCfQMgFid2sx91emVwxFrX578XfzPJfzEV", "sym": "Anthropic", "ts": 1796460751, "secs": 2.9, "how": "stop", "net": -12.5, "dump": 0.113, "mode": "PAPER", "tag": "STRATEGY"}
+{"mint": "CHV8R6YLnyTTa3wPEFUc2xh8THAwD2ZpLejytN1nbBJ3", "sym": "PQSP", "ts": 1796463234, "secs": 5.0, "how": "stop", "net": -13.18, "dump": 0.114, "mode": "PAPER", "tag": "STRATEGY"}
+{"mint": "AEasY7fRUKqDTVXCSmDneJvVxPuq6BmznAnFbpxSgYv", "sym": "NO", "ts": 1796464456, "secs": 47.9, "how": "stop", "net": -100.0, "dump": 48963.158, "mode": "PAPER", "tag": "STRATEGY"}
