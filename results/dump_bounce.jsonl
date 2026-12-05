@@ -31,3 +31,13 @@
 {"mint": "7fRsmS6PhxnPuEAmM98FLu1T6XSSKhopLETiCyCSn74x", "sym": "Tom", "ts": 1796429059, "secs": 13.0, "how": "target", "net": 8.49, "dump": 0.105, "mode": "PAPER", "tag": "STRATEGY"}
 {"mint": "63zPw33QVJCajjffFYQBUUmdMLXLHTi4XYuPuKWypump", "sym": "STC", "ts": 1796429157, "secs": 166.1, "how": "stop", "net": -25.18, "dump": 0.147, "mode": "PAPER", "tag": "STRATEGY"}
 {"mint": "5mvmiqDTDRu6UEyo3ux8MMsYZyd4SD77UiEJ4BHApump", "sym": "Jesus", "ts": 1796429558, "secs": 2.0, "how": "stop", "net": -15.77, "dump": 0.129, "mode": "PAPER", "tag": "STRATEGY"}
+{"mint": "QNTMzcEgmsTDz4wT7WPqRunJur6qWXUg4xDE2HWgC9M", "sym": "QUANTUM", "ts": 1796433327, "secs": 180.0, "how": "time", "net": 4.55, "dump": 0.112, "mode": "PAPER", "tag": "STRATEGY"}
+{"mint": "5mvmiqDTDRu6UEyo3ux8MMsYZyd4SD77UiEJ4BHApump", "sym": "Jesus", "ts": 1796433546, "secs": 102.0, "how": "target", "net": 7.56, "dump": 0.145, "mode": "PAPER", "tag": "STRATEGY"}
+{"mint": "3RgEEW3pRicrCPXLw27KWJBzhr11Bg7eWaDZqU42pump", "sym": "Tom", "ts": 1796433888, "secs": 22.0, "how": "target", "net": 7.36, "dump": 0.143, "mode": "PAPER", "tag": "STRATEGY"}
+{"mint": "A7bdiYdS5GjqGFtxf17ppRHtDKPkkRqbKtR27dxvQXaS", "sym": "ZEC", "ts": 1796434074, "secs": 16.0, "how": "stop", "net": -12.3, "dump": 0.138, "mode": "PAPER", "tag": "STRATEGY"}
+{"mint": "3RgEEW3pRicrCPXLw27KWJBzhr11Bg7eWaDZqU42pump", "sym": "Tom", "ts": 1796434378, "secs": 22.0, "how": "stop", "net": -20.86, "dump": 0.161, "mode": "PAPER", "tag": "STRATEGY"}
+{"mint": "7g8kjwrDucJN7Nt6jRhzeAMGBzfPpNDoSnVCV5ddbMeo", "sym": "Jensen", "ts": 1796434932, "secs": 7.0, "how": "stop", "net": -12.79, "dump": 0.112, "mode": "PAPER", "tag": "STRATEGY"}
+{"mint": "7fRsmS6PhxnPuEAmM98FLu1T6XSSKhopLETiCyCSn74x", "sym": "Tom", "ts": 1796436005, "secs": 98.0, "how": "target", "net": 8.36, "dump": 0.105, "mode": "PAPER", "tag": "STRATEGY"}
+{"mint": "4i6KJrgLXZ9vgMJkVPdam3xmumMK2Tz8gWZj9qNLYGMy", "sym": "JENSEN", "ts": 1796436252, "secs": 2.0, "how": "stop", "net": -17.09, "dump": 0.118, "mode": "PAPER", "tag": "STRATEGY"}
+{"mint": "GRKf5h494qnPyz5zEADBanmJUGYeynemRGFDw3YZqgZU", "sym": "GANG", "ts": 1796436326, "secs": 136.1, "how": "target", "net": 7.49, "dump": 0.154, "mode": "PAPER", "tag": "STRATEGY"}
+{"mint": "bM9htvSnpuqua8uUP8A4bkhAobaK6g2WZguaMtBpump", "sym": "QESUS", "ts": 1796436465, "secs": 52.0, "how": "target", "net": 9.42, "dump": 0.154, "mode": "PAPER", "tag": "STRATEGY"}
