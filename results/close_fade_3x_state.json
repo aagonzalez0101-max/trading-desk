@@ -12,7 +12,7 @@
     "qty": 8,
     "ref": 48.67,
     "entry_id": "6ad18305-1862-4226-983d-77fdc1de2c57",
-    "entry_px": null
+    "entry_px": "FAILED:expired"
    },
    {
     "sym": "TMV",
@@ -20,7 +20,7 @@
     "qty": 9,
     "ref": 44.1,
     "entry_id": "8902c956-b959-4041-9ca8-8c9c44ab7125",
-    "entry_px": null
+    "entry_px": "FAILED:expired"
    }
   ]
  },
