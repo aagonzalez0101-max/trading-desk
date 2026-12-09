@@ -4,3 +4,4 @@ time,week,action,symbol,why,order_id,status,filled_qty,filled_price,notional
 2026-09-29T14:15:41-04:00,MANUAL,buy,EFA,"manual test position (near-miss signal week of 2026-09-25), not picked by the rules",b174a07c-7b28-4ec4-9a0b-0174496199cb,filled,319.651994629,104.28,33333.32
 2026-10-21T09:33:11-04:00,2026-10-16,resize,EFA,trim to $100-ledger size,179bcf0e-65be-40c3-9ea1-51308af63ef0,filled,319.332342634,104.26,
 2026-12-08T13:50:14-05:00,FOMC 2026-12-09,buy,UPRO,pre-FOMC drift: day before 2026-12-09 statement,6a00e702-10f3-451b-ba40-8e1041f516dc,filled,8.3643132,119.554347,1000.0
+2026-12-09T13:50:08-05:00,FOMC 2026-12-09,sell,UPRO,pre-FOMC drift: exit before 2026-12-09 2pm statement,66f8374e-95ea-4ec0-85d9-599fd3d51329,filled,8.3643132,119.345218,

@@ -3,13 +3,8 @@
  "start": 1000.0,
  "cycle": 1,
  "cycle_started": "2026-12-08",
- "cash": 0.00999727051953414,
- "positions": {
-  "UPRO": {
-   "qty": 8.3643132,
-   "avg": 119.554347
-  }
- },
+ "cash": 998.2507795447972,
+ "positions": {},
  "fills": [
   {
    "time": "2026-12-08T13:50:14-05:00",
@@ -20,6 +15,16 @@
    "price": 119.554347,
    "realized": 0.0,
    "why": "pre-FOMC buy for 2026-12-09"
+  },
+  {
+   "time": "2026-12-09T13:50:08-05:00",
+   "cycle": 1,
+   "tag": "STRATEGY",
+   "symbol": "UPRO",
+   "qty": -8.3643132,
+   "price": 119.345218,
+   "realized": -1.7492204552028363,
+   "why": "pre-FOMC sell 2026-12-09"
   }
  ],
  "cycles": []
