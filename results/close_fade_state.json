@@ -14,7 +14,7 @@
     "entry_id": "7e7f2e5c-84f4-4383-b6e0-d5584e58a426",
     "entry_px": "FAILED:expired",
     "exit_id": "1197ba0f-10a8-4d0e-9725-49462751fd13",
-    "exit_px": null
+    "exit_px": "FAILED:expired"
    },
    {
     "sym": "SCHQ",
@@ -24,7 +24,7 @@
     "entry_id": "da3561a7-327c-42ee-8df3-4fef81a121f5",
     "entry_px": "FAILED:expired",
     "exit_id": "32e14973-4e0e-4bf2-ba18-5476434410c3",
-    "exit_px": null
+    "exit_px": "FAILED:expired"
    }
   ]
  },
