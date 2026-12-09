@@ -3,3 +3,4 @@
 {"date": "2026-12-04", "signal": "SHORT", "entry": 1563.71, "move": -21.31, "result": {"1": {"roi": 0.019, "exit": "target", "minutes": 197}, "5": {"roi": 0.0948, "exit": "target", "minutes": 197}, "10": {"roi": 0.1896, "exit": "target", "minutes": 197}, "25": {"roi": 0.474, "exit": "target", "minutes": 197}}}
 {"date": "2026-12-07", "signal": "none", "move": 2.99}
 {"date": "2026-12-08", "signal": "SHORT", "entry": 1434.01, "move": -11.25, "result": {"1": {"roi": 0.0012, "exit": "time", "minutes": 480}, "5": {"roi": 0.0059, "exit": "time", "minutes": 480}, "10": {"roi": 0.0118, "exit": "time", "minutes": 480}, "25": {"roi": 0.0295, "exit": "time", "minutes": 480}}}
+{"date": "2026-12-09", "signal": "none", "move": 35.33}
