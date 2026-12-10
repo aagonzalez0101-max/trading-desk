@@ -4,3 +4,4 @@
 {"date": "2026-12-07", "signal": "none", "move": 2.99}
 {"date": "2026-12-08", "signal": "SHORT", "entry": 1434.01, "move": -11.25, "result": {"1": {"roi": 0.0012, "exit": "time", "minutes": 480}, "5": {"roi": 0.0059, "exit": "time", "minutes": 480}, "10": {"roi": 0.0118, "exit": "time", "minutes": 480}, "25": {"roi": 0.0295, "exit": "time", "minutes": 480}}}
 {"date": "2026-12-09", "signal": "none", "move": 35.33}
+{"date": "2026-12-10", "signal": "SHORT", "entry": 1470.24, "move": -1.96, "result": {"1": {"roi": 0.0134, "exit": "time", "minutes": 480}, "5": {"roi": 0.067, "exit": "time", "minutes": 480}, "10": {"roi": 0.134, "exit": "time", "minutes": 480}, "25": {"roi": 0.335, "exit": "time", "minutes": 480}}}
