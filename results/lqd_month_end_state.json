@@ -28,7 +28,14 @@
   "history": []
  },
  "reit_tom_3x@10k": {
-  "open": null,
+  "open": {
+   "tid": "6da0f45fbf",
+   "qty": 48,
+   "opened": "2026-12-22",
+   "exit_day": "2027-01-05",
+   "entry_id": "7f324e8d-b1f1-4cbd-9b06-c6322b5c968c",
+   "entry_px": null
+  },
   "history": []
  }
 }
