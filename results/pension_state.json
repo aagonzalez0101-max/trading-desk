@@ -1,22 +1,85 @@
 {
  "pension_rebal@10k": {
   "open": null,
-  "history": []
+  "history": [
+   {
+    "skipped": "2026-12-23",
+    "mtd": 0.016523174258737283
+   }
+  ]
  },
  "pension_rebal_efa@10k": {
   "open": null,
-  "history": []
+  "history": [
+   {
+    "skipped": "2026-12-23",
+    "mtd": 0.011447331180789333
+   }
+  ]
  },
  "pension_rebal_eem@10k": {
-  "open": null,
+  "open": {
+   "name": "pension_rebal_eem@10k",
+   "tid": "404ed92932",
+   "opened": "2026-12-23",
+   "exit_day": "2026-12-31",
+   "mtd": -0.023599216533582545,
+   "legs": [
+    {
+     "sym": "EEM",
+     "dir": 1,
+     "qty": 17,
+     "ref": 56.785,
+     "entry_id": "deafb5b3-3bd2-4507-b4f6-f2f7b13d37b4",
+     "entry_px": null
+    },
+    {
+     "sym": "TLH",
+     "dir": -1,
+     "qty": 10,
+     "ref": 94.245,
+     "entry_id": "35b61605-18f7-4185-bf6c-9b7cbe4be980",
+     "entry_px": null
+    }
+   ]
+  },
   "history": []
  },
  "pension_3x@10k": {
   "open": null,
-  "history": []
+  "history": [
+   {
+    "skipped": "2026-12-23",
+    "mtd": 0.01655055126752547
+   }
+  ]
  },
  "pension_3x_eem@10k": {
-  "open": null,
+  "open": {
+   "name": "pension_3x_eem@10k",
+   "tid": "30ea93840d",
+   "opened": "2026-12-23",
+   "exit_day": "2026-12-31",
+   "mtd": -0.023599216533582545,
+   "legs": [
+    {
+     "sym": "EDC",
+     "dir": 1,
+     "qty": 9,
+     "ref": 43.77,
+     "entry_id": "2636ae5a-510f-46f5-986c-b52b933c3155",
+     "entry_px": null
+    },
+    {
+     "sym": "TMV",
+     "dir": 1,
+     "qty": 8,
+     "ref": 44.95,
+     "entry_id": "8b61e4a4-b237-4c49-bc89-cd30b3678ad2",
+     "entry_px": null
+    }
+   ]
+  },
   "history": []
  }
 }
