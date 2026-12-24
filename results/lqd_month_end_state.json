@@ -20,11 +20,25 @@
   "history": []
  },
  "efa_month_end@10k": {
-  "open": null,
+  "open": {
+   "tid": "256d90f253",
+   "qty": 9,
+   "opened": "2026-12-24",
+   "exit_day": "2027-01-06",
+   "entry_id": "27cfed88-c0b5-4ef8-a601-01da304c76c4",
+   "entry_px": null
+  },
   "history": []
  },
  "spy_tom_3x@10k": {
-  "open": null,
+  "open": {
+   "tid": "eda5aea262",
+   "qty": 7,
+   "opened": "2026-12-24",
+   "exit_day": "2027-01-06",
+   "entry_id": "24021efe-66e8-41f6-8fc9-17c35852d541",
+   "entry_px": null
+  },
   "history": []
  },
  "reit_tom_3x@10k": {

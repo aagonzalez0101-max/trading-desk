@@ -31,7 +31,7 @@
      "qty": 17,
      "ref": 56.785,
      "entry_id": "deafb5b3-3bd2-4507-b4f6-f2f7b13d37b4",
-     "entry_px": null
+     "entry_px": "FAILED:expired"
     },
     {
      "sym": "TLH",
@@ -39,7 +39,7 @@
      "qty": 10,
      "ref": 94.245,
      "entry_id": "35b61605-18f7-4185-bf6c-9b7cbe4be980",
-     "entry_px": null
+     "entry_px": "FAILED:expired"
     }
    ]
   },
@@ -68,7 +68,7 @@
      "qty": 9,
      "ref": 43.77,
      "entry_id": "2636ae5a-510f-46f5-986c-b52b933c3155",
-     "entry_px": null
+     "entry_px": "FAILED:expired"
     },
     {
      "sym": "TMV",
@@ -76,7 +76,7 @@
      "qty": 8,
      "ref": 44.95,
      "entry_id": "8b61e4a4-b237-4c49-bc89-cd30b3678ad2",
-     "entry_px": null
+     "entry_px": "FAILED:expired"
     }
    ]
   },
