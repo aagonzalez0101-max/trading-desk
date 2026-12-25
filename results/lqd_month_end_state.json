@@ -26,7 +26,7 @@
    "opened": "2026-12-24",
    "exit_day": "2027-01-06",
    "entry_id": "27cfed88-c0b5-4ef8-a601-01da304c76c4",
-   "entry_px": null
+   "entry_px": "FAILED:expired"
   },
   "history": []
  },
@@ -37,7 +37,7 @@
    "opened": "2026-12-24",
    "exit_day": "2027-01-06",
    "entry_id": "24021efe-66e8-41f6-8fc9-17c35852d541",
-   "entry_px": null
+   "entry_px": "FAILED:expired"
   },
   "history": []
  },
