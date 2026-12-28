@@ -1,22 +1,57 @@
 {
  "lqd_month_end@10k": {
-  "open": null,
+  "open": {
+   "tid": "d04e3f058c",
+   "qty": 9,
+   "opened": "2026-12-28",
+   "exit_day": "2026-12-31",
+   "entry_id": "4d462ad4-772e-4e25-b213-3014e6fa14f4",
+   "entry_px": null
+  },
   "history": []
  },
  "agg_month_end@10k": {
-  "open": null,
+  "open": {
+   "tid": "785ad1432e",
+   "qty": 10,
+   "opened": "2026-12-28",
+   "exit_day": "2026-12-31",
+   "entry_id": "159c8a91-6835-4d2f-9c4a-27834218c711",
+   "entry_px": null
+  },
   "history": []
  },
  "tip_month_end@10k": {
-  "open": null,
+  "open": {
+   "tid": "767f268c18",
+   "qty": 9,
+   "opened": "2026-12-28",
+   "exit_day": "2026-12-31",
+   "entry_id": "99f84066-f7c5-4978-a5a7-9f5845641a73",
+   "entry_px": null
+  },
   "history": []
  },
  "schr_month_end@10k": {
-  "open": null,
+  "open": {
+   "tid": "6f3d05d411",
+   "qty": 41,
+   "opened": "2026-12-28",
+   "exit_day": "2026-12-31",
+   "entry_id": "b30a0420-95da-4375-854e-6c8aac348386",
+   "entry_px": null
+  },
   "history": []
  },
  "tmf_month_end@10k": {
-  "open": null,
+  "open": {
+   "tid": "cc9cc5b0af",
+   "qty": 35,
+   "opened": "2026-12-28",
+   "exit_day": "2026-12-31",
+   "entry_id": "8a4aa721-8ece-4b36-bfb9-c27573d8703f",
+   "entry_px": null
+  },
   "history": []
  },
  "efa_month_end@10k": {
