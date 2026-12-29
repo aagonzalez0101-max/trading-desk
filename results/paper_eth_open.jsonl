@@ -17,3 +17,4 @@
 {"date": "2026-12-24", "signal": "SHORT", "entry": 1562.45, "move": -2.38, "result": {"1": {"roi": -0.011, "exit": "stop", "minutes": 6}, "5": {"roi": -0.055, "exit": "stop", "minutes": 6}, "10": {"roi": -0.11, "exit": "stop", "minutes": 6}, "25": {"roi": -0.275, "exit": "stop", "minutes": 6}}}
 {"date": "2026-12-25", "signal": "SHORT", "entry": 1579.95, "move": -6.11, "result": {"1": {"roi": -0.0111, "exit": "stop", "minutes": 439}, "5": {"roi": -0.0555, "exit": "stop", "minutes": 439}, "10": {"roi": -0.1109, "exit": "stop", "minutes": 439}, "25": {"roi": -0.2773, "exit": "stop", "minutes": 439}}}
 {"date": "2026-12-28", "signal": "none", "move": 3.13}
+{"date": "2026-12-29", "signal": "SHORT", "entry": 1549.09, "move": -1.8, "result": {"1": {"roi": 0.0077, "exit": "time", "minutes": 480}, "5": {"roi": 0.0385, "exit": "time", "minutes": 480}, "10": {"roi": 0.0769, "exit": "time", "minutes": 480}, "25": {"roi": 0.1923, "exit": "time", "minutes": 480}}}
