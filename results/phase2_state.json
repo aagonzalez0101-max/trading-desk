@@ -1,17 +1,201 @@
 {
  "started": "2026-11-23",
- "last_decision": "2026-11",
+ "last_decision": "2026-12",
  "last_review": "2026-12",
  "accounts": {
   "500": {
-   "pending": [],
+   "pending": [
+    {
+     "id": "23dd2f60-450c-4e38-8975-93d8adf6b6ee",
+     "symbol": "EFA",
+     "side": "sell",
+     "net_qty": -0.018978756222073012,
+     "legs": {
+      "risk_parity8": -0.018978756222073012
+     },
+     "ref": 99.09,
+     "placed": "2026-12-31T15:31:53-06:00",
+     "decision": "2026-12",
+     "why": "monthly rebalance 2026-12"
+    },
+    {
+     "id": "504cf972-524c-4c95-8cb4-cdb30748a1f2",
+     "symbol": "QQQ",
+     "side": "sell",
+     "net_qty": -0.004724436834255573,
+     "legs": {
+      "risk_parity8": -0.004724436834255573
+     },
+     "ref": 662.52,
+     "placed": "2026-12-31T15:31:53-06:00",
+     "decision": "2026-12",
+     "why": "monthly rebalance 2026-12"
+    },
+    {
+     "id": "1b6b700b-bd09-465e-a3f4-e1462a829549",
+     "symbol": "VNQ",
+     "side": "sell",
+     "net_qty": -0.02108779084720036,
+     "legs": {
+      "risk_parity8": -0.02108779084720036
+     },
+     "ref": 94.81,
+     "placed": "2026-12-31T15:31:53-06:00",
+     "decision": "2026-12",
+     "why": "monthly rebalance 2026-12"
+    },
+    {
+     "id": "a1bd8846-070a-450c-872a-9a9197c08674",
+     "symbol": "SPY",
+     "side": "sell",
+     "net_qty": -0.006631582126325725,
+     "legs": {
+      "risk_parity8": -0.006631582126325725
+     },
+     "ref": 723.41,
+     "placed": "2026-12-31T15:31:53-06:00",
+     "decision": "2026-12",
+     "why": "monthly rebalance 2026-12"
+    },
+    {
+     "id": "16519a76-2114-4237-ad2f-33e1effefd07",
+     "symbol": "DBC",
+     "side": "buy",
+     "net_qty": 0.11053123033499634,
+     "legs": {
+      "risk_parity8": 0.11053123033499634
+     },
+     "ref": 28.19,
+     "placed": "2026-12-31T15:31:53-06:00",
+     "decision": "2026-12",
+     "why": "monthly rebalance 2026-12"
+    },
+    {
+     "id": "ef52f61a-792a-47bb-8713-c30cd45077f1",
+     "symbol": "IEF",
+     "side": "buy",
+     "net_qty": 0.045797397594113054,
+     "legs": {
+      "risk_parity8": 0.045797397594113054
+     },
+     "ref": 89.62,
+     "placed": "2026-12-31T15:31:53-06:00",
+     "decision": "2026-12",
+     "why": "monthly rebalance 2026-12"
+    }
+   ],
    "deferred": [],
-   "last_decision": "2026-11"
+   "last_decision": "2026-12"
   },
   "10k": {
-   "pending": [],
+   "pending": [
+    {
+     "id": "49aa882e-5c8d-43d2-b112-1df90407f90e",
+     "symbol": "EFA",
+     "side": "sell",
+     "net_qty": -0.27492846241091407,
+     "legs": {
+      "risk_parity8": -0.27492846241091407
+     },
+     "ref": 99.09,
+     "placed": "2026-12-31T15:31:53-06:00",
+     "decision": "2026-12",
+     "why": "monthly rebalance 2026-12"
+    },
+    {
+     "id": "3528de14-714d-4004-813f-16c11f70ffb6",
+     "symbol": "QQQ",
+     "side": "sell",
+     "net_qty": -0.07149105378409226,
+     "legs": {
+      "risk_parity8": -0.07149105378409226
+     },
+     "ref": 662.52,
+     "placed": "2026-12-31T15:31:53-06:00",
+     "decision": "2026-12",
+     "why": "monthly rebalance 2026-12"
+    },
+    {
+     "id": "3fc97196-8143-4d8f-a2a6-4565dd8b63e8",
+     "symbol": "VNQ",
+     "side": "sell",
+     "net_qty": -0.24806872275334513,
+     "legs": {
+      "risk_parity8": -0.24806872275334513
+     },
+     "ref": 94.81,
+     "placed": "2026-12-31T15:31:53-06:00",
+     "decision": "2026-12",
+     "why": "monthly rebalance 2026-12"
+    },
+    {
+     "id": "ac488c02-fa10-4483-8c24-e561a30c0c7d",
+     "symbol": "SPY",
+     "side": "sell",
+     "net_qty": -0.1121815050572681,
+     "legs": {
+      "risk_parity8": -0.1121815050572681
+     },
+     "ref": 723.41,
+     "placed": "2026-12-31T15:31:53-06:00",
+     "decision": "2026-12",
+     "why": "monthly rebalance 2026-12"
+    },
+    {
+     "id": "2da7a38e-f0c7-4307-b26f-19d0f2e6ad05",
+     "symbol": "DBC",
+     "side": "buy",
+     "net_qty": 2.206369020974961,
+     "legs": {
+      "risk_parity8": 2.206369020974961
+     },
+     "ref": 28.19,
+     "placed": "2026-12-31T15:31:53-06:00",
+     "decision": "2026-12",
+     "why": "monthly rebalance 2026-12"
+    },
+    {
+     "id": "15a3c9d3-797e-4f45-a6d1-cb62301b4414",
+     "symbol": "GLD",
+     "side": "buy",
+     "net_qty": 0.012009082990757536,
+     "legs": {
+      "risk_parity8": 0.012009082990757536
+     },
+     "ref": 326.88,
+     "placed": "2026-12-31T15:31:53-06:00",
+     "decision": "2026-12",
+     "why": "monthly rebalance 2026-12"
+    },
+    {
+     "id": "af58078a-ae7a-4ae7-b2fa-f49d33c5c8fc",
+     "symbol": "IEF",
+     "side": "buy",
+     "net_qty": 0.9153819906870915,
+     "legs": {
+      "risk_parity8": 0.9153819906870915
+     },
+     "ref": 89.62,
+     "placed": "2026-12-31T15:31:53-06:00",
+     "decision": "2026-12",
+     "why": "monthly rebalance 2026-12"
+    },
+    {
+     "id": "e11ed7c9-b2d8-4e0b-800a-02e83210ac53",
+     "symbol": "TLT",
+     "side": "buy",
+     "net_qty": 0.4009963225826567,
+     "legs": {
+      "risk_parity8": 0.4009963225826567
+     },
+     "ref": 77.79,
+     "placed": "2026-12-31T15:31:53-06:00",
+     "decision": "2026-12",
+     "why": "monthly rebalance 2026-12"
+    }
+   ],
    "deferred": [],
-   "last_decision": "2026-11"
+   "last_decision": "2026-12"
   }
  }
 }
