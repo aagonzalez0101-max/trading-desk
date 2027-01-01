@@ -8,7 +8,7 @@
    "entry_id": "4d462ad4-772e-4e25-b213-3014e6fa14f4",
    "entry_px": "FAILED:expired",
    "exit_id": "3299397b-a588-4abb-add5-ef19e1d4fc31",
-   "exit_px": null
+   "exit_px": "FAILED:expired"
   },
   "history": []
  },
@@ -21,7 +21,7 @@
    "entry_id": "159c8a91-6835-4d2f-9c4a-27834218c711",
    "entry_px": "FAILED:expired",
    "exit_id": "389c6103-0fc9-4ffb-8dac-d08f12fb5cb6",
-   "exit_px": null
+   "exit_px": "FAILED:expired"
   },
   "history": []
  },
@@ -34,7 +34,7 @@
    "entry_id": "99f84066-f7c5-4978-a5a7-9f5845641a73",
    "entry_px": "FAILED:expired",
    "exit_id": "16a73c8d-4ecd-4a9c-a675-beb835defd33",
-   "exit_px": null
+   "exit_px": "FAILED:expired"
   },
   "history": []
  },
@@ -47,7 +47,7 @@
    "entry_id": "b30a0420-95da-4375-854e-6c8aac348386",
    "entry_px": "FAILED:expired",
    "exit_id": "99300dbe-913e-4985-9f98-d77146f9eb79",
-   "exit_px": null
+   "exit_px": "FAILED:expired"
   },
   "history": []
  },
@@ -60,7 +60,7 @@
    "entry_id": "8a4aa721-8ece-4b36-bfb9-c27573d8703f",
    "entry_px": "FAILED:expired",
    "exit_id": "6e893c07-f88a-4c38-8c0e-4667a069dc3e",
-   "exit_px": null
+   "exit_px": "FAILED:expired"
   },
   "history": []
  },
